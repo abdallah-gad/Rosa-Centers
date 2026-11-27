@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مراكز روزا | Rosa Dental & Aesthetic Centers</title>
+    <title>مراكز روزا | Rosa Physical Therapy, Dermatology & Laser Centers</title>
     
     <!-- Google Fonts: Cairo for Arabic & Plus Jakarta Sans + Playfair Display for English -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,113 @@
         }
         html[lang="en"] body {
             font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        }
+
+        /* ==================== SUBTLE CLINICAL GRID BACKGROUND ==================== */
+        .rosa-grid-bg {
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(183, 110, 121, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 168, 150, 0.08) 0%, transparent 45%),
+                linear-gradient(to right, rgba(183, 110, 121, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(183, 110, 121, 0.055) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+        .dark .rosa-grid-bg {
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(183, 110, 121, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 168, 150, 0.10) 0%, transparent 45%),
+                linear-gradient(to right, rgba(183, 110, 121, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 168, 150, 0.055) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+
+        /* ==================== PROFESSIONAL SPLASH SCREEN ==================== */
+        #rosaSplashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at 50% 42%, #132C30 0%, #061A1D 62%, #030E10 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+        #rosaSplashScreen.splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+        @keyframes splashOrbSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        @keyframes splashLogoReveal {
+            0% { opacity: 0; transform: translateY(20px) scale(0.9); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        @keyframes splashProgressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .splash-ring-outer {
+            animation: splashOrbSpin 12s linear infinite;
+        }
+        .splash-content-anim {
+            animation: splashLogoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .splash-progress-bar {
+            animation: splashProgressFill 2.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* ==================== INTERACTIVE BRAND LOGO ==================== */
+        .rosa-logo-badge {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .rosa-logo-group:hover .rosa-logo-badge {
+            transform: rotate(-6deg) scale(1.07);
+            box-shadow: 0 0 28px rgba(183, 110, 121, 0.65), 0 0 12px rgba(0, 168, 150, 0.45);
+        }
+        .rosa-logo-shine {
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 250%;
+            height: 250%;
+            background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+            transform: translateX(-100%);
+            transition: transform 0.7s ease;
+        }
+        .rosa-logo-group:hover .rosa-logo-shine {
+            transform: translateX(60%);
+        }
+
+        /* ==================== STORY RING & LUXURY PHOTO FRAMES ==================== */
+        .story-ring {
+            background: linear-gradient(135deg, #B76E79 0%, #9E4758 50%, #00A896 100%);
+            padding: 3px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .story-ring:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px -6px rgba(183, 110, 121, 0.45);
+        }
+        .luxury-photo-frame {
+            position: relative;
+            border-radius: 2rem;
+            padding: 8px;
+            background: linear-gradient(145deg, rgba(183, 110, 121, 0.35), rgba(158, 71, 88, 0.15), rgba(0, 168, 150, 0.3));
+            box-shadow: 0 22px 45px -15px rgba(158, 71, 88, 0.28);
+        }
+        .luxury-photo-frame-inner {
+            position: relative;
+            border-radius: 1.65rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         ::-webkit-scrollbar {
@@ -181,14 +288,50 @@
             scrollbar-width: none;
         }
 
-        /* Slide-over Cart & Menu Drawers */
         .drawer-backdrop {
             background: rgba(2, 12, 15, 0.65);
             backdrop-filter: blur(6px);
         }
     </style>
 </head>
-<body class="bg-white dark:bg-rosa-night text-slate-800 dark:text-slate-100 antialiased selection:bg-rosa-primary selection:text-white">
+<body class="bg-white dark:bg-rosa-night rosa-grid-bg text-slate-800 dark:text-slate-100 antialiased selection:bg-rosa-primary selection:text-white">
+
+    <!-- ==================== 0. PROFESSIONAL SPLASH SCREEN WITH PARTICLES & INSTANT SKIP ==================== -->
+    <div id="rosaSplashScreen" role="dialog" aria-label="Rosa Centers Intro">
+        <canvas id="splashParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+        <div class="absolute w-96 h-96 rounded-full bg-rosa-primary/20 blur-[110px] pointer-events-none"></div>
+        <div class="absolute w-80 h-80 rounded-full bg-rosa-teal/15 blur-[95px] translate-x-24 translate-y-16 pointer-events-none"></div>
+
+        <button type="button" onclick="dismissSplashScreen()" class="absolute top-6 end-6 z-20 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 hover:text-white text-xs font-extrabold backdrop-blur-md transition-all flex items-center gap-2 group">
+            <span data-i18n="splashSkip">تخطي</span>
+            <i class="fa-solid fa-forward-step text-rosa-primary group-hover:translate-x-0.5 transition-transform"></i>
+        </button>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-6 splash-content-anim">
+            <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-6">
+                <div class="splash-ring-outer absolute inset-0 rounded-[2.25rem] border-2 border-dashed border-rosa-primary/60"></div>
+                <div class="absolute inset-2 rounded-[1.85rem] border border-rosa-teal/50"></div>
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-rosa-primary via-rosa-deep to-rosa-dark flex flex-col items-center justify-center text-white shadow-rosa-glow relative overflow-hidden">
+                    <svg class="w-10 h-10 text-white mb-0.5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 6C27.5 13 35 16 40 24C35 32 27.5 35 24 42C20.5 35 13 32 8 24C13 16 20.5 13 24 6Z" stroke="currentColor" stroke-width="2.4" fill="rgba(255,255,255,0.14)"/>
+                        <circle cx="24" cy="24" r="5" fill="#00A896" stroke="#FFFFFF" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="text-3xl sm:text-5xl font-playfair italic font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rosa-primary to-rosa-teal">
+                    ROSA
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight" data-i18n="brandName">مراكز روزا</h2>
+                <p class="text-xs sm:text-sm font-bold text-rosa-teal tracking-wide" data-i18n="brandSub">للعلاج الطبيعي والجلدية والليزر</p>
+            </div>
+
+            <div class="w-52 sm:w-64 h-1.5 bg-white/10 rounded-full overflow-hidden mt-7">
+                <div class="splash-progress-bar h-full bg-gradient-to-r from-rosa-primary via-rosa-deep to-rosa-teal rounded-full"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== 1. STICKY GLASSMORPHIC HEADER & SCROLL PROGRESS ==================== -->
     <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-rosa-soft dark:border-white/10 transition-all duration-300">
@@ -197,58 +340,56 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Brand Logo + Quick Menu Trigger -->
                 <div class="flex items-center gap-3">
                     <button id="menuDrawerBtn" onclick="openMenuDrawer()" aria-label="Open Navigation Menu" class="w-11 h-11 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center text-lg hover:bg-rosa-soft dark:hover:bg-white/20 transition-all border border-rosa-soft dark:border-white/10">
                         <i class="fa-solid fa-bars-staggered"></i>
                     </button>
 
-                    <a href="#home" class="flex items-center gap-3 group">
-                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rosa-primary to-rosa-deep flex items-center justify-center text-white shadow-rosa-glow group-hover:scale-105 transition-transform relative overflow-hidden">
-                            <i class="fa-solid fa-spa text-lg relative z-10"></i>
+                    <a href="#home" title="مراكز روزا - ROSA" class="rosa-logo-group flex items-center gap-3 group">
+                        <div class="rosa-logo-badge w-12 h-12 rounded-2xl bg-gradient-to-br from-rosa-primary via-rosa-deep to-rosa-dark flex items-center justify-center text-white shadow-rosa-glow overflow-hidden border border-white/25">
+                            <span class="rosa-logo-shine"></span>
+                            <svg class="w-7 h-7 relative z-10 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 6C27.5 13 35 16 40 24C35 32 27.5 35 24 42C20.5 35 13 32 8 24C13 16 20.5 13 24 6Z" stroke="currentColor" stroke-width="2.6" fill="rgba(255,255,255,0.16)"/>
+                                <circle cx="24" cy="24" r="5" fill="#00A896" stroke="#FFFFFF" stroke-width="2"/>
+                            </svg>
+                            <span class="absolute -bottom-0.5 -end-0.5 w-3 h-3 rounded-full bg-rosa-teal border-2 border-white dark:border-rosa-night"></span>
                         </div>
                         <div class="flex flex-col">
                             <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white leading-none flex items-center gap-1.5">
                                 <span data-i18n="brandName">مراكز روزا</span>
-                                <span class="text-xs font-playfair italic font-bold text-rosa-primary">ROSA</span>
+                                <span class="text-xs font-playfair italic font-bold text-rosa-primary group-hover:text-rosa-teal transition-colors">ROSA</span>
                             </span>
                             <span class="text-[10px] sm:text-[11px] font-bold text-rosa-teal tracking-wide mt-1" data-i18n="brandSub">
-                                لطب الأسنان والتجميل والليزر
+                                للعلاج الطبيعي والجلدية والليزر
                             </span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Desktop Navigation Links -->
                 <nav class="hidden xl:flex items-center gap-5 font-bold text-sm text-slate-600 dark:text-slate-300">
                     <a href="#home" data-nav="home" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-rosa-primary text-rosa-deep dark:text-amber-300" data-i18n="navHome">الرئيسية</a>
+                    <a href="#stories-offers" data-nav="stories-offers" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navStories">القصص والعروض</a>
                     <a href="#services" data-nav="services" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navServices">خدماتنا</a>
                     <a href="#before-after" data-nav="before-after" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navBeforeAfter">قبل وبعد</a>
-                    <a href="#smile-wizard" data-nav="smile-wizard" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navWizard">صمم ابتسامتك</a>
+                    <a href="#smile-wizard" data-nav="smile-wizard" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navWizard">خطتك العلاجية</a>
                     <a href="#doctors" data-nav="doctors" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navDoctors">الأطباء</a>
-                    <a href="#testimonials" data-nav="testimonials" class="nav-link hover:text-rosa-deep dark:hover:text-amber-300 transition-colors py-2 border-b-2 border-transparent" data-i18n="navReviews">تجارب العملاء</a>
                 </nav>
 
-                <!-- Utility Controls: Theme Toggle, Language Toggle, Cart Drawer Button & Booking CTA -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
-                    <!-- Dark / Light Theme Toggle -->
                     <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode" title="الوضع الليلي / النهاري" class="w-10 h-10 rounded-xl border border-rosa-primary/30 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center transition-all">
                         <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
                     </button>
 
-                    <!-- Language Toggle -->
                     <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-rosa-primary/30 dark:border-white/15 hover:border-rosa-deep text-xs font-extrabold text-rosa-deep dark:text-white hover:bg-rosa-blush dark:hover:bg-white/10 transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-globe text-rosa-primary"></i>
                         <span id="langLabel">EN</span>
                     </button>
 
-                    <!-- Shopping Cart / Packages Bag Button -->
                     <button id="cartToggleBtn" onclick="openCartDrawer()" aria-label="Open Cart" class="relative w-11 h-11 rounded-xl bg-rosa-blush dark:bg-white/10 hover:bg-rosa-soft dark:hover:bg-white/15 text-rosa-deep dark:text-white border border-rosa-primary/25 dark:border-white/15 flex items-center justify-center transition-all">
                         <i class="fa-solid fa-bag-shopping text-base"></i>
                         <span id="cartBadge" class="hidden -top-1.5 -end-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-rosa-primary to-rosa-deep text-white text-[11px] font-black flex items-center justify-center shadow">0</span>
                     </button>
 
-                    <!-- Primary Booking CTA -->
                     <a href="#booking" class="hidden md:flex px-4 py-2.5 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-bold shadow-rosa-glow transition-all transform hover:-translate-y-0.5 active:scale-95 items-center gap-2">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span data-i18n="navCta">احجز موعد</span>
@@ -277,14 +418,17 @@
                 </button>
             </div>
 
-            <!-- Main Navigation Links -->
             <div class="space-y-1.5 text-sm font-bold">
                 <a href="#home" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
                     <i class="fa-solid fa-house text-rosa-primary w-5"></i>
                     <span data-i18n="navHome">الرئيسية</span>
                 </a>
+                <a href="#stories-offers" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
+                    <i class="fa-solid fa-fire text-rosa-teal w-5"></i>
+                    <span data-i18n="navStories">القصص والعروض</span>
+                </a>
                 <a href="#services" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
-                    <i class="fa-solid fa-tooth text-rosa-primary w-5"></i>
+                    <i class="fa-solid fa-heart-pulse text-rosa-primary w-5"></i>
                     <span data-i18n="navServices">خدماتنا</span>
                 </a>
                 <a href="#before-after" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
@@ -293,7 +437,7 @@
                 </a>
                 <a href="#smile-wizard" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
                     <i class="fa-solid fa-wand-magic-sparkles text-rosa-primary w-5"></i>
-                    <span data-i18n="navWizard">صمم ابتسامتك</span>
+                    <span data-i18n="navWizard">خطتك العلاجية</span>
                 </a>
                 <a href="#doctors" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
                     <i class="fa-solid fa-user-doctor text-rosa-primary w-5"></i>
@@ -305,33 +449,28 @@
                 </a>
             </div>
 
-            <!-- Extra Pages Accordion (صفحات إضافية) -->
+            <!-- Extra Pages Accordion (العلاج الطبيعي، الجلدية، الليزر) -->
             <div class="pt-3 border-t border-rosa-soft dark:border-white/10">
                 <button type="button" onclick="toggleExtraPagesMenu()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-rosa-blush/70 dark:bg-white/5 text-xs font-extrabold text-rosa-deep dark:text-amber-300">
                     <span data-i18n="extraPagesTitle">صفحات إضافية</span>
                     <i id="extraPagesChevron" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
                 </button>
                 <div id="extraPagesList" class="mt-2 space-y-1 text-xs font-bold pe-2">
-                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('skin');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
-                        <span data-i18n="pageSkinHair">العناية بالبشرة والشعر</span>
-                        <i class="fa-solid fa-sparkles text-rosa-primary text-[11px]"></i>
+                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('pt');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
+                        <span data-i18n="pagePt">العلاج الطبيعي والتأهيل</span>
+                        <i class="fa-solid fa-person-walking text-rosa-primary text-[11px]"></i>
                     </button>
-                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('skin');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
-                        <span data-i18n="pageLaser">الليزر والجلدية</span>
-                        <i class="fa-solid fa-bolt text-rosa-teal text-[11px]"></i>
+                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('derm');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
+                        <span data-i18n="pageDerm">الجلدية وعلاج البشرة</span>
+                        <i class="fa-solid fa-sparkles text-rosa-teal text-[11px]"></i>
                     </button>
-                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('cosmetic');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
-                        <span data-i18n="pageDental">أسنان وهوليود سمايل</span>
-                        <i class="fa-solid fa-tooth text-rosa-primary text-[11px]"></i>
-                    </button>
-                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('implants');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
-                        <span data-i18n="pageAestheticInject">الحقن التجميلية والنحت</span>
-                        <i class="fa-solid fa-syringe text-rosa-teal text-[11px]"></i>
+                    <button type="button" onclick="closeMenuDrawer(); filterAndJumpService('laser');" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200">
+                        <span data-i18n="pageLaser">جلسات الليزر الطبي</span>
+                        <i class="fa-solid fa-bolt text-amber-400 text-[11px]"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Logged-in / Member Account Sections (الكاش باك - الشكاوى - الطلبات - حسابي) -->
             <div class="pt-3 border-t border-rosa-soft dark:border-white/10 space-y-1.5 text-xs font-extrabold">
                 <div class="px-3 text-[11px] text-slate-400 dark:text-slate-500" data-i18n="memberMenuGroup">حسابي والخدمات بعد الدخول</div>
                 <button type="button" onclick="closeMenuDrawer(); openAccountPortal('account');" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-rosa-blush/60 dark:bg-white/5 hover:bg-rosa-soft text-rosa-deep dark:text-amber-300">
@@ -367,8 +506,6 @@
     <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
     <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-[60] drawer-backdrop hidden transition-opacity"></div>
     <aside id="cartDrawer" class="fixed top-0 bottom-0 end-0 w-full sm:w-[420px] max-w-[92vw] z-[70] bg-white dark:bg-rosa-nightCard border-s border-rosa-soft dark:border-white/10 shadow-2xl transform translate-x-full rtl:-translate-x-full transition-transform duration-300 flex flex-col">
-        
-        <!-- Cart Header -->
         <div class="p-5 border-b border-rosa-soft dark:border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center">
@@ -384,12 +521,8 @@
             </button>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
-            <!-- Populated dynamically via JS -->
-        </div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
 
-        <!-- Cart Footer Summary & Checkout Trigger -->
         <div class="p-5 border-t border-rosa-soft dark:border-white/10 bg-rosa-blush/50 dark:bg-white/5 space-y-4">
             <div class="space-y-1.5 text-sm">
                 <div class="flex justify-between text-slate-600 dark:text-slate-300">
@@ -414,36 +547,35 @@
         </div>
     </aside>
 
-    <!-- ==================== 2. DYNAMIC HERO SECTION ==================== -->
-    <section id="home" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-rosa-blush via-white to-white dark:from-rosa-night dark:via-rosa-night dark:to-rosa-nightCard">
-        <div id="parallaxOrb1" class="absolute top-20 -start-24 w-96 h-96 bg-rosa-primary/15 dark:bg-amber-400/10 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
-        <div id="parallaxOrb2" class="absolute bottom-10 -end-24 w-96 h-96 bg-rosa-teal/15 dark:bg-rosa-teal/10 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
+    <!-- ==================== 2. DYNAMIC HERO SECTION WITH LUXURY PHOTO FRAMES ==================== -->
+    <section id="home" class="relative pt-28 pb-14 lg:pt-36 lg:pb-20 overflow-hidden bg-gradient-to-b from-rosa-blush/90 via-transparent to-transparent dark:from-rosa-night/80 dark:via-transparent dark:to-transparent">
+        <div id="parallaxOrb1" class="absolute top-20 -start-24 w-96 h-96 bg-rosa-primary/15 dark:bg-rosa-primary/12 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
+        <div id="parallaxOrb2" class="absolute bottom-10 -end-24 w-96 h-96 bg-rosa-teal/15 dark:bg-rosa-teal/12 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Hero Copy -->
                 <div class="lg:col-span-6 space-y-6 text-center lg:text-start">
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 shadow-sm">
                         <span class="w-2.5 h-2.5 rounded-full bg-rosa-primary animate-ping"></span>
                         <span class="text-xs sm:text-sm font-extrabold text-rosa-deep dark:text-amber-300" data-i18n="heroBadge">
-                            الريادة في تصميم ابتسامة هوليود والتجميل الطبي
+                            الريادة في العلاج الطبيعي والجلدية والليزر الطبي
                         </span>
                     </div>
 
                     <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 dark:text-white leading-[1.22] tracking-tight">
-                        <span data-i18n="heroTitle1">جمال ابتسامتك وإشراقتك..</span>
-                        <span class="block text-gradient-rosa mt-1.5" data-i18n="heroTitle2">بلمسة فنية في مراكز روزا</span>
+                        <span data-i18n="heroTitle1">تعافيك وإشراقة بشرتك..</span>
+                        <span class="block text-gradient-rosa mt-1.5" data-i18n="heroTitle2">بدقة علمية وفخامة في مراكز روزا</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0" data-i18n="heroDesc">
-                        في <strong class="text-rosa-deep dark:text-amber-300">مراكز روزا</strong> نجمع بين دقة الطب الرقمي وفن التجميل لنمنحك ابتسامة طبيعية ساحرة وعناية متكاملة بالبشرة والليزر في أجواء من الفخامة والراحة بلا ألم.
+                        في <strong class="text-rosa-deep dark:text-amber-300">مراكز روزا</strong> نجمع بين أحدث بروتوكولات العلاج الطبيعي والتأهيل الحركي وتقنيات الجلدية والليزر المتقدمة في أجواء فاخرة ومريحة.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                         <a href="#smile-wizard" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white font-bold text-base shadow-rosa-glow transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
                             <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
-                            <span data-i18n="heroBtnQuiz">صمم ابتسامتك الآن</span>
+                            <span data-i18n="heroBtnQuiz">صمم خطتك العلاجية</span>
                         </a>
                         <button onclick="openCartDrawer()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white dark:bg-white/10 hover:bg-rosa-blush dark:hover:bg-white/15 text-rosa-deep dark:text-white border-2 border-rosa-primary/30 dark:border-white/15 hover:border-rosa-primary font-bold text-base transition-all flex items-center justify-center gap-2.5 shadow-sm">
                             <i class="fa-solid fa-bag-shopping text-xl text-rosa-teal"></i>
@@ -451,21 +583,20 @@
                         </button>
                     </div>
 
-                    <!-- Animated Statistics Counters -->
                     <div class="grid grid-cols-3 gap-4 pt-6 border-t border-rosa-soft dark:border-white/10">
-                        <div class="p-3.5 rounded-2xl bg-white dark:bg-rosa-nightCard border border-rosa-soft dark:border-white/10 shadow-sm">
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-rosa-nightCard/90 border border-rosa-soft dark:border-white/10 shadow-sm">
                             <div class="text-xl sm:text-2xl lg:text-3xl font-black text-rosa-deep dark:text-amber-300 flex items-center justify-center lg:justify-start gap-0.5">
                                 <span>+</span><span class="counter" data-target="15000">0</span>
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statSmiles">ابتسامة مشرقة</div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statSmiles">حالة تعافٍ وإشراقة</div>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-white dark:bg-rosa-nightCard border border-rosa-soft dark:border-white/10 shadow-sm">
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-rosa-nightCard/90 border border-rosa-soft dark:border-white/10 shadow-sm">
                             <div class="text-xl sm:text-2xl lg:text-3xl font-black text-rosa-teal flex items-center justify-center lg:justify-start gap-0.5">
                                 <span class="counter" data-target="99">0</span><span>%</span>
                             </div>
                             <div class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="statSatisfaction">رضا العملاء</div>
                         </div>
-                        <div class="p-3.5 rounded-2xl bg-white dark:bg-rosa-nightCard border border-rosa-soft dark:border-white/10 shadow-sm">
+                        <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-rosa-nightCard/90 border border-rosa-soft dark:border-white/10 shadow-sm">
                             <div class="text-xl sm:text-2xl lg:text-3xl font-black text-rosa-primary flex items-center justify-center lg:justify-start gap-0.5">
                                 <span>+</span><span class="counter" data-target="12">0</span>
                             </div>
@@ -474,51 +605,57 @@
                     </div>
                 </div>
 
-                <!-- Hero Visual Showcase -->
                 <div class="lg:col-span-6 relative">
                     <div class="relative mx-auto max-w-lg lg:max-w-none">
-                        <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white dark:border-white/10 bg-rosa-soft dark:bg-rosa-nightCard">
-                            <img 
-                                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85" 
-                                onerror="this.onerror=null;this.src='https://placehold.co/800x850/B76E79/FFFFFF?text=Rosa+Dental+%26+Aesthetics';"
-                                alt="Rosa Dental & Aesthetic Centers" 
-                                class="w-full h-[420px] sm:h-[520px] object-cover object-center"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-rosa-dark/65 via-transparent to-transparent"></div>
-                            
-                            <div class="absolute bottom-5 inset-x-5 bg-white/95 dark:bg-rosa-nightCard/95 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center justify-between border border-rosa-soft dark:border-white/10">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-11 h-11 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center text-xl">
-                                        <i class="fa-solid fa-crown"></i>
-                                    </div>
-                                    <div>
-                                        <p class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="heroCardTitle">ضمان معتمد من مراكز روزا</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="heroCardSub">خامات إيماكس الألمانية وتقنيات الليزر الحديثة</p>
-                                    </div>
+                        <div class="luxury-photo-frame">
+                            <div class="luxury-photo-frame-inner bg-rosa-soft dark:bg-rosa-nightCard">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x850/B76E79/FFFFFF?text=Rosa+PT%2C+Derm+%26+Laser';"
+                                    alt="Rosa Physical Therapy, Dermatology & Laser Centers" 
+                                    class="w-full h-[420px] sm:h-[510px] object-cover object-center transition-transform duration-700 hover:scale-105"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-rosa-dark/70 via-transparent to-transparent"></div>
+                                
+                                <div class="absolute top-4 start-4 px-3.5 py-1.5 rounded-full bg-rosa-night/75 backdrop-blur-md border border-rosa-primary/40 text-white text-[11px] font-extrabold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-rosa-teal animate-pulse"></span>
+                                    <span>ROSA CLINICAL & AESTHETIC</span>
                                 </div>
-                                <div class="flex text-amber-400 text-xs gap-0.5">
-                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+
+                                <div class="absolute bottom-5 inset-x-5 bg-white/95 dark:bg-rosa-nightCard/95 backdrop-blur-md p-4 rounded-2xl shadow-lg flex items-center justify-between border border-rosa-soft dark:border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-crown"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="heroCardTitle">ضمان معتمد من مراكز روزا</p>
+                                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="heroCardSub">أجهزة علاج طبيعي وتأهيل وأنظمة ليزر معتمدة</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex text-amber-400 text-xs gap-0.5">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="hidden sm:flex animate-float absolute -top-5 -start-5 bg-white dark:bg-rosa-nightCard p-4 rounded-2xl shadow-rosa border border-rosa-soft dark:border-white/10 items-center gap-3 z-20">
-                            <div class="w-12 h-12 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-primary flex items-center justify-center text-2xl">
-                                <i class="fa-solid fa-feather-pointed"></i>
+                        <div class="hidden sm:flex animate-float absolute -top-5 -start-5 bg-white dark:bg-rosa-nightCard p-3.5 rounded-2xl shadow-rosa border-2 border-rosa-primary/35 items-center gap-3 z-20">
+                            <div class="w-12 h-12 rounded-xl overflow-hidden border border-rosa-primary/40 shrink-0">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=200&q=80" alt="Physical Therapy" class="w-full h-full object-cover">
                             </div>
                             <div>
-                                <div class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="floatPainTitle">تخدير رقمي ذكي</div>
-                                <div class="text-xs text-rosa-teal font-bold" data-i18n="floatPainSub">تجربة فاخرة بدون ألم 100%</div>
+                                <div class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="floatPainTitle">تأهيل وعناية آمنة</div>
+                                <div class="text-xs text-rosa-teal font-bold" data-i18n="floatPainSub">بروتوكولات مدروسة ونتائج موثوقة</div>
                             </div>
                         </div>
 
                         <div class="hidden sm:flex animate-float-delayed absolute top-1/3 -end-6 bg-white dark:bg-rosa-nightCard p-4 rounded-2xl shadow-rosa border border-rosa-soft dark:border-white/10 items-center gap-3 z-20">
                             <div class="w-11 h-11 rounded-xl bg-rosa-teal text-white flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-cube"></i>
+                                <i class="fa-solid fa-bolt"></i>
                             </div>
                             <div>
-                                <div class="text-xs font-bold text-rosa-primary">ROSA 3D DSD</div>
-                                <div class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="float3dSub">شاهد ابتسامتك قبل البدء</div>
+                                <div class="text-xs font-bold text-rosa-primary">ROSA LASER & DERM</div>
+                                <div class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="float3dSub">تقييم دقيق وخطة مخصصة</div>
                             </div>
                         </div>
                     </div>
@@ -528,8 +665,199 @@
         </div>
     </section>
 
+    <!-- ==================== 2.5 INTERACTIVE STORIES & EXCLUSIVE OFFERS SHOWCASE ==================== -->
+    <section id="stories-offers" class="py-16 lg:py-22 relative overflow-hidden border-y border-rosa-soft/70 dark:border-white/10 bg-white/60 dark:bg-rosa-nightCard/55 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 font-extrabold text-xs mb-2.5 border border-rosa-soft dark:border-white/10">
+                        <i class="fa-solid fa-bolt text-rosa-teal"></i>
+                        <span data-i18n="storiesTag">يوميات وعروض مراكز روزا</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white" data-i18n="storiesTitle">
+                        قصص النجاح والعروض الحصرية
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md" data-i18n="storiesSubtitle">
+                    تصفح القصص اليومية من داخل العيادة أو احجز باقات العلاج الطبيعي والجلدية والليزر بخصم فوري وإضافتها للسلة بنقرة واحدة.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar pb-4 mb-10 reveal">
+                <button type="button" onclick="openStoryViewer(0)" class="flex flex-col items-center gap-2 shrink-0 group">
+                    <div class="story-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-rosa-night bg-rosa-soft">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=300&q=80" alt="Story 1" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 group-hover:text-rosa-primary" data-i18n="storyLabel0">تأهيل الفقرات والمفاصل</span>
+                </button>
+
+                <button type="button" onclick="openStoryViewer(1)" class="flex flex-col items-center gap-2 shrink-0 group">
+                    <div class="story-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-rosa-night bg-rosa-soft">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=300&q=80" alt="Story 2" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 group-hover:text-rosa-primary" data-i18n="storyLabel1">نضارة الجلدية</span>
+                </button>
+
+                <button type="button" onclick="openStoryViewer(2)" class="flex flex-col items-center gap-2 shrink-0 group">
+                    <div class="story-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-rosa-night bg-rosa-soft">
+                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=300&q=80" alt="Story 3" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 group-hover:text-rosa-primary" data-i18n="storyLabel2">ليزر إزالة الشعر</span>
+                </button>
+
+                <button type="button" onclick="openStoryViewer(3)" class="flex flex-col items-center gap-2 shrink-0 group">
+                    <div class="story-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-rosa-night bg-rosa-soft">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=300&q=80" alt="Story 4" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 group-hover:text-rosa-primary" data-i18n="storyLabel3">علاج طبيعي رياضي</span>
+                </button>
+
+                <button type="button" onclick="openStoryViewer(4)" class="flex flex-col items-center gap-2 shrink-0 group">
+                    <div class="story-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full">
+                        <div class="w-full h-full rounded-full overflow-hidden border-2 border-white dark:border-rosa-night bg-rosa-soft">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Story 5" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200 group-hover:text-rosa-primary" data-i18n="storyLabel4">ليزر كربوني وتجديد</span>
+                </button>
+            </div>
+
+            <!-- Framed Exclusive Offer Cards Grid (PT, Dermatology, Laser) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <div class="luxury-photo-frame tilt-card">
+                    <div class="luxury-photo-frame-inner bg-white dark:bg-rosa-night flex flex-col h-full">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="Physical Therapy Package" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-rosa-dark/80 via-rosa-dark/20 to-transparent"></div>
+                            <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-rosa-teal text-white text-[11px] font-black shadow">خصم 25%</span>
+                            <div class="absolute bottom-3 inset-x-4 text-white">
+                                <h3 class="font-black text-base" data-i18n="offer1Title">باقة العلاج الطبيعي والتأهيل</h3>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="offer1Desc">
+                                تقييم حركي شامل + 6 جلسات علاج طبيعي وتأهيل عميق للظهر والمفاصل.
+                            </p>
+                            <div class="flex items-center justify-between pt-3 border-t border-rosa-soft dark:border-white/10">
+                                <div>
+                                    <span class="text-[11px] line-through text-slate-400 block">5,600 EGP</span>
+                                    <span class="text-base font-black text-rosa-deep dark:text-amber-300">4,200 EGP</span>
+                                </div>
+                                <button type="button" onclick="addOfferToCart('offer-pt', 'باقة العلاج الطبيعي والتأهيل', 'Physical Therapy & Rehab Package', 4200)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white text-xs font-extrabold shadow-rosa-glow hover:opacity-95 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span data-i18n="claimOfferBtn">احجز العرض</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="luxury-photo-frame tilt-card">
+                    <div class="luxury-photo-frame-inner bg-white dark:bg-rosa-night flex flex-col h-full">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80" alt="Dermatology Package" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-rosa-dark/80 via-rosa-dark/20 to-transparent"></div>
+                            <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-rosa-primary text-white text-[11px] font-black shadow">عناية جلدية</span>
+                            <div class="absolute bottom-3 inset-x-4 text-white">
+                                <h3 class="font-black text-base" data-i18n="offer2Title">باقة الجلدية والنضارة العميقة</h3>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="offer2Desc">
+                                3 جلسات علاج وتنظيف طبي للجلدية + بروتوكول ترطيب وتوحيد لون البشرة.
+                            </p>
+                            <div class="flex items-center justify-between pt-3 border-t border-rosa-soft dark:border-white/10">
+                                <div>
+                                    <span class="text-[11px] line-through text-slate-400 block">4,500 EGP</span>
+                                    <span class="text-base font-black text-rosa-teal">2,950 EGP</span>
+                                </div>
+                                <button type="button" onclick="addOfferToCart('offer-derm', 'باقة الجلدية والنضارة العميقة', 'Dermatology & Skin Glow Package', 2950)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rosa-teal to-rosa-tealDark text-white text-xs font-extrabold shadow-teal-glow hover:opacity-95 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span data-i18n="claimOfferBtn">احجز العرض</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="luxury-photo-frame tilt-card">
+                    <div class="luxury-photo-frame-inner bg-white dark:bg-rosa-night flex flex-col h-full">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Laser Package" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-rosa-dark/80 via-rosa-dark/20 to-transparent"></div>
+                            <span class="absolute top-3 start-3 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black shadow">عرض الشهر</span>
+                            <div class="absolute bottom-3 inset-x-4 text-white">
+                                <h3 class="font-black text-base" data-i18n="offer3Title">باقة الليزر الطبي المتكاملة</h3>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="offer3Desc">
+                                جلسة ليزر متطورة + فحص وتبريد طبي متكامل لنتائج دقيقة وسريعة.
+                            </p>
+                            <div class="flex items-center justify-between pt-3 border-t border-rosa-soft dark:border-white/10">
+                                <div>
+                                    <span class="text-[11px] line-through text-slate-400 block">3,400 EGP</span>
+                                    <span class="text-base font-black text-rosa-deep dark:text-amber-300">2,400 EGP</span>
+                                </div>
+                                <button type="button" onclick="addOfferToCart('offer-laser', 'باقة الليزر الطبي المتكاملة', 'Advanced Medical Laser Package', 2400)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white text-xs font-extrabold shadow-rosa-glow hover:opacity-95 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span data-i18n="claimOfferBtn">احجز العرض</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Interactive Story Viewer Modal -->
+    <div id="storyViewerModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-md rounded-[2.25rem] overflow-hidden bg-rosa-nightCard border-2 border-rosa-primary/40 shadow-2xl">
+            <div id="storyProgressBars" class="absolute top-3 inset-x-4 z-20 flex gap-1.5"></div>
+            <div class="absolute top-7 inset-x-4 z-20 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rosa-primary to-rosa-deep text-white flex items-center justify-center text-xs font-black">R</div>
+                    <div>
+                        <div id="storyViewerTitle" class="text-xs font-black text-white">مراكز روزا</div>
+                        <div id="storyViewerSub" class="text-[10px] text-rosa-teal font-bold">ROSA STORIES</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeStoryViewer()" class="w-9 h-9 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="relative h-[500px] sm:h-[540px]">
+                <img id="storyViewerImg" src="" alt="Story" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40"></div>
+                <button type="button" onclick="prevStory()" aria-label="Previous Story" class="absolute inset-y-16 start-0 w-1/3 z-10"></button>
+                <button type="button" onclick="nextStory()" aria-label="Next Story" class="absolute inset-y-16 end-0 w-1/3 z-10"></button>
+
+                <div class="absolute bottom-6 inset-x-5 z-20 space-y-3 text-white">
+                    <span id="storyViewerBadge" class="inline-block px-3 py-1 rounded-full bg-rosa-teal text-white text-[11px] font-black">عرض خاص</span>
+                    <h3 id="storyViewerHeadline" class="text-xl font-black leading-snug"></h3>
+                    <p id="storyViewerDesc" class="text-xs text-white/85 leading-relaxed"></p>
+                    <button type="button" onclick="bookCurrentStoryOffer()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white text-xs font-black shadow-rosa-glow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span data-i18n="storyAddOfferBtn">أضف العرض للسلة الآن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== 3. INTERACTIVE SERVICES SHOWCASE WITH ADD-TO-CART ==================== -->
-    <section id="services" class="py-20 lg:py-28 bg-white dark:bg-rosa-night relative">
+    <section id="services" class="py-20 lg:py-28 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-3xl mx-auto mb-10 reveal">
@@ -537,40 +865,34 @@
                     تخصصات مراكز روزا المتكاملة
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-4" data-i18n="servicesTitle">
-                    رعاية شاملة لجمال ابتسامتك وبشرتك
+                    رعاية شاملة في العلاج الطبيعي والجلدية والليزر
                 </h2>
                 <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg" data-i18n="servicesSubtitle">
-                    اختر القسم المناسب لاستعراض خدماتنا، ويمكنك إضافة أي باقة مباشرة إلى سلة الحجز والدفع.
+                    اختر التخصص المناسب لاستعراض خدماتنا، ويمكنك إضافة أي باقة مباشرة إلى سلة الحجز والدفع.
                 </p>
             </div>
 
-            <!-- Interactive Category Filter Tabs -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal">
                 <button onclick="filterServices('all')" data-cat="all" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-gradient-to-r from-rosa-primary to-rosa-deep text-white shadow-rosa-glow" data-i18n="catAll">
                     جميع التخصصات
                 </button>
-                <button onclick="filterServices('cosmetic')" data-cat="cosmetic" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catCosmetic">
-                    تجميل الأسنان
+                <button onclick="filterServices('pt')" data-cat="pt" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catPt">
+                    العلاج الطبيعي
                 </button>
-                <button onclick="filterServices('implants')" data-cat="implants" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catImplants">
-                    زراعة الأسنان
+                <button onclick="filterServices('derm')" data-cat="derm" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catDerm">
+                    الجلدية
                 </button>
-                <button onclick="filterServices('ortho')" data-cat="ortho" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catOrtho">
-                    التقويم الشفاف
-                </button>
-                <button onclick="filterServices('skin')" data-cat="skin" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catSkin">
-                    العناية بالبشرة والليزر
+                <button onclick="filterServices('laser')" data-cat="laser" class="srv-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-rosa-soft border border-rosa-soft dark:border-white/10" data-i18n="catLaser">
+                    الليزر
                 </button>
             </div>
 
-            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
         </div>
     </section>
 
     <!-- ==================== 4. INTERACTIVE BEFORE & AFTER SLIDER ==================== -->
-    <section id="before-after" class="py-20 lg:py-28 bg-gradient-to-b from-rosa-blush/80 to-white dark:from-rosa-nightCard dark:to-rosa-night">
+    <section id="before-after" class="py-20 lg:py-28 bg-gradient-to-b from-rosa-blush/80 to-transparent dark:from-rosa-nightCard/80 dark:to-transparent">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-3xl mx-auto mb-12 reveal">
@@ -587,45 +909,47 @@
 
             <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
                 <button onclick="selectCase(0)" id="caseBtn0" class="case-tab px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-r from-rosa-primary to-rosa-deep text-white shadow-rosa-glow">
-                    <i class="fa-solid fa-gem me-1.5"></i>
-                    <span data-i18n="caseTab0">ابتسامة هوليود فينير</span>
+                    <i class="fa-solid fa-person-walking me-1.5"></i>
+                    <span data-i18n="caseTab0">تأهيل العمود الفقري</span>
                 </button>
                 <button onclick="selectCase(1)" id="caseBtn1" class="case-tab px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-primary">
-                    <i class="fa-solid fa-teeth-open me-1.5"></i>
-                    <span data-i18n="caseTab1">التقويم الشفاف</span>
+                    <i class="fa-solid fa-sparkles me-1.5"></i>
+                    <span data-i18n="caseTab1">علاج تصبغات الجلدية</span>
                 </button>
                 <button onclick="selectCase(2)" id="caseBtn2" class="case-tab px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-primary">
-                    <i class="fa-solid fa-wand-magic-sparkles me-1.5"></i>
-                    <span data-i18n="caseTab2">تبييض الأسنان بالليزر</span>
+                    <i class="fa-solid fa-bolt me-1.5"></i>
+                    <span data-i18n="caseTab2">جلسات الليزر الطبي</span>
                 </button>
                 <button onclick="selectCase(3)" id="caseBtn3" class="case-tab px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-primary">
-                    <i class="fa-solid fa-tooth me-1.5"></i>
-                    <span data-i18n="caseTab3">زراعة الأسنان الفورية</span>
+                    <i class="fa-solid fa-heart-pulse me-1.5"></i>
+                    <span data-i18n="caseTab3">تأهيل المفاصل والركبة</span>
                 </button>
             </div>
 
-            <div class="bg-white dark:bg-rosa-nightCard rounded-[2.25rem] p-4 sm:p-8 shadow-rosa border border-rosa-soft dark:border-white/10 reveal">
+            <div class="bg-white/95 dark:bg-rosa-nightCard/95 rounded-[2.25rem] p-4 sm:p-8 shadow-rosa border border-rosa-soft dark:border-white/10 reveal">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     
                     <div class="lg:col-span-7">
-                        <div id="baContainer" class="ba-container relative w-full h-[310px] sm:h-[430px] rounded-2xl shadow-inner border border-rosa-soft dark:border-white/10">
-                            <div class="w-full h-full relative">
-                                <img id="baAfterImg" src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=85" alt="After Dental Treatment" class="w-full h-full object-cover">
-                                <span class="absolute top-4 end-4 bg-rosa-teal/95 backdrop-blur-md text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow" data-i18n="labelAfter">
-                                    بعد العلاج ✨
-                                </span>
-                            </div>
+                        <div class="luxury-photo-frame">
+                            <div id="baContainer" class="ba-container relative w-full h-[310px] sm:h-[430px] rounded-[1.6rem] shadow-inner">
+                                <div class="w-full h-full relative">
+                                    <img id="baAfterImg" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85" alt="After Treatment" class="w-full h-full object-cover">
+                                    <span class="absolute top-4 end-4 bg-rosa-teal/95 backdrop-blur-md text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow" data-i18n="labelAfter">
+                                        بعد العلاج ✨
+                                    </span>
+                                </div>
 
-                            <div id="baBeforeWrapper" class="ba-before">
-                                <img id="baBeforeImg" src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=85" alt="Before Dental Treatment" class="w-full h-full object-cover" style="filter: sepia(0.42) brightness(0.82) contrast(0.95);">
-                                <span class="absolute top-4 start-4 bg-slate-900/80 backdrop-blur-md text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow" data-i18n="labelBefore">
-                                    قبل العلاج
-                                </span>
-                            </div>
+                                <div id="baBeforeWrapper" class="ba-before">
+                                    <img id="baBeforeImg" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85" alt="Before Treatment" class="w-full h-full object-cover" style="filter: sepia(0.42) brightness(0.82) contrast(0.95);">
+                                    <span class="absolute top-4 start-4 bg-slate-900/80 backdrop-blur-md text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow" data-i18n="labelBefore">
+                                        قبل العلاج
+                                    </span>
+                                </div>
 
-                            <div id="baHandle" class="ba-handle" role="slider" aria-label="Before and After comparison slider" tabindex="0">
-                                <div class="ba-handle-circle">
-                                    <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                                <div id="baHandle" class="ba-handle" role="slider" aria-label="Before and After comparison slider" tabindex="0">
+                                    <div class="ba-handle-circle">
+                                        <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -634,23 +958,23 @@
                     <div class="lg:col-span-5 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 text-xs font-extrabold">
                             <i class="fa-solid fa-clipboard-check"></i>
-                            <span id="caseBadgeText">حالة #104 - تصميم ابتسامة رقمي</span>
+                            <span id="caseBadgeText">حالة #104 - علاج طبيعي وتأهيل حركي</span>
                         </div>
                         <h3 id="caseTitleText" class="text-2xl font-black text-slate-900 dark:text-white">
-                            عدسات إيماكس فائقة الرقة (16 وحدة)
+                            برنامج تأهيل العمود الفقري وتخفيف الألم
                         </h3>
                         <p id="caseDescText" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                            تم تصميم الابتسامة رقمياً لتتناسب مع ملامح الوجه ولون البشرة الطبيعي، دون برد جائر للأسنان، مع إغلاق الفراغات وتوحيد اللون بدرجة بياض طبيعية جذابة.
+                            تطبيق برنامج علاج طبيعي وتأهيل وظيفي لتحسين استقامة الحركة وتقليل آلام الظهر والرقبة بشكل ملحوظ.
                         </p>
 
                         <div class="grid grid-cols-2 gap-4 pt-2">
                             <div class="p-3.5 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10">
                                 <span class="text-xs text-slate-500 dark:text-slate-400 block" data-i18n="caseDurationLabel">مدة العلاج</span>
-                                <span id="caseDurationVal" class="font-extrabold text-slate-900 dark:text-white text-sm">جلستان فقط</span>
+                                <span id="caseDurationVal" class="font-extrabold text-slate-900 dark:text-white text-sm">6 جلسات تأهيل</span>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10">
                                 <span class="text-xs text-slate-500 dark:text-slate-400 block" data-i18n="caseMaterialLabel">التقنية المستخدمة</span>
-                                <span id="caseMaterialVal" class="font-extrabold text-rosa-teal text-sm">3D DSD + E.max</span>
+                                <span id="caseMaterialVal" class="font-extrabold text-rosa-teal text-sm">علاج طبيعي + تمارين موجهة</span>
                             </div>
                         </div>
 
@@ -665,19 +989,19 @@
         </div>
     </section>
 
-    <!-- ==================== 5. INTERACTIVE "DESIGN YOUR SMILE" WIZARD ==================== -->
-    <section id="smile-wizard" class="py-20 lg:py-28 bg-white dark:bg-rosa-night relative overflow-hidden">
+    <!-- ==================== 5. INTERACTIVE CARE PLAN WIZARD ==================== -->
+    <section id="smile-wizard" class="py-20 lg:py-28 relative overflow-hidden">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             <div class="text-center mb-10 reveal">
                 <span class="inline-block px-4 py-1.5 rounded-full bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 font-extrabold text-xs uppercase tracking-wider mb-3 border border-rosa-soft dark:border-white/10" data-i18n="wizardTag">
-                    معالج روزا الذكي للابتسامة
+                    معالج روزا الذكي للخطط العلاجية
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3" data-i18n="wizardTitle">
-                    صمم ابتسامتك في 3 خطوات سريعة
+                    صمم خطتك العلاجية في 3 خطوات سريعة
                 </h2>
                 <p class="text-slate-600 dark:text-slate-300" data-i18n="wizardDesc">
-                    أجب عن 3 أسئلة بسيطة لنرشح لك الخطة الأنسب مع كود خصم فوري خاص بمراكز روزا.
+                    أجب عن 3 أسئلة بسيطة لنرشح لك الخطة الأنسب في العلاج الطبيعي أو الجلدية أو الليزر مع كود خصم فوري.
                 </p>
             </div>
 
@@ -695,46 +1019,46 @@
 
                 <div id="wizardStep1" class="wizard-step space-y-5">
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white text-center" data-i18n="q1Title">
-                        ما هو هدفك الأساسي من زيارة مراكز روزا؟
+                        ما هو التخصص والهدف الأساسي من زيارتك لمراكز روزا؟
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <button type="button" onclick="selectWizardGoal('hollywood', 'ابتسامة هوليود وعدسات إيماكس')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
+                        <button type="button" onclick="selectWizardGoal('pt-spine', 'العلاج الطبيعي وتأهيل الظهر والمفاصل')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
                             <div class="w-12 h-12 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-amber-300 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-crown"></i>
+                                <i class="fa-solid fa-person-walking"></i>
                             </div>
                             <div>
-                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt1">ابتسامة هوليود متكاملة</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt1Sub">لون موحد وتناسق مثالي للأسنان</div>
+                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt1">علاج طبيعي وتأهيل حركي</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt1Sub">تخفيف الآلام واستعادة المرونة</div>
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectWizardGoal('whitening', 'تبييض الأسنان بالليزر')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
+                        <button type="button" onclick="selectWizardGoal('derm-glow', 'الجلدية وعلاج ونضارة البشرة')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
                             <div class="w-12 h-12 rounded-xl bg-rosa-teal/10 text-rosa-teal flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <i class="fa-solid fa-sparkles"></i>
                             </div>
                             <div>
-                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt2">تبييض فوري بالليزر</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt2Sub">إشراقة سريعة في جلسة واحدة</div>
+                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt2">الجلدية وعلاج البشرة</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt2Sub">توحيد اللون وعلاج التصبغات</div>
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectWizardGoal('ortho', 'التقويم الشفاف Invisalign')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
+                        <button type="button" onclick="selectWizardGoal('laser-hair', 'جلسات الليزر الطبي المتقدمة')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
                             <div class="w-12 h-12 rounded-xl bg-rosa-blush dark:bg-white/10 text-rosa-primary flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-teeth-open"></i>
+                                <i class="fa-solid fa-bolt"></i>
                             </div>
                             <div>
-                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt3">اصطفاف الأسنان بدون أسلاك</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt3Sub">تقويم شفاف مريح وقابل للإزالة</div>
+                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt3">جلسات الليزر الطبي</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt3Sub">أجهزة حديثة بأعلى درجات الأمان</div>
                             </div>
                         </button>
 
-                        <button type="button" onclick="selectWizardGoal('implant', 'زراعة الأسنان الفورية')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
+                        <button type="button" onclick="selectWizardGoal('pt-consult', 'استشارة وفحص تخصصي شامل')" class="wizard-option p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-start transition-all flex items-center gap-4 group">
                             <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-400/10 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-tooth"></i>
+                                <i class="fa-solid fa-stethoscope"></i>
                             </div>
                             <div>
-                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt4">تعويض أسنان مفقودة</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt4Sub">زراعة رقمية وثبات دائم</div>
+                                <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="q1Opt4">تقييم واستشارة طبية</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q1Opt4Sub">تحديد عدد الجلسات والبرنامج</div>
                             </div>
                         </button>
                     </div>
@@ -742,25 +1066,25 @@
 
                 <div id="wizardStep2" class="wizard-step hidden space-y-5">
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white text-center" data-i18n="q2Title">
-                        ما هي درجة الإشراقة والطبيعية المفضلة لديك؟
+                        ما هي الأولوية الأساسية في خطتك العلاجية؟
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <button type="button" onclick="selectWizardShade('Natural Hollywood')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
-                            <div class="w-10 h-10 mx-auto rounded-full bg-slate-100 border-2 border-rosa-primary/30 shadow-inner"></div>
-                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt1">أبيض طبيعي (BL3)</div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt1Sub">تناغم مثالي وواقعي جداً</p>
+                        <button type="button" onclick="selectWizardShade('Pain Relief & Rehab')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-rosa-blush border-2 border-rosa-primary/30 flex items-center justify-center text-rosa-deep"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt1">تخفيف الألم والتأهيل التدريجي</div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt1Sub">راحة حركية واستقرار مستدام</p>
                         </button>
 
-                        <button type="button" onclick="selectWizardShade('Bright Celebrity')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
-                            <div class="w-10 h-10 mx-auto rounded-full bg-white border-2 border-rosa-teal shadow-md"></div>
-                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt2">إشراقة المشاهير (BL2)</div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt2Sub">بياض لافت وحيوي</p>
+                        <button type="button" onclick="selectWizardShade('Skin Radiance')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-rosa-teal/15 border-2 border-rosa-teal flex items-center justify-center text-rosa-teal"><i class="fa-solid fa-sparkles"></i></div>
+                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt2">نضارة وصفاء البشرة</div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt2Sub">توازن وعناية جلدية متكاملة</p>
                         </button>
 
-                        <button type="button" onclick="selectWizardShade('Ultra Glam')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
-                            <div class="w-10 h-10 mx-auto rounded-full bg-white ring-2 ring-rosa-primary shadow-lg"></div>
-                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt3">إطلالة جلام (BL1)</div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt3Sub">أقصى درجة لمعان وتألق</p>
+                        <button type="button" onclick="selectWizardShade('Precision Laser')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary text-center transition-all space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-amber-600"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="q2Opt3">نتائج ليزر دقيقة ومريحة</div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="q2Opt3Sub">جلسات سريعة بأجهزة متطورة</p>
                         </button>
                     </div>
                     <div class="text-center pt-2">
@@ -772,7 +1096,7 @@
 
                 <div id="wizardStep3" class="wizard-step hidden space-y-5">
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white text-center" data-i18n="q3Title">
-                        متى تفضل بدء رحلة ابتسامتك؟
+                        متى تفضل بدء خطتك العلاجية؟
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <button type="button" onclick="finishWizard('هذا الأسبوع')" class="p-5 rounded-2xl bg-white dark:bg-white/5 hover:bg-rosa-blush dark:hover:bg-white/10 border-2 border-rosa-soft dark:border-white/10 hover:border-rosa-primary font-extrabold text-slate-900 dark:text-white transition-all" data-i18n="q3Opt1">
@@ -824,14 +1148,10 @@
         </div>
     </section>
 
-    <!-- ==================== 6. SPOTLIGHT MEDICAL & AESTHETIC TEAM (STAR-STYLE SHOWCASE) ==================== -->
-    <section id="doctors" class="py-20 lg:py-28 bg-rosa-blush/70 dark:bg-rosa-night relative overflow-hidden">
-        <!-- Subtle Grid & Ambient Glow -->
-        <div class="absolute inset-0 opacity-[0.04] dark:opacity-[0.07] pointer-events-none" style="background-image: linear-gradient(to right, #9E4758 1px, transparent 1px), linear-gradient(to bottom, #9E4758 1px, transparent 1px); background-size: 48px 48px;"></div>
-
+    <!-- ==================== 6. SPOTLIGHT MEDICAL & AESTHETIC TEAM ==================== -->
+    <section id="doctors" class="py-20 lg:py-28 bg-rosa-blush/70 dark:bg-rosa-nightCard/75 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
-            <!-- Top Row: View All Doctors Button (Start) + Section Title (End) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 reveal">
                 <div>
                     <button type="button" onclick="toggleAllDoctorsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-extrabold shadow-rosa-glow transition-all inline-flex items-center gap-2.5">
@@ -842,7 +1162,7 @@
 
                 <div class="text-start sm:text-end">
                     <span class="block text-xs font-extrabold text-rosa-teal tracking-wide mb-1" data-i18n="docsTag">
-                        نخبة الأطباء في مراكز روزا
+                        نخبة الأطباء والأخصائيين في مراكز روزا
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white" data-i18n="docsTitle">
                         أطباؤنا الخبراء
@@ -850,23 +1170,21 @@
                 </div>
             </div>
 
-            <!-- Main Spotlight Stage: Doctor Info + Thumbnails (Left/Start) & Framed Portrait (Right/End) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
                 
-                <!-- Spotlight Details & Thumbnail Strip -->
                 <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
                     <div class="space-y-2">
                         <h3 id="spotlightDocName" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white">
                             د. نور الدين
                         </h3>
                         <p id="spotlightDocRole" class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-300">
-                            أخصائية تقويم الأسنان الشفاف وعلاج اللثة
+                            أخصائية الأمراض الجلدية وعلاج البشرة
                         </p>
                         <p id="spotlightDocSubRole" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
-                            أخصائية تقويم شفاف • فرع النخبة
+                            جلدية ونضارة • فرع النخبة (+11 سنة خبرة)
                         </p>
                         <p id="spotlightDocBio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1 max-w-xl">
-                            خبيرة في حالات التقويم الشفاف غير المرئي وتجميل وتوريد اللثة بالليزر الدقيق بأعلى درجات الراحة.
+                            متخصصة في تشخيص وعلاج مشكلات البشرة والتصبغات وآثار الحبوب ببروتوكولات طبية متوازنة.
                         </p>
                     </div>
 
@@ -881,13 +1199,9 @@
                         </button>
                     </div>
 
-                    <!-- Doctor Thumbnails Selector Strip -->
                     <div class="pt-4 space-y-3">
-                        <div id="doctorThumbsStrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2">
-                            <!-- Populated dynamically via JS -->
-                        </div>
+                        <div id="doctorThumbsStrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2"></div>
 
-                        <!-- Previous / Next Spotlight Arrows -->
                         <div class="flex items-center gap-2.5 pt-1">
                             <button type="button" onclick="prevSpotlightDoctor()" aria-label="Previous Doctor" class="w-10 h-10 rounded-full bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 hover:border-rosa-primary text-slate-700 dark:text-white flex items-center justify-center transition-all shadow-sm">
                                 <i class="fa-solid fa-chevron-right rtl:rotate-0 ltr:rotate-180 text-xs"></i>
@@ -900,16 +1214,17 @@
                     </div>
                 </div>
 
-                <!-- Spotlight Portrait Frame (Rounded Luxury Frame) -->
                 <div class="lg:col-span-6 order-1 lg:order-2">
-                    <div class="relative mx-auto max-w-md lg:max-w-lg rounded-[2.75rem] border border-rosa-primary/35 dark:border-amber-300/30 bg-gradient-to-b from-rosa-blush/60 to-rosa-soft/80 dark:from-white/[0.04] dark:to-white/[0.01] pt-6 px-4 sm:px-6 overflow-hidden shadow-2xl">
-                        <img 
-                            id="spotlightDocImg" 
-                            src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85" 
-                            onerror="this.onerror=null;this.src='https://placehold.co/700x780/B76E79/FFFFFF?text=Rosa+Doctor';"
-                            alt="Spotlight Doctor" 
-                            class="w-full h-[360px] sm:h-[440px] object-cover object-top rounded-t-[2rem] transition-all duration-300"
-                        >
+                    <div class="luxury-photo-frame mx-auto max-w-md lg:max-w-lg">
+                        <div class="luxury-photo-frame-inner bg-gradient-to-b from-rosa-blush/60 to-rosa-soft/80 dark:from-rosa-night dark:to-rosa-nightCard pt-5 px-4 sm:px-6">
+                            <img 
+                                id="spotlightDocImg" 
+                                src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/700x780/B76E79/FFFFFF?text=Rosa+Specialist';"
+                                alt="Spotlight Specialist" 
+                                class="w-full h-[360px] sm:h-[440px] object-cover object-top rounded-t-[1.75rem] transition-all duration-300"
+                            >
+                        </div>
                     </div>
                 </div>
 
@@ -922,21 +1237,19 @@
         <div class="bg-white dark:bg-rosa-nightCard rounded-[2rem] max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-rosa-soft dark:border-white/10 space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-rosa-soft dark:border-white/10">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" data-i18n="allDoctorsModalTitle">جميع أطباء مراكز روزا</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="allDoctorsModalSub">اختر أي طبيب لعرضه في المنصة أو الحجز المباشر معه</p>
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" data-i18n="allDoctorsModalTitle">جميع أطباء وأخصائيي مراكز روزا</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="allDoctorsModalSub">اختر أي طبيب أو أخصائي لعرضه في المنصة أو الحجز المباشر معه</p>
                 </div>
                 <button type="button" onclick="toggleAllDoctorsModal()" class="w-10 h-10 rounded-xl bg-rosa-blush dark:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="allDoctorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated dynamically via JS -->
-            </div>
+            <div id="allDoctorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
     </div>
 
     <!-- ==================== 7. TESTIMONIALS CAROUSEL ==================== -->
-    <section id="testimonials" class="py-20 lg:py-28 bg-white dark:bg-rosa-night">
+    <section id="testimonials" class="py-20 lg:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
@@ -945,7 +1258,7 @@
                         آراء وتجارب عملاء مراكز روزا
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white" data-i18n="revTitle">
-                        ثقة تتجدد مع كل ابتسامة
+                        ثقة تتجدد مع كل رحلة تعافٍ وإشراقة
                     </h2>
                 </div>
 
@@ -960,16 +1273,16 @@
             </div>
 
             <div id="reviewsTrack" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-4">
-                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
+                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard/95 p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <div class="flex text-amber-400 text-sm gap-1">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">هوليود سمايل</span>
+                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">علاج طبيعي</span>
                         </div>
                         <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed" data-i18n="rev1Text">
-                            "تجربة راقية جداً في مراكز روزا من لحظة الدخول وحتى استلام النتيجة. الابتسامة طبيعية للغاية والاهتمام بالتفاصيل يفوق التوقعات."
+                            "تجربة راقية جداً في مراكز روزا في العلاج الطبيعي؛ تحسن واضح في الحركة وتخفيف الألم مع متابعة دقيقة."
                         </p>
                     </div>
                     <div class="flex items-center gap-3 pt-6 mt-6 border-t border-rosa-soft dark:border-white/10">
@@ -981,16 +1294,16 @@
                     </div>
                 </div>
 
-                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
+                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard/95 p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <div class="flex text-amber-400 text-sm gap-1">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">زراعة فورية</span>
+                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">تأهيل حركي</span>
                         </div>
                         <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed" data-i18n="rev2Text">
-                            "كنت متردداً من زراعة الأسنان بسبب الخوف من الألم، لكن التقنية المستخدمة في روزا جعلت الجلسة مريحة وسريعة جداً."
+                            "بدأت جلسات التأهيل الحركي في روزا وكانت الخطوات واضحة ومريحة جداً مع فريق متعاون ومحترف."
                         </p>
                     </div>
                     <div class="flex items-center gap-3 pt-6 mt-6 border-t border-rosa-soft dark:border-white/10">
@@ -1002,16 +1315,16 @@
                     </div>
                 </div>
 
-                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
+                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard/95 p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <div class="flex text-amber-400 text-sm gap-1">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">تقويم شفاف</span>
+                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">جلدية وليزر</span>
                         </div>
                         <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed" data-i18n="rev3Text">
-                            "التقويم الشفاف عملي جداً ومريح في العمل والمناسبات، والمتابعة المستمرة من الفريق الطبي في روزا ممتازة."
+                            "قسم الجلدية والليزر في مراكز روزا منظم للغاية والاهتمام بالتفاصيل والتعقيم يبعث على الطمأنينة."
                         </p>
                     </div>
                     <div class="flex items-center gap-3 pt-6 mt-6 border-t border-rosa-soft dark:border-white/10">
@@ -1023,16 +1336,16 @@
                     </div>
                 </div>
 
-                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
+                <div class="min-w-[310px] sm:min-w-[370px] bg-rosa-blush/55 dark:bg-rosa-nightCard/95 p-7 rounded-[2rem] border border-rosa-soft dark:border-white/10 flex flex-col justify-between shrink-0">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <div class="flex text-amber-400 text-sm gap-1">
                                 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                             </div>
-                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">تبييض وليزر</span>
+                            <span class="text-xs font-bold text-rosa-teal bg-white dark:bg-white/10 px-3 py-1 rounded-full">ليزر وبشرة</span>
                         </div>
                         <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed" data-i18n="rev4Text">
-                            "أجواء الفخامة والنظافة والتعقيم في مراكز روزا تبعث على الطمأنينة، والنتيجة ظهرت من أول جلسة بدون حساسية تذكر."
+                            "أجواء الفخامة والراحة في مراكز روزا ممتازة والنتائج في جلسات الليزر والعناية بالبشرة واضحة من البداية."
                         </p>
                     </div>
                     <div class="flex items-center gap-3 pt-6 mt-6 border-t border-rosa-soft dark:border-white/10">
@@ -1048,11 +1361,10 @@
     </section>
 
     <!-- ==================== 8. SMART BOOKING & REMOTE PAYMENT CHECKOUT SECTION ==================== -->
-    <section id="booking" class="py-20 lg:py-28 bg-gradient-to-b from-rosa-blush to-white dark:from-rosa-nightCard dark:to-rosa-night">
+    <section id="booking" class="py-20 lg:py-28 bg-gradient-to-b from-rosa-blush/90 to-transparent dark:from-rosa-nightCard/85 dark:to-transparent">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-rosa-nightCard rounded-[2.5rem] shadow-2xl overflow-hidden border border-rosa-soft dark:border-white/10 grid grid-cols-1 lg:grid-cols-12">
+            <div class="bg-white/95 dark:bg-rosa-nightCard/95 rounded-[2.5rem] shadow-2xl overflow-hidden border border-rosa-soft dark:border-white/10 grid grid-cols-1 lg:grid-cols-12">
                 
-                <!-- Left Info & Live Cart/Payment Summary Panel -->
                 <div class="lg:col-span-5 bg-gradient-to-br from-rosa-deep via-rosa-dark to-slate-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
                     <div class="absolute -bottom-20 -start-20 w-64 h-64 bg-rosa-primary/25 rounded-full blur-2xl"></div>
                     <div class="absolute -top-20 -end-20 w-64 h-64 bg-rosa-teal/20 rounded-full blur-2xl"></div>
@@ -1065,10 +1377,9 @@
                             احجز موعدك وأتمم الدفع عن بعد بسهولة
                         </h2>
                         <p class="text-white/80 text-sm leading-relaxed" data-i18n="bookDesc">
-                            اختر باقاتك أو استشارتك، وحدد طريقة الدفع المناسبة لك سواء عبر البطاقة البنكية / المحفظة الإلكترونية عن بعد أو الدفع في المركز.
+                            اختر باقاتك أو استشارتك في العلاج الطبيعي أو الجلدية أو الليزر، وحدد طريقة الدفع المناسبة لك.
                         </p>
 
-                        <!-- Selected Cart Items Box inside Checkout -->
                         <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 space-y-2.5">
                             <div class="flex items-center justify-between text-xs font-extrabold text-amber-300">
                                 <span data-i18n="checkoutCartSummaryTitle">العناصر المضافة في السلة:</span>
@@ -1101,7 +1412,6 @@
                     </div>
                 </div>
 
-                <!-- Right Interactive Booking & Payment Form -->
                 <div class="lg:col-span-7 p-8 sm:p-10">
                     <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1119,21 +1429,21 @@
                             <div>
                                 <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2" data-i18n="lblService">التخصص أو الباقة الأساسية</label>
                                 <select id="serviceSelect" onchange="updateCostEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-rosa-blush/50 dark:bg-white/5 border border-rosa-soft dark:border-white/10 focus:border-rosa-primary focus:bg-white dark:focus:bg-white/10 focus:outline-none text-sm font-bold text-slate-800 dark:text-white transition-all">
-                                    <option value="hollywood" data-price="18000">ابتسامة هوليود وعدسات إيماكس — 18,000 EGP</option>
-                                    <option value="whitening" data-price="3500">تبييض الأسنان بالليزر — 3,500 EGP</option>
-                                    <option value="ortho" data-price="24000">التقويم الشفاف Invisalign — 24,000 EGP</option>
-                                    <option value="implant" data-price="12000">زراعة الأسنان الفورية — 12,000 EGP</option>
-                                    <option value="skin" data-price="2800">العناية بالبشرة والليزر — 2,800 EGP</option>
-                                    <option value="consultation" data-price="500">استشارة وفحص شامل — 500 EGP</option>
+                                    <option value="pt-spine" data-price="4200">باقة العلاج الطبيعي وتأهيل الفقرات — 4,200 EGP</option>
+                                    <option value="pt-rehab" data-price="3600">تأهيل المفاصل والعضلات — 3,600 EGP</option>
+                                    <option value="derm-glow" data-price="2950">الجلدية وعلاج ونضارة البشرة — 2,950 EGP</option>
+                                    <option value="derm-acne" data-price="2500">علاج آثار الحبوب والتصبغات — 2,500 EGP</option>
+                                    <option value="laser-hair" data-price="2400">جلسات الليزر الطبي — 2,400 EGP</option>
+                                    <option value="pt-consult" data-price="500">استشارة وتقييم شامل — 500 EGP</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2" data-i18n="lblDoctor">الطبيب المفضل</label>
+                                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-2" data-i18n="lblDoctor">الطبيب أو الأخصائي المفضل</label>
                                 <select id="doctorSelect" class="w-full px-4 py-3.5 rounded-xl bg-rosa-blush/50 dark:bg-white/5 border border-rosa-soft dark:border-white/10 focus:border-rosa-primary focus:bg-white dark:focus:bg-white/10 focus:outline-none text-sm font-bold text-slate-800 dark:text-white transition-all">
-                                    <option value="أي طبيب متاح">أي استشاري متاح في مراكز روزا</option>
-                                    <option value="د. طارق منصور">د. طارق منصور — تجميل وهوليود سمايل</option>
-                                    <option value="د. نور الدين">د. نور الدين — تقويم شفاف وليزر لثة</option>
-                                    <option value="د. كريم حافظ">د. كريم حافظ — زراعة وجراحة الفكين</option>
+                                    <option value="أي طبيب متاح">أي أخصائي أو استشاري متاح في مراكز روزا</option>
+                                    <option value="د. طارق منصور">د. طارق منصور — استشاري العلاج الطبيعي والتأهيل</option>
+                                    <option value="د. نور الدين">د. نور الدين — أخصائية الجلدية والعناية بالبشرة</option>
+                                    <option value="د. كريم حافظ">د. كريم حافظ — استشاري الليزر الطبي والجلدية</option>
                                 </select>
                             </div>
                         </div>
@@ -1152,7 +1462,6 @@
                             </div>
                         </div>
 
-                        <!-- Remote Payment Method Selection -->
                         <div class="p-4 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 space-y-3">
                             <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200" data-i18n="lblPaymentMethod">
                                 اختر وسيلة الدفع:
@@ -1176,16 +1485,15 @@
                             </div>
                         </div>
 
-                        <!-- Live Financial Breakdown -->
                         <div class="p-4 rounded-2xl bg-rosa-blush dark:bg-white/5 border border-rosa-primary/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <span class="text-xs text-slate-500 dark:text-slate-400 block" data-i18n="estLabel">إجمالي الخطة + السلة:</span>
-                                <span id="estimatedPrice" class="text-xl font-black text-rosa-deep dark:text-amber-300">18,000 EGP</span>
+                                <span id="estimatedPrice" class="text-xl font-black text-rosa-deep dark:text-amber-300">4,200 EGP</span>
                                 <span id="discountBadge" class="hidden ms-2 text-xs font-extrabold text-rosa-teal bg-white dark:bg-white/10 px-2.5 py-0.5 rounded-full">خصم 25% مفعل</span>
                             </div>
                             <div class="sm:text-end">
                                 <span class="text-xs text-slate-500 dark:text-slate-400 block" id="dueNowLabel">المطلوب دفعه الآن عن بعد (20%):</span>
-                                <span id="dueNowPrice" class="text-lg font-black text-rosa-teal">3,600 EGP</span>
+                                <span id="dueNowPrice" class="text-lg font-black text-rosa-teal">840 EGP</span>
                             </div>
                         </div>
 
@@ -1211,20 +1519,21 @@
                         </div>
                         <div>
                             <span class="text-xl font-black text-white block leading-none" data-i18n="brandName">مراكز روزا</span>
-                            <span class="text-xs text-rosa-teal font-bold" data-i18n="brandSub">لطب الأسنان والتجميل والليزر</span>
+                            <span class="text-xs text-rosa-teal font-bold" data-i18n="brandSub">للعلاج الطبيعي والجلدية والليزر</span>
                         </div>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerAbout">
-                        مراكز روزا لطب الأسنان والتجميل تقدم رعاية طبية وتجميلية بمعايير حديثة وتجربة مريحة تمنحك الثقة في كل ابتسامة.
+                        مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية متخصصة بمعايير دقيقة وتجربة مريحة تمنحك التعافي والإشراقة.
                     </p>
                 </div>
 
                 <div>
                     <h4 class="text-white font-extrabold text-sm mb-4" data-i18n="footerLinksTitle">روابط سريعة</h4>
                     <ul class="space-y-2.5 text-xs">
+                        <li><a href="#stories-offers" class="hover:text-rosa-primary transition-colors" data-i18n="navStories">القصص والعروض</a></li>
                         <li><a href="#services" class="hover:text-rosa-primary transition-colors" data-i18n="navServices">خدماتنا</a></li>
                         <li><a href="#before-after" class="hover:text-rosa-primary transition-colors" data-i18n="navBeforeAfter">قبل وبعد</a></li>
-                        <li><a href="#smile-wizard" class="hover:text-rosa-primary transition-colors" data-i18n="navWizard">صمم ابتسامتك</a></li>
+                        <li><a href="#smile-wizard" class="hover:text-rosa-primary transition-colors" data-i18n="navWizard">خطتك العلاجية</a></li>
                         <li><a href="#booking" class="hover:text-rosa-primary transition-colors" data-i18n="navCheckoutJump">الحجز والدفع عن بعد</a></li>
                     </ul>
                 </div>
@@ -1232,10 +1541,10 @@
                 <div>
                     <h4 class="text-white font-extrabold text-sm mb-4" data-i18n="footerServicesTitle">أبرز التخصصات</h4>
                     <ul class="space-y-2.5 text-xs">
-                        <li><a href="#services" class="hover:text-rosa-primary transition-colors">ابتسامة هوليود وعدسات إيماكس</a></li>
-                        <li><a href="#services" class="hover:text-rosa-primary transition-colors">التقويم الشفاف Invisalign</a></li>
-                        <li><a href="#services" class="hover:text-rosa-primary transition-colors">زراعة الأسنان الفورية</a></li>
-                        <li><a href="#services" class="hover:text-rosa-primary transition-colors">العناية بالبشرة والليزر</a></li>
+                        <li><a href="#services" onclick="filterServices('pt')" class="hover:text-rosa-primary transition-colors">العلاج الطبيعي والتأهيل الحركي</a></li>
+                        <li><a href="#services" onclick="filterServices('derm')" class="hover:text-rosa-primary transition-colors">الجلدية وعلاج البشرة</a></li>
+                        <li><a href="#services" onclick="filterServices('laser')" class="hover:text-rosa-primary transition-colors">جلسات الليزر الطبي</a></li>
+                        <li><a href="#booking" class="hover:text-rosa-primary transition-colors">استشارة وتقييم شامل</a></li>
                     </ul>
                 </div>
 
@@ -1252,7 +1561,7 @@
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <p data-i18n="copyright">© 2026 مراكز روزا (ROSA Dental & Aesthetic Centers). جميع الحقوق محفوظة.</p>
+                <p data-i18n="copyright">© 2026 مراكز روزا (ROSA Physical Therapy, Dermatology & Laser). جميع الحقوق محفوظة.</p>
                 <p data-i18n="craftedWith">مصمم بعناية لتجربة رقمية متكاملة</p>
             </div>
         </div>
@@ -1263,8 +1572,7 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- Booking & Payment Confirmation Modal -->
-        <!-- ==================== LOGIN & NEW REGISTRATION MODAL ==================== -->
+    <!-- ==================== LOGIN & NEW REGISTRATION MODAL ==================== -->
     <div id="authModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white dark:bg-rosa-nightCard rounded-[2rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-rosa-soft dark:border-white/10 space-y-6 my-auto">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rosa-soft dark:border-white/10">
@@ -1284,7 +1592,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left Column: Login with Phone OTP / Email / Google -->
                 <div class="lg:col-span-5 p-6 rounded-[1.75rem] bg-rosa-blush/60 dark:bg-white/[0.04] border border-rosa-soft dark:border-white/10 space-y-4">
                     <div class="text-center space-y-1">
                         <h3 class="text-2xl font-black text-slate-900 dark:text-white" data-i18n="loginHeading">دخول</h3>
@@ -1320,7 +1627,6 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Register New Member -->
                 <div class="lg:col-span-7 p-6 rounded-[1.75rem] bg-rosa-blush/40 dark:bg-white/[0.03] border border-rosa-soft dark:border-white/10 space-y-4">
                     <div class="text-center space-y-1">
                         <h3 class="text-2xl font-black text-slate-900 dark:text-white" data-i18n="registerHeading">التسجيل الآن</h3>
@@ -1369,10 +1675,9 @@
         </div>
     </div>
 
-    <!-- ==================== POST-LOGIN MEMBER PORTAL MODAL (حسابي - الكاش باك - الطلبات - الشكاوى) ==================== -->
+    <!-- ==================== POST-LOGIN MEMBER PORTAL MODAL ==================== -->
     <div id="memberPortalModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white dark:bg-rosa-nightCard rounded-[2rem] max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-rosa-soft dark:border-white/10 space-y-6 my-auto">
-            <!-- Top Member Bar -->
             <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-rosa-soft dark:border-white/10">
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rosa-primary to-rosa-deep text-white font-black text-lg flex items-center justify-center shadow-rosa-glow">
@@ -1398,7 +1703,6 @@
                 </div>
             </div>
 
-            <!-- Post-Login Tabs -->
             <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="switchPortalTab('account')" id="portalTab-account" class="portal-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-rosa-primary to-rosa-deep text-white">
                     <i class="fa-solid fa-id-card me-1.5"></i><span data-i18n="pageAccount">ملفي ومواعيدي</span>
@@ -1414,7 +1718,6 @@
                 </button>
             </div>
 
-            <!-- Tab 1: Account & Bookings -->
             <div id="portalPanel-account" class="portal-panel space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="p-4 rounded-2xl bg-rosa-blush/70 dark:bg-white/5 border border-rosa-soft dark:border-white/10">
@@ -1440,7 +1743,6 @@
                 </div>
             </div>
 
-            <!-- Tab 2: Cashback Wallet -->
             <div id="portalPanel-cashback" class="portal-panel hidden space-y-4">
                 <div class="p-5 rounded-2xl bg-gradient-to-r from-rosa-deep to-rosa-dark text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -1454,15 +1756,11 @@
                 </div>
             </div>
 
-            <!-- Tab 3: Orders & Bookings History -->
             <div id="portalPanel-orders" class="portal-panel hidden space-y-3">
                 <div class="font-black text-sm text-slate-900 dark:text-white" data-i18n="ordersHistoryTitle">سجل الطلبات والحجوزات</div>
-                <div id="portalOrdersList" class="space-y-2.5 text-xs">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="portalOrdersList" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <!-- Tab 4: Complaints & Support -->
             <div id="portalPanel-complaints" class="portal-panel hidden space-y-4">
                 <form onsubmit="submitComplaintForm(event)" class="space-y-3 p-4 rounded-2xl bg-rosa-blush/50 dark:bg-white/5 border border-rosa-soft dark:border-white/10">
                     <div class="font-black text-sm text-slate-900 dark:text-white" data-i18n="newComplaintTitle">تقديم شكوى أو ملاحظة لفريق خدمة العملاء</div>
@@ -1472,19 +1770,18 @@
                         <span data-i18n="sendComplaintBtn">إرسال الشكوى</span>
                     </button>
                 </form>
-                <div id="complaintsLogList" class="space-y-2 text-xs">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="complaintsLogList" class="space-y-2 text-xs"></div>
             </div>
         </div>
     </div>
 
+    <!-- Booking Confirmation Modal -->
     <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-rosa-nightCard rounded-[2rem] max-w-md w-full p-7 text-center space-y-4 shadow-2xl border border-rosa-soft dark:border-white/10">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-rosa-teal/15 text-rosa-teal flex items-center justify-center text-3xl">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h3 class="text-2xl font-black text-slate-900 dark:text-white" data-i18n="modalTitle">تم تسجيل طلب الحجز والدفع بنجاح!</h3>
+            <h3 class="text-2xl font-black text-slate-900 dark:text-white" data-i18n="modalTitle">تم تسجيل طلب الحجز بنجاح!</h3>
             <p id="bookingModalSummary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
             <button onclick="closeBookingModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white font-bold shadow-rosa-glow transition-all" data-i18n="modalClose">
                 حسناً
@@ -1494,165 +1791,388 @@
 
     <!-- ==================== INTERACTIVE JAVASCRIPT ENGINE ==================== -->
     <script>
-        // 1. Services Data with Prices & Add-to-Cart Support
-        const servicesData = [
+        let splashTimer = null;
+        let splashAnimFrame = null;
+
+        function initSplashScreen() {
+            const splash = document.getElementById('rosaSplashScreen');
+            if (!splash) return;
+
+            if (sessionStorage.getItem('rosa_splash_shown') === '1') {
+                splash.remove();
+                return;
+            }
+
+            sessionStorage.setItem('rosa_splash_shown', '1');
+            startSplashParticles();
+            splashTimer = setTimeout(() => {
+                dismissSplashScreen();
+            }, 3000);
+        }
+
+        function dismissSplashScreen() {
+            const splash = document.getElementById('rosaSplashScreen');
+            if (!splash) return;
+            if (splashTimer) clearTimeout(splashTimer);
+            splash.classList.add('splash-hidden');
+            setTimeout(() => {
+                if (splashAnimFrame) cancelAnimationFrame(splashAnimFrame);
+                splash.remove();
+            }, 900);
+        }
+
+        function startSplashParticles() {
+            const canvas = document.getElementById('splashParticlesCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const palette = ['#B76E79', '#9E4758', '#00A896', '#FDE68A'];
+            const particles = Array.from({ length: 55 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1.1,
+                vx: (Math.random() - 0.5) * 0.75,
+                vy: (Math.random() - 0.5) * 0.75,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                alpha: Math.random() * 0.65 + 0.25
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 115) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = '#B76E79';
+                            ctx.globalAlpha = (1 - dist / 115) * 0.18;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                ctx.globalAlpha = 1;
+                splashAnimFrame = requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        const storiesData = [
             {
-                id: 'hollywood',
-                cat: 'cosmetic',
-                price: 18000,
-                icon: 'fa-crown',
-                accent: 'from-rosa-primary to-rosa-deep',
-                titleAr: 'ابتسامة هوليود وعدسات إيماكس',
-                titleEn: 'Hollywood Smile & E.max Veneers',
-                descAr: 'تصميم رقمي ثلاثي الأبعاد للابتسامة مع قشور خزفية فائقة الرقة تمنحك مظهراً طبيعياً متناسقاً.',
-                descEn: '3D Digital Smile Design with ultra-thin ceramic veneers for a natural, harmonious smile.',
-                tagAr: 'الأكثر طلباً',
-                tagEn: 'Most Popular'
+                id: 'pt-spine',
+                titleAr: 'تأهيل الفقرات والمفاصل',
+                titleEn: 'Spine & Joint Rehab',
+                badgeAr: 'علاج طبيعي متخصص',
+                badgeEn: 'Targeted Physical Therapy',
+                headlineAr: 'برامج علاج طبيعي وتأهيل حركي لتخفيف الآلام واستعادة الحركة',
+                headlineEn: 'Evidence-based physiotherapy to relieve pain and restore mobility',
+                descAr: 'جلسات تأهيل للعمود الفقري والركبة والكتف بأجهزة متطورة وتمارين علاجية موجهة.',
+                descEn: 'Spine, knee, and shoulder rehabilitation with modern modalities and guided therapy.',
+                price: 4200,
+                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'whitening',
-                cat: 'cosmetic',
-                price: 3500,
-                icon: 'fa-wand-magic-sparkles',
-                accent: 'from-rosa-teal to-rosa-tealDark',
-                titleAr: 'تبييض الأسنان بالليزر',
-                titleEn: 'Laser Teeth Whitening',
-                descAr: 'جلسة تبييض آمنة وسريعة تفتح لون الأسنان عدة درجات في زيارة واحدة مع تقليل الحساسية.',
-                descEn: 'Safe, fast laser whitening brightening teeth multiple shades in a single visit.',
-                tagAr: 'نتيجة فورية',
-                tagEn: 'Instant Glow'
+                id: 'derm-glow',
+                titleAr: 'نضارة الجلدية وعلاج البشرة',
+                titleEn: 'Dermatology & Skin Glow',
+                badgeAr: 'باقة العناية بالجلدية',
+                badgeEn: 'Dermatology Care Package',
+                headlineAr: 'علاج تصبغات البشرة وتجديد نضارتها بإشراف طبي متخصص',
+                headlineEn: 'Pigmentation treatment and skin renewal under clinical supervision',
+                descAr: 'بروتوكولات علاجية متكاملة لتوحيد لون البشرة وتحسين ملمسها بآمان وفعالية.',
+                descEn: 'Tailored dermatological protocols for even skin tone and healthy texture.',
+                price: 2950,
+                img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'implant',
-                cat: 'implants',
-                price: 12000,
-                icon: 'fa-tooth',
-                accent: 'from-rosa-deep to-rosa-dark',
-                titleAr: 'زراعة الأسنان الفورية',
-                titleEn: 'Immediate Dental Implants',
-                descAr: 'تعويض الأسنان المفقودة بدقة رقمية عالية وثبات طويل الأمد مع تعافٍ سريع ومريح.',
-                descEn: 'Computer-guided tooth replacement with high stability and comfortable recovery.',
-                tagAr: 'دقة رقمية',
-                tagEn: 'Digital Precision'
+                id: 'laser-hair',
+                titleAr: 'جلسات الليزر الطبي',
+                titleEn: 'Medical Laser Sessions',
+                badgeAr: 'تقنيات ليزر حديثة',
+                badgeEn: 'Modern Laser Systems',
+                headlineAr: 'جلسات ليزر دقيقة ومريحة مع نظام تبريد متطور لحماية الجلد',
+                headlineEn: 'Precision laser sessions with advanced cooling for skin comfort',
+                descAr: 'نتائج فعالة وسريعة في جلسات الليزر الطبي مع متابعة دقيقة لكل حالة.',
+                descEn: 'Fast, effective medical laser sessions with tailored settings per skin type.',
+                price: 2400,
+                img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'ortho',
-                cat: 'ortho',
-                price: 24000,
-                icon: 'fa-teeth-open',
-                accent: 'from-rosa-primary to-rosa-teal',
-                titleAr: 'التقويم الشفاف Invisalign',
-                titleEn: 'Clear Aligners Orthodontics',
-                descAr: 'قوالب شفافة مخصصة قابلة للإزالة لتعديل اصطفاف الأسنان بهدوء وأناقة دون أسلاك معدنية.',
-                descEn: 'Custom removable clear aligners to straighten teeth discreetly without metal brackets.',
-                tagAr: 'شفاف ومريح',
-                tagEn: 'Discreet Comfort'
+                id: 'pt-rehab',
+                titleAr: 'علاج طبيعي وتأهيل إصابات',
+                titleEn: 'Sports & Mobility Rehab',
+                badgeAr: 'استعادة الكفاءة الحركية',
+                badgeEn: 'Mobility Recovery',
+                headlineAr: 'تأهيل الإصابات العضلية والمفصلية خطوة بخطوة',
+                headlineEn: 'Step-by-step muscle and joint injury recovery programs',
+                descAr: 'خطط علاجية مخصصة لتقوية العضلات وتقليل التيبس وتحسين الأداء اليومي.',
+                descEn: 'Customized programs to strengthen muscles, reduce stiffness, and improve function.',
+                price: 3600,
+                img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85'
             },
             {
-                id: 'skin',
-                cat: 'skin',
-                price: 2800,
-                icon: 'fa-sparkles',
-                accent: 'from-rosa-teal to-rosa-primary',
-                titleAr: 'العناية بالبشرة والليزر',
-                titleEn: 'Skin Aesthetics & Laser Care',
-                descAr: 'جلسات نضارة وتجديد للبشرة وإزالة التصبغات بأجهزة طبية متطورة تحت إشراف مختصين.',
-                descEn: 'Advanced medical laser and skin rejuvenation sessions tailored to your skin needs.',
-                tagAr: 'إشراقة البشرة',
-                tagEn: 'Skin Radiance'
-            },
-            {
-                id: 'consultation',
-                cat: 'implants',
-                price: 500,
-                icon: 'fa-stethoscope',
-                accent: 'from-rosa-deep to-rosa-primary',
-                titleAr: 'استشارة وفحص شامل',
-                titleEn: 'Comprehensive Dental Exam',
-                descAr: 'فحص تشخيصي دقيق وخطة علاج واضحة ومفصلة تناسب حالتك وميزانيتك في مراكز روزا.',
-                descEn: 'Thorough diagnostic checkup with a transparent, personalized treatment plan.',
-                tagAr: 'تقييم شامل',
-                tagEn: 'Full Assessment'
+                id: 'derm-acne',
+                titleAr: 'علاج آثار الحبوب والتصبغات',
+                titleEn: 'Acne Marks & Pigmentation',
+                badgeAr: 'بروتوكول جلدية متكامل',
+                badgeEn: 'Complete Derm Protocol',
+                headlineAr: 'تحسين ملمس البشرة وعلاج الآثار والتصبغات بوضوح',
+                headlineEn: 'Clearer skin texture and targeted treatment for marks and spots',
+                descAr: 'جلسات متابعة جلدية مدروسة تمنح بشرتك صفاءً ونضارة تدريجية ملحوظة.',
+                descEn: 'Structured dermatology sessions for clearer, smoother, more radiant skin.',
+                price: 2500,
+                img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85'
             }
         ];
 
-        // 2. Before & After Cases Data
+        let activeStoryIdx = 0;
+
+        function openStoryViewer(idx) {
+            activeStoryIdx = idx;
+            renderStorySlide();
+            const modal = document.getElementById('storyViewerModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeStoryViewer() {
+            const modal = document.getElementById('storyViewerModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderStorySlide() {
+            const s = storiesData[activeStoryIdx];
+            if (!s) return;
+
+            const bars = document.getElementById('storyProgressBars');
+            if (bars) {
+                bars.innerHTML = storiesData.map((_, i) => `
+                    <div class="h-1 flex-1 rounded-full overflow-hidden bg-white/30">
+                        <div class="h-full ${i <= activeStoryIdx ? 'bg-white w-full' : 'w-0'} transition-all duration-300"></div>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('storyViewerTitle').textContent = currentLang === 'ar' ? s.titleAr : s.titleEn;
+            document.getElementById('storyViewerBadge').textContent = currentLang === 'ar' ? s.badgeAr : s.badgeEn;
+            document.getElementById('storyViewerHeadline').textContent = currentLang === 'ar' ? s.headlineAr : s.headlineEn;
+            document.getElementById('storyViewerDesc').textContent = currentLang === 'ar' ? s.descAr : s.descEn;
+            document.getElementById('storyViewerImg').src = s.img;
+        }
+
+        function prevStory() {
+            activeStoryIdx = (activeStoryIdx - 1 + storiesData.length) % storiesData.length;
+            renderStorySlide();
+        }
+
+        function nextStory() {
+            activeStoryIdx = (activeStoryIdx + 1) % storiesData.length;
+            renderStorySlide();
+        }
+
+        function bookCurrentStoryOffer() {
+            const s = storiesData[activeStoryIdx];
+            if (!s) return;
+            closeStoryViewer();
+            addOfferToCart(s.id, s.titleAr, s.titleEn, s.price);
+        }
+
+        function addOfferToCart(id, titleAr, titleEn, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, titleAr, titleEn, price, qty: 1 });
+            }
+            renderCart();
+            updateCostEstimate();
+            openCartDrawer();
+        }
+
+        const servicesData = [
+            {
+                id: 'pt-spine',
+                cat: 'pt',
+                price: 4200,
+                icon: 'fa-person-walking',
+                accent: 'from-rosa-primary to-rosa-deep',
+                titleAr: 'العلاج الطبيعي وتأهيل الفقرات',
+                titleEn: 'Physical Therapy & Spine Rehab',
+                descAr: 'برامج علاج طبيعي متخصصة لآلام أسفل الظهر والرقبة والعمود الفقري مع تقنيات تخفيف الألم وتقوية العضلات.',
+                descEn: 'Specialized physiotherapy for lower back, neck, and spine pain with targeted pain relief and strengthening.',
+                tagAr: 'علاج طبيعي',
+                tagEn: 'Physical Therapy'
+            },
+            {
+                id: 'pt-rehab',
+                cat: 'pt',
+                price: 3600,
+                icon: 'fa-heart-pulse',
+                accent: 'from-rosa-teal to-rosa-tealDark',
+                titleAr: 'تأهيل المفاصل والعضلات',
+                titleEn: 'Joint & Muscle Rehabilitation',
+                descAr: 'جلسات تأهيل حركي لمفاصل الركبة والكتف والإصابات العضلية لاستعادة المدى الحركي والمرونة بأمان.',
+                descEn: 'Mobility rehabilitation for knee, shoulder, and muscle injuries to restore safe range of motion.',
+                tagAr: 'تأهيل حركي',
+                tagEn: 'Mobility Rehab'
+            },
+            {
+                id: 'derm-glow',
+                cat: 'derm',
+                price: 2950,
+                icon: 'fa-sparkles',
+                accent: 'from-rosa-deep to-rosa-dark',
+                titleAr: 'الجلدية وعلاج ونضارة البشرة',
+                titleEn: 'Dermatology & Skin Rejuvenation',
+                descAr: 'تقييم وعلاج طبي متكامل للبشرة لتحسين النضارة والمرونة وتوحيد اللون تحت إشراف أطباء الجلدية.',
+                descEn: 'Clinical skin assessment and rejuvenation protocols to boost radiance, elasticity, and even tone.',
+                tagAr: 'جلدية',
+                tagEn: 'Dermatology'
+            },
+            {
+                id: 'derm-acne',
+                cat: 'derm',
+                price: 2500,
+                icon: 'fa-shield-virus',
+                accent: 'from-rosa-primary to-rosa-teal',
+                titleAr: 'علاج آثار الحبوب والتصبغات',
+                titleEn: 'Acne Marks & Pigmentation Care',
+                descAr: 'بروتوكولات علاجية مخصصة لتقليل التصبغات الجلدية وآثار الحبوب وتحسين صفاء البشرة تدريجياً.',
+                descEn: 'Targeted treatment plans to reduce hyperpigmentation and post-acne marks for clearer skin.',
+                tagAr: 'علاج البشرة',
+                tagEn: 'Skin Care'
+            },
+            {
+                id: 'laser-hair',
+                cat: 'laser',
+                price: 2400,
+                icon: 'fa-bolt',
+                accent: 'from-rosa-teal to-rosa-primary',
+                titleAr: 'جلسات الليزر الطبي',
+                titleEn: 'Medical Laser Sessions',
+                descAr: 'أجهزة ليزر طبية حديثة مزودة بأنظمة تبريد متطورة لنتائج فعالة ومريحة تناسب مختلف أنواع البشرة.',
+                descEn: 'Modern medical laser systems with advanced cooling for comfortable, effective sessions across skin types.',
+                tagAr: 'ليزر طبي',
+                tagEn: 'Medical Laser'
+            },
+            {
+                id: 'pt-consult',
+                cat: 'pt',
+                price: 500,
+                icon: 'fa-stethoscope',
+                accent: 'from-rosa-deep to-rosa-primary',
+                titleAr: 'استشارة وتقييم شامل',
+                titleEn: 'Comprehensive Clinical Assessment',
+                descAr: 'فحص وتقييم دقيق لحالتك في العلاج الطبيعي أو الجلدية أو الليزر ووضع خطة جلسات واضحة.',
+                descEn: 'Thorough assessment across physical therapy, dermatology, or laser with a clear session plan.',
+                tagAr: 'تقييم شامل',
+                tagEn: 'Full Evaluation'
+            }
+        ];
+
         const casesData = [
             {
-                badgeAr: 'حالة #104 - تصميم ابتسامة رقمي',
-                badgeEn: 'Case #104 - Digital Smile Design',
-                titleAr: 'عدسات إيماكس فائقة الرقة (16 وحدة)',
-                titleEn: 'Ultra-Thin E.max Veneers (16 Units)',
-                descAr: 'تم تصميم الابتسامة رقمياً لتتناسب مع ملامح الوجه ولون البشرة الطبيعي، دون برد جائر للأسنان، مع إغلاق الفراغات وتوحيد اللون بدرجة بياض طبيعية جذابة.',
-                descEn: 'Digitally designed to complement facial proportions and skin tone with minimal prep, closing gaps and unifying shade naturally.',
-                durationAr: 'جلستان فقط',
-                durationEn: '2 Visits Only',
-                materialAr: '3D DSD + E.max',
-                materialEn: '3D DSD + E.max',
-                serviceKey: 'hollywood',
-                afterImg: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=85',
-                beforeImg: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=85',
+                badgeAr: 'حالة #104 - علاج طبيعي وتأهيل حركي',
+                badgeEn: 'Case #104 - Physical Therapy & Mobility',
+                titleAr: 'برنامج تأهيل العمود الفقري وتخفيف الألم',
+                titleEn: 'Spine Rehabilitation & Pain Relief Program',
+                descAr: 'تطبيق برنامج علاج طبيعي وتأهيل وظيفي لتحسين استقامة الحركة وتقليل آلام الظهر والرقبة بشكل ملحوظ.',
+                descEn: 'Structured physical therapy and functional rehab improving posture and reducing back/neck pain.',
+                durationAr: '6 جلسات تأهيل',
+                durationEn: '6 Rehab Sessions',
+                materialAr: 'علاج طبيعي + تمارين موجهة',
+                materialEn: 'Physiotherapy + Guided Rehab',
+                serviceKey: 'pt-spine',
+                afterImg: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85',
+                beforeImg: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85',
                 beforeFilter: 'sepia(0.42) brightness(0.82) contrast(0.95)'
             },
             {
-                badgeAr: 'حالة #218 - تقويم شفاف غير مرئي',
-                badgeEn: 'Case #218 - Clear Aligners',
-                titleAr: 'تصحيح تزاحم الأسنان بدون تقويم معدني',
-                titleEn: 'Crowding Correction Without Braces',
-                descAr: 'تحسين اصطفاف الأسنان الأمامية وتوسيع القوس السني تدريجياً باستخدام قوالب شفافة مريحة يمكن خلعها أثناء الطعام.',
-                descEn: 'Gradual alignment and arch harmony using comfortable removable clear aligners.',
-                durationAr: '6 أشهر',
-                durationEn: '6 Months',
-                materialAr: 'Clear Aligners 3D',
-                materialEn: 'Clear Aligners 3D',
-                serviceKey: 'ortho',
-                afterImg: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85',
-                beforeImg: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=85',
+                badgeAr: 'حالة #218 - جلدية وعلاج التصبغات',
+                badgeEn: 'Case #218 - Dermatology & Pigmentation',
+                titleAr: 'توحيد لون البشرة وعلاج التصبغات الجلدية',
+                titleEn: 'Skin Tone Evening & Pigmentation Care',
+                descAr: 'برنامج جلدي متكامل لتحسين تجانس لون البشرة وتقليل التصبغات السطحية والعميقة بإشراف طبي.',
+                descEn: 'Clinical dermatology protocol improving skin tone uniformity and reducing pigmentation.',
+                durationAr: '4 أسابيع متابعة',
+                durationEn: '4 Weeks Care',
+                materialAr: 'بروتوكول جلدية طبي',
+                materialEn: 'Clinical Derm Protocol',
+                serviceKey: 'derm-glow',
+                afterImg: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85',
+                beforeImg: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85',
                 beforeFilter: 'grayscale(0.35) brightness(0.88)'
             },
             {
-                badgeAr: 'حالة #309 - تبييض بالليزر',
-                badgeEn: 'Case #309 - Laser Whitening',
-                titleAr: 'تفتيح لون الأسنان 6 درجات في جلسة واحدة',
-                titleEn: '6 Shades Brighter in One Session',
-                descAr: 'إزالة التصبغات السطحية والعميقة الناتجة عن القهوة والشاي بأمان تام وحماية مينا الأسنان.',
-                descEn: 'Safe removal of deep stains with enamel-friendly laser whitening in a single appointment.',
-                durationAr: '45 دقيقة',
-                durationEn: '45 Minutes',
-                materialAr: 'Laser Whitening System',
-                materialEn: 'Laser Whitening System',
-                serviceKey: 'whitening',
-                afterImg: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=85',
-                beforeImg: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=85',
+                badgeAr: 'حالة #309 - جلسات الليزر الطبي',
+                badgeEn: 'Case #309 - Medical Laser Sessions',
+                titleAr: 'نتائج جلسات الليزر الطبي وتنعيم البشرة',
+                titleEn: 'Medical Laser Results & Skin Smoothness',
+                descAr: 'جلسات ليزر طبية مضبوطة بدقة مع نظام تبريد فعال لنتائج منتظمة ومريحة للبشرة.',
+                descEn: 'Calibrated medical laser sessions with cooling support for smooth, consistent results.',
+                durationAr: 'جلسات منتظمة',
+                durationEn: 'Scheduled Sessions',
+                materialAr: 'تقنية ليزر طبي متقدمة',
+                materialEn: 'Advanced Medical Laser',
+                serviceKey: 'laser-hair',
+                afterImg: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85',
+                beforeImg: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85',
                 beforeFilter: 'sepia(0.55) brightness(0.78)'
             },
             {
-                badgeAr: 'حالة #412 - زراعة أسنان فورية',
-                badgeEn: 'Case #412 - Immediate Implant',
-                titleAr: 'تعويض سن أمامي مفقود بزراعة فورية',
-                titleEn: 'Immediate Anterior Tooth Implant',
-                descAr: 'زراعة دقيقة موجهة بالكمبيوتر مع تركيبة جمالية متطابقة مع الأسنان المجاورة في الشكل واللون.',
-                descEn: 'Computer-guided implant placement with an aesthetic crown matching adjacent teeth.',
-                durationAr: 'زيارة تشخيص + تثبيت',
-                durationEn: 'Guided Placement',
-                materialAr: 'Guided Implant + Zirconia',
-                materialEn: 'Guided Implant + Zirconia',
-                serviceKey: 'implant',
-                afterImg: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85',
-                beforeImg: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85',
+                badgeAr: 'حالة #412 - تأهيل المفاصل والركبة',
+                badgeEn: 'Case #412 - Joint & Knee Rehabilitation',
+                titleAr: 'استعادة مرونة المفصل وتقوية العضلات الداعمة',
+                titleEn: 'Joint Flexibility & Supporting Muscle Strength',
+                descAr: 'برنامج تأهيلي متدرج لتحسين ثبات المفصل وتقليل التيبس أثناء الحركة اليومية والرياضية.',
+                descEn: 'Progressive rehabilitation improving joint stability and reducing stiffness during movement.',
+                durationAr: 'برنامج تأهيلي متكامل',
+                durationEn: 'Complete Rehab Plan',
+                materialAr: 'علاج طبيعي وظيفي',
+                materialEn: 'Functional Physiotherapy',
+                serviceKey: 'pt-rehab',
+                afterImg: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85',
+                beforeImg: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85',
                 beforeFilter: 'contrast(0.85) brightness(0.84) saturate(0.7)'
             }
         ];
 
-        // 3. Bilingual Dictionary
         const i18n = {
             ar: {
+                splashSkip: 'تخطي',
                 brandName: 'مراكز روزا',
-                brandSub: 'لطب الأسنان والتجميل والليزر',
+                brandSub: 'للعلاج الطبيعي والجلدية والليزر',
                 navHome: 'الرئيسية',
+                navStories: 'القصص والعروض',
                 navServices: 'خدماتنا',
                 navBeforeAfter: 'قبل وبعد',
-                navWizard: 'صمم ابتسامتك',
+                navWizard: 'خطتك العلاجية',
                 navDoctors: 'الأطباء',
                 navReviews: 'تجارب العملاء',
                 navCta: 'احجز موعد',
@@ -1664,61 +2184,76 @@
                 cartDepositDue: 'عربون الحجز المطلوب اليوم (20%):',
                 cartClear: 'إفراغ السلة',
                 cartCheckoutBtn: 'إتمام الدفع',
-                heroBadge: 'الريادة في تصميم ابتسامة هوليود والتجميل الطبي',
-                heroTitle1: 'جمال ابتسامتك وإشراقتك..',
-                heroTitle2: 'بلمسة فنية في مراكز روزا',
-                heroDesc: 'في مراكز روزا نجمع بين دقة الطب الرقمي وفن التجميل لنمنحك ابتسامة طبيعية ساحرة وعناية متكاملة بالبشرة والليزر في أجواء من الفخامة والراحة بلا ألم.',
-                heroBtnQuiz: 'صمم ابتسامتك الآن',
+                heroBadge: 'الريادة في العلاج الطبيعي والجلدية والليزر الطبي',
+                heroTitle1: 'تعافيك وإشراقة بشرتك..',
+                heroTitle2: 'بدقة علمية وفخامة في مراكز روزا',
+                heroDesc: 'في مراكز روزا نجمع بين أحدث بروتوكولات العلاج الطبيعي والتأهيل الحركي وتقنيات الجلدية والليزر المتقدمة في أجواء فاخرة ومريحة.',
+                heroBtnQuiz: 'صمم خطتك العلاجية',
                 heroBtnCart: 'باقاتي وسلة الدفع',
-                statSmiles: 'ابتسامة مشرقة',
+                statSmiles: 'حالة تعافٍ وإشراقة',
                 statSatisfaction: 'رضا العملاء',
                 statYears: 'عاماً من الخبرة',
                 heroCardTitle: 'ضمان معتمد من مراكز روزا',
-                heroCardSub: 'خامات إيماكس الألمانية وتقنيات الليزر الحديثة',
-                floatPainTitle: 'تخدير رقمي ذكي',
-                floatPainSub: 'تجربة فاخرة بدون ألم 100%',
-                float3dSub: 'شاهد ابتسامتك قبل البدء',
+                heroCardSub: 'أجهزة علاج طبيعي وتأهيل وأنظمة ليزر معتمدة',
+                floatPainTitle: 'تأهيل وعناية آمنة',
+                floatPainSub: 'بروتوكولات مدروسة ونتائج موثوقة',
+                float3dSub: 'تقييم دقيق وخطة مخصصة',
+                storiesTag: 'يوميات وعروض مراكز روزا',
+                storiesTitle: 'قصص النجاح والعروض الحصرية',
+                storiesSubtitle: 'تصفح القصص اليومية من داخل العيادة أو احجز باقات العلاج الطبيعي والجلدية والليزر بخصم فوري وإضافتها للسلة بنقرة واحدة.',
+                storyLabel0: 'تأهيل الفقرات والمفاصل',
+                storyLabel1: 'نضارة الجلدية',
+                storyLabel2: 'ليزر إزالة الشعر',
+                storyLabel3: 'علاج طبيعي رياضي',
+                storyLabel4: 'ليزر كربوني وتجديد',
+                offer1Title: 'باقة العلاج الطبيعي والتأهيل',
+                offer1Desc: 'تقييم حركي شامل + 6 جلسات علاج طبيعي وتأهيل عميق للظهر والمفاصل.',
+                offer2Title: 'باقة الجلدية والنضارة العميقة',
+                offer2Desc: '3 جلسات علاج وتنظيف طبي للجلدية + بروتوكول ترطيب وتوحيد لون البشرة.',
+                offer3Title: 'باقة الليزر الطبي المتكاملة',
+                offer3Desc: 'جلسة ليزر متطورة + فحص وتبريد طبي متكامل لنتائج دقيقة وسريعة.',
+                claimOfferBtn: 'احجز العرض',
+                storyAddOfferBtn: 'أضف العرض للسلة الآن',
                 servicesTag: 'تخصصات مراكز روزا المتكاملة',
-                servicesTitle: 'رعاية شاملة لجمال ابتسامتك وبشرتك',
-                servicesSubtitle: 'اختر القسم المناسب لاستعراض خدماتنا، ويمكنك إضافة أي باقة مباشرة إلى سلة الحجز والدفع.',
+                servicesTitle: 'رعاية شاملة في العلاج الطبيعي والجلدية والليزر',
+                servicesSubtitle: 'اختر التخصص المناسب لاستعراض خدماتنا، ويمكنك إضافة أي باقة مباشرة إلى سلة الحجز والدفع.',
                 catAll: 'جميع التخصصات',
-                catCosmetic: 'تجميل الأسنان',
-                catImplants: 'زراعة الأسنان',
-                catOrtho: 'التقويم الشفاف',
-                catSkin: 'العناية بالبشرة والليزر',
+                catPt: 'العلاج الطبيعي',
+                catDerm: 'الجلدية',
+                catLaser: 'الليزر',
                 addToCartBtn: 'أضف للسلة',
                 baTag: 'نتائج حقيقية في مراكز روزا',
                 baTitle: 'شاهد التحول المذهل قبل وبعد العلاج',
                 baSubtitle: 'اسحب المؤشر يميناً ويساراً للمقارنة الفورية، واختر نوع الحالة من الأزرار أدناه.',
-                caseTab0: 'ابتسامة هوليود فينير',
-                caseTab1: 'التقويم الشفاف',
-                caseTab2: 'تبييض الأسنان بالليزر',
-                caseTab3: 'زراعة الأسنان الفورية',
+                caseTab0: 'تأهيل العمود الفقري',
+                caseTab1: 'علاج تصبغات الجلدية',
+                caseTab2: 'جلسات الليزر الطبي',
+                caseTab3: 'تأهيل المفاصل والركبة',
                 labelAfter: 'بعد العلاج ✨',
                 labelBefore: 'قبل العلاج',
                 caseDurationLabel: 'مدة العلاج',
                 caseMaterialLabel: 'التقنية المستخدمة',
                 caseBookBtn: 'احجز استشارة لحالة مشابهة',
-                wizardTag: 'معالج روزا الذكي للابتسامة',
-                wizardTitle: 'صمم ابتسامتك في 3 خطوات سريعة',
-                wizardDesc: 'أجب عن 3 أسئلة بسيطة لنرشح لك الخطة الأنسب مع كود خصم فوري خاص بمراكز روزا.',
-                q1Title: 'ما هو هدفك الأساسي من زيارة مراكز روزا؟',
-                q1Opt1: 'ابتسامة هوليود متكاملة',
-                q1Opt1Sub: 'لون موحد وتناسق مثالي للأسنان',
-                q1Opt2: 'تبييض فوري بالليزر',
-                q1Opt2Sub: 'إشراقة سريعة في جلسة واحدة',
-                q1Opt3: 'اصطفاف الأسنان بدون أسلاك',
-                q1Opt3Sub: 'تقويم شفاف مريح وقابل للإزالة',
-                q1Opt4: 'تعويض أسنان مفقودة',
-                q1Opt4Sub: 'زراعة رقمية وثبات دائم',
-                q2Title: 'ما هي درجة الإشراقة والطبيعية المفضلة لديك؟',
-                q2Opt1: 'أبيض طبيعي (BL3)',
-                q2Opt1Sub: 'تناغم مثالي وواقعي جداً',
-                q2Opt2: 'إشراقة المشاهير (BL2)',
-                q2Opt2Sub: 'بياض لافت وحيوي',
-                q2Opt3: 'إطلالة جلام (BL1)',
-                q2Opt3Sub: 'أقصى درجة لمعان وتألق',
-                q3Title: 'متى تفضل بدء رحلة ابتسامتك؟',
+                wizardTag: 'معالج روزا الذكي للخطط العلاجية',
+                wizardTitle: 'صمم خطتك العلاجية في 3 خطوات سريعة',
+                wizardDesc: 'أجب عن 3 أسئلة بسيطة لنرشح لك الخطة الأنسب في العلاج الطبيعي أو الجلدية أو الليزر مع كود خصم فوري.',
+                q1Title: 'ما هو التخصص والهدف الأساسي من زيارتك لمراكز روزا؟',
+                q1Opt1: 'علاج طبيعي وتأهيل حركي',
+                q1Opt1Sub: 'تخفيف الآلام واستعادة المرونة',
+                q1Opt2: 'الجلدية وعلاج البشرة',
+                q1Opt2Sub: 'توحيد اللون وعلاج التصبغات',
+                q1Opt3: 'جلسات الليزر الطبي',
+                q1Opt3Sub: 'أجهزة حديثة بأعلى درجات الأمان',
+                q1Opt4: 'تقييم واستشارة طبية',
+                q1Opt4Sub: 'تحديد عدد الجلسات والبرنامج',
+                q2Title: 'ما هي الأولوية الأساسية في خطتك العلاجية؟',
+                q2Opt1: 'تخفيف الألم والتأهيل التدريجي',
+                q2Opt1Sub: 'راحة حركية واستقرار مستدام',
+                q2Opt2: 'نضارة وصفاء البشرة',
+                q2Opt2Sub: 'توازن وعناية جلدية متكاملة',
+                q2Opt3: 'نتائج ليزر دقيقة ومريحة',
+                q2Opt3Sub: 'جلسات سريعة بأجهزة متطورة',
+                q3Title: 'متى تفضل بدء خطتك العلاجية؟',
                 q3Opt1: 'خلال هذا الأسبوع',
                 q3Opt2: 'خلال الشهر الحالي',
                 q3Opt3: 'استشارة أولية أولاً',
@@ -1728,40 +2263,27 @@
                 wizApplyBtn: 'نسخ وتفعيل',
                 wizBookNow: 'انتقل للحجز والدفع بالخطة المختارة',
                 wizRestart: 'إعادة الاختبار',
-                docsTag: 'نخبة الأطباء في مراكز روزا',
+                docsTag: 'نخبة الأطباء والأخصائيين في مراكز روزا',
                 docsTitle: 'أطباؤنا الخبراء',
-                docsSubtitle: 'خبرات أكاديمية وعملية معتمدة لضمان أدق النتائج العلاجية والتجميلية بأعلى معايير الأمان.',
                 viewAllDoctors: 'عرض جميع الأطباء',
                 addConsultCart: 'إضافة كشف للسلة',
-                allDoctorsModalTitle: 'جميع أطباء مراكز روزا',
-                allDoctorsModalSub: 'اختر أي طبيب لعرضه في المنصة أو الحجز المباشر معه',
-                yrsExp: 'سنة خبرة',
-                doc1Name: 'د. طارق منصور',
-                doc1Role: 'استشاري تجميل الأسنان والتركيبات الرقمية',
-                doc1Bio: 'متخصص في تصميم ابتسامة هوليود الرقمية (3D DSD) وعدسات الإيماكس فائقة الرقة مع الحفاظ على بنية السن.',
-                doc2Name: 'د. نور الدين',
-                doc2Role: 'أخصائية تقويم الأسنان الشفاف وعلاج اللثة',
-                doc2Bio: 'خبيرة في حالات التقويم الشفاف غير المرئي وتجميل وتوريد اللثة بالليزر الدقيق بأعلى درجات الراحة.',
-                doc3Name: 'د. كريم حافظ',
-                doc3Role: 'استشاري جراحة وزراعة الأسنان والوجه والفكين',
-                doc3Bio: 'متخصص في الزراعة الموجهة بالكمبيوتر والزراعة الفورية بدون شق جراحي مع تعويضات ثابتة عالية المتانة.',
-                branchMain: 'الفرع الرئيسي',
-                branchVip: 'فرع النخبة',
+                allDoctorsModalTitle: 'جميع أطباء وأخصائيي مراكز روزا',
+                allDoctorsModalSub: 'اختر أي طبيب أو أخصائي لعرضه في المنصة أو الحجز المباشر معه',
                 bookWithDoc: 'احجز مع الطبيب',
                 revTag: 'آراء وتجارب عملاء مراكز روزا',
-                revTitle: 'ثقة تتجدد مع كل ابتسامة',
-                rev1Text: '"تجربة راقية جداً في مراكز روزا من لحظة الدخول وحتى استلام النتيجة. الابتسامة طبيعية للغاية والاهتمام بالتفاصيل يفوق التوقعات."',
+                revTitle: 'ثقة تتجدد مع كل رحلة تعافٍ وإشراقة',
+                rev1Text: '"تجربة راقية جداً في مراكز روزا في العلاج الطبيعي؛ تحسن واضح في الحركة وتخفيف الألم مع متابعة دقيقة."',
                 rev1Name: 'سارة محمود',
-                rev2Text: '"كنت متردداً من زراعة الأسنان بسبب الخوف من الألم، لكن التقنية المستخدمة في روزا جعلت الجلسة مريحة وسريعة جداً."',
+                rev2Text: '"بدأت جلسات التأهيل الحركي في روزا وكانت الخطوات واضحة ومريحة جداً مع فريق متعاون ومحترف."',
                 rev2Name: 'محمود حسن',
-                rev3Text: '"التقويم الشفاف عملي جداً ومريح في العمل والمناسبات، والمتابعة المستمرة من الفريق الطبي في روزا ممتازة."',
+                rev3Text: '"قسم الجلدية والليزر في مراكز روزا منظم للغاية والاهتمام بالتفاصيل والتعقيم يبعث على الطمأنينة."',
                 rev3Name: 'نادين عادل',
-                rev4Text: '"أجواء الفخامة والنظافة والتعقيم في مراكز روزا تبعث على الطمأنينة، والنتيجة ظهرت من أول جلسة بدون حساسية تذكر."',
+                rev4Text: '"أجواء الفخامة والراحة في مراكز روزا ممتازة والنتائج في جلسات الليزر والعناية بالبشرة واضحة من البداية."',
                 rev4Name: 'ياسمين كمال',
                 verifiedClient: 'عميل معتمد • مراكز روزا',
                 bookBadge: 'حجز فوري ودفع إلكتروني آمن',
                 bookTitle: 'احجز موعدك وأتمم الدفع عن بعد بسهولة',
-                bookDesc: 'اختر باقاتك أو استشارتك، وحدد طريقة الدفع المناسبة لك سواء عبر البطاقة البنكية / المحفظة الإلكترونية عن بعد أو الدفع في المركز.',
+                bookDesc: 'اختر باقاتك أو استشارتك في العلاج الطبيعي أو الجلدية أو الليزر، وحدد طريقة الدفع المناسبة لك.',
                 checkoutCartSummaryTitle: 'العناصر المضافة في السلة:',
                 checkoutEditCart: 'تعديل السلة',
                 infoShield: 'تشفير آمن لبيانات الدفع والربط مع بوابات الدفع',
@@ -1769,7 +2291,7 @@
                 lblName: 'الاسم بالكامل *',
                 lblPhone: 'رقم الهاتف / واتساب *',
                 lblService: 'التخصص أو الباقة الأساسية',
-                lblDoctor: 'الطبيب المفضل',
+                lblDoctor: 'الطبيب أو الأخصائي المفضل',
                 lblDate: 'التاريخ المفضل',
                 lblPromo: 'كود الخصم (اختياري)',
                 applyPromo: 'تطبيق',
@@ -1782,16 +2304,15 @@
                 submitClinicBtn: 'تأكيد الحجز للدفع في المركز',
                 modalTitle: 'تم تسجيل طلب الحجز بنجاح!',
                 modalClose: 'حسناً',
-                footerAbout: 'مراكز روزا لطب الأسنان والتجميل تقدم رعاية طبية وتجميلية بمعايير حديثة وتجربة مريحة تمنحك الثقة في كل ابتسامة.',
+                footerAbout: 'مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية متخصصة بمعايير دقيقة وتجربة مريحة تمنحك التعافي والإشراقة.',
                 footerLinksTitle: 'روابط سريعة',
                 footerServicesTitle: 'أبرز التخصصات',
                 footerContactTitle: 'تواصل معنا',
                 footerAddr: 'القاهرة الجديدة - التجمع الخامس، مراكز روزا',
                 extraPagesTitle: 'صفحات إضافية',
-                pageSkinHair: 'العناية بالبشرة والشعر',
-                pageLaser: 'الليزر والجلدية',
-                pageDental: 'أسنان وهوليود سمايل',
-                pageAestheticInject: 'الحقن التجميلية والنحت',
+                pagePt: 'العلاج الطبيعي والتأهيل',
+                pageDerm: 'الجلدية وعلاج البشرة',
+                pageLaser: 'جلسات الليزر الطبي',
                 memberMenuGroup: 'حسابي والخدمات بعد الدخول',
                 pageAccount: 'ملفي ومواعيدي',
                 pageCashback: 'الكاش باك',
@@ -1822,16 +2343,18 @@
                 ordersHistoryTitle: 'سجل الطلبات والحجوزات',
                 newComplaintTitle: 'تقديم شكوى أو ملاحظة لفريق خدمة العملاء',
                 sendComplaintBtn: 'إرسال الشكوى',
-                copyright: '© 2026 مراكز روزا (ROSA Dental & Aesthetic Centers). جميع الحقوق محفوظة.',
+                copyright: '© 2026 مراكز روزا (ROSA Physical Therapy, Dermatology & Laser). جميع الحقوق محفوظة.',
                 craftedWith: 'مصمم بعناية لتجربة رقمية متكاملة'
             },
             en: {
+                splashSkip: 'Skip',
                 brandName: 'Rosa Centers',
-                brandSub: 'Dental, Aesthetics & Laser',
+                brandSub: 'Physical Therapy, Dermatology & Laser',
                 navHome: 'Home',
+                navStories: 'Stories & Offers',
                 navServices: 'Services',
                 navBeforeAfter: 'Before & After',
-                navWizard: 'Design Smile',
+                navWizard: 'Care Plan',
                 navDoctors: 'Doctors',
                 navReviews: 'Reviews',
                 navCta: 'Book Now',
@@ -1843,104 +2366,106 @@
                 cartDepositDue: 'Booking Deposit Due Today (20%):',
                 cartClear: 'Clear Cart',
                 cartCheckoutBtn: 'Checkout',
-                heroBadge: 'Leading Digital Smile Design & Medical Aesthetics',
-                heroTitle1: 'Your Radiant Smile..',
+                heroBadge: 'Excellence in Physical Therapy, Dermatology & Laser',
+                heroTitle1: 'Your Recovery & Skin Glow..',
                 heroTitle2: 'Crafted at Rosa Centers',
-                heroDesc: 'At Rosa Centers, we unite digital dentistry and aesthetic artistry to deliver natural smiles, glowing skin, and laser care in a calm, pain-free setting.',
-                heroBtnQuiz: 'Design Your Smile',
+                heroDesc: 'At Rosa Centers, we unite clinical physical therapy, targeted dermatology, and modern medical laser care in a refined setting.',
+                heroBtnQuiz: 'Build Your Care Plan',
                 heroBtnCart: 'My Cart & Packages',
-                statSmiles: 'Radiant Smiles',
+                statSmiles: 'Recovery & Glow Cases',
                 statSatisfaction: 'Client Satisfaction',
                 statYears: 'Years of Excellence',
                 heroCardTitle: 'Certified Rosa Quality Guarantee',
-                heroCardSub: 'German E.max ceramics & modern laser systems',
-                floatPainTitle: 'Smart Digital Anesthesia',
-                floatPainSub: '100% Pain-Free Experience',
-                float3dSub: 'Preview Your Smile First',
+                heroCardSub: 'Certified physical therapy & medical laser systems',
+                floatPainTitle: 'Safe Care & Rehab',
+                floatPainSub: 'Structured protocols & reliable results',
+                float3dSub: 'Accurate evaluation & tailored plan',
+                storiesTag: 'Rosa Centers Highlights & Deals',
+                storiesTitle: 'Success Stories & Exclusive Offers',
+                storiesSubtitle: 'Browse daily clinic highlights or add physical therapy, dermatology, and laser packages directly to your cart.',
+                storyLabel0: 'Spine & Joint Rehab',
+                storyLabel1: 'Dermatology Glow',
+                storyLabel2: 'Medical Laser',
+                storyLabel3: 'Mobility Rehab',
+                storyLabel4: 'Laser & Skin Care',
+                offer1Title: 'Physical Therapy & Rehab Package',
+                offer1Desc: 'Comprehensive movement evaluation + 6 physical therapy & joint/back rehabilitation sessions.',
+                offer2Title: 'Dermatology & Deep Glow Package',
+                offer2Desc: '3 clinical dermatology care sessions + hydration & tone-evening skin protocol.',
+                offer3Title: 'Complete Medical Laser Package',
+                offer3Desc: 'Advanced medical laser session + clinical cooling & skin check for smooth results.',
+                claimOfferBtn: 'Claim Offer',
+                storyAddOfferBtn: 'Add Offer to Cart Now',
                 servicesTag: 'Rosa Centers Specialties',
-                servicesTitle: 'Complete Care for Your Smile & Skin',
+                servicesTitle: 'Physical Therapy, Dermatology & Laser Care',
                 servicesSubtitle: 'Filter by specialty and add any treatment package directly to your booking cart.',
                 catAll: 'All Specialties',
-                catCosmetic: 'Cosmetic Dentistry',
-                catImplants: 'Dental Implants',
-                catOrtho: 'Clear Aligners',
-                catSkin: 'Skin & Laser',
+                catPt: 'Physical Therapy',
+                catDerm: 'Dermatology',
+                catLaser: 'Laser',
                 addToCartBtn: 'Add to Cart',
                 baTag: 'Real Rosa Centers Results',
                 baTitle: 'See the Transformation Before & After',
                 baSubtitle: 'Drag the slider left or right to compare, and switch between treatment cases below.',
-                caseTab0: 'Hollywood Veneers',
-                caseTab1: 'Clear Aligners',
-                caseTab2: 'Laser Whitening',
-                caseTab3: 'Immediate Implants',
+                caseTab0: 'Spine Rehab',
+                caseTab1: 'Skin Pigmentation',
+                caseTab2: 'Medical Laser',
+                caseTab3: 'Joint & Knee Rehab',
                 labelAfter: 'After ✨',
                 labelBefore: 'Before',
                 caseDurationLabel: 'Treatment Time',
-                caseMaterialLabel: 'Technology Used',
+                caseMaterialLabel: 'Protocol Used',
                 caseBookBtn: 'Book Consultation for Similar Case',
-                wizardTag: 'Rosa Smart Smile Wizard',
-                wizardTitle: 'Design Your Smile in 3 Quick Steps',
-                wizardDesc: 'Answer 3 quick questions for a tailored plan and unlock an instant Rosa VIP voucher.',
-                q1Title: 'What is your primary goal at Rosa Centers?',
-                q1Opt1: 'Full Hollywood Smile',
-                q1Opt1Sub: 'Balanced harmony & uniform shade',
-                q1Opt2: 'Instant Laser Whitening',
-                q1Opt2Sub: 'Brighter teeth in a single visit',
-                q1Opt3: 'Wire-Free Alignment',
-                q1Opt3Sub: 'Removable clear aligner therapy',
-                q1Opt4: 'Replace Missing Teeth',
-                q1Opt4Sub: 'Guided implants & lasting stability',
-                q2Title: 'Which brightness level suits your style?',
-                q2Opt1: 'Natural Hollywood (BL3)',
-                q2Opt1Sub: 'Soft, lifelike radiance',
-                q2Opt2: 'Celebrity Glow (BL2)',
-                q2Opt2Sub: 'Vibrant, camera-ready bright',
-                q2Opt3: 'Ultra Glam (BL1)',
-                q2Opt3Sub: 'Maximum luminous white',
+                wizardTag: 'Rosa Smart Care Plan Wizard',
+                wizardTitle: 'Build Your Care Plan in 3 Quick Steps',
+                wizardDesc: 'Answer 3 quick questions to match your physical therapy, dermatology, or laser plan with an instant voucher.',
+                q1Title: 'What is your primary specialty and goal at Rosa Centers?',
+                q1Opt1: 'Physical Therapy & Rehab',
+                q1Opt1Sub: 'Pain relief & restored mobility',
+                q1Opt2: 'Dermatology & Skin Care',
+                q1Opt2Sub: 'Even tone & pigmentation care',
+                q1Opt3: 'Medical Laser Sessions',
+                q1Opt3Sub: 'Modern systems with safe cooling',
+                q1Opt4: 'Clinical Evaluation',
+                q1Opt4Sub: 'Assessment & session roadmap',
+                q2Title: 'What is your top priority for this care plan?',
+                q2Opt1: 'Pain Relief & Gradual Mobility',
+                q2Opt1Sub: 'Comfortable movement & stability',
+                q2Opt2: 'Clear & Radiant Skin',
+                q2Opt2Sub: 'Balanced dermatology care',
+                q2Opt3: 'Precise & Comfortable Laser',
+                q2Opt3Sub: 'Streamlined sessions with modern tech',
                 q3Title: 'When would you like to begin?',
                 q3Opt1: 'This Week',
                 q3Opt2: 'This Month',
                 q3Opt3: 'Initial Consultation First',
                 wizardBack: 'Back to Previous Step',
-                wizResTitle: 'Your Rosa Centers Plan is Ready!',
+                wizResTitle: 'Your Rosa Centers Care Plan is Ready!',
                 wizVoucherLabel: 'Your Exclusive Promo Code:',
                 wizApplyBtn: 'Copy & Apply',
                 wizBookNow: 'Proceed to Booking & Payment',
                 wizRestart: 'Restart Quiz',
-                docsTag: 'Meet the Experts at Rosa Centers',
+                docsTag: 'Meet the Specialists at Rosa Centers',
                 docsTitle: 'Our Expert Doctors',
-                docsSubtitle: 'Experienced specialists committed to precision, safety, and natural aesthetics.',
                 viewAllDoctors: 'View All Doctors',
                 addConsultCart: 'Add Consult to Cart',
-                allDoctorsModalTitle: 'All Rosa Centers Doctors',
-                allDoctorsModalSub: 'Select a doctor to preview in spotlight or book directly',
-                yrsExp: 'Yrs Exp.',
-                doc1Name: 'Dr. Tarek Mansour',
-                doc1Role: 'Consultant in Cosmetic & Digital Prosthodontics',
-                doc1Bio: 'Specialist in 3D Digital Smile Design and ultra-thin E.max veneers preserving natural tooth structure.',
-                doc2Name: 'Dr. Nour El-Din',
-                doc2Role: 'Clear Aligners & Laser Periodontics Specialist',
-                doc2Bio: 'Focused on discreet clear aligner orthodontics and precision laser gum contouring.',
-                doc3Name: 'Dr. Karim Hafez',
-                doc3Role: 'Consultant in Dental Implants & Oral Surgery',
-                doc3Bio: 'Specialist in computer-guided immediate dental implants and durable fixed restorations.',
-                branchMain: 'Main Branch',
-                branchVip: 'Elite Branch',
+                allDoctorsModalTitle: 'All Rosa Centers Doctors & Specialists',
+                allDoctorsModalSub: 'Select a specialist to preview in spotlight or book directly',
                 bookWithDoc: 'Book with Doctor',
                 revTag: 'Rosa Centers Client Stories',
-                revTitle: 'Trusted by Thousands of Smiles',
-                rev1Text: '"Such a refined experience at Rosa Centers from arrival to final results. The smile looks remarkably natural."',
+                revTitle: 'Trusted for Recovery & Skin Radiance',
+                rev1Text: '"Very refined experience in physical therapy at Rosa Centers; clear improvement in mobility and pain relief."',
                 rev1Name: 'Sara Mahmoud',
-                rev2Text: '"I was nervous about dental implants, yet the gentle digital workflow at Rosa made it calm and fast."',
+                rev2Text: '"My rehabilitation sessions at Rosa were structured, supportive, and easy to follow from day one."',
                 rev2Name: 'Mahmoud Hassan',
-                rev3Text: '"Clear aligners fit my daily routine effortlessly, and the follow-up care at Rosa is top-notch."',
+                rev3Text: '"The dermatology and laser care at Rosa Centers is well-organized with reassuring hygiene and attention."',
                 rev3Name: 'Nadine Adel',
-                rev4Text: '"The hygiene, elegance, and comfort at Rosa Centers are reassuring, with visible brightness from session one."',
+                rev4Text: '"Calm luxury atmosphere and attentive specialists across laser and skin care treatments."',
                 rev4Name: 'Yasmine Kamal',
                 verifiedClient: 'Verified Client • Rosa Centers',
                 bookBadge: 'Instant Booking & Remote Payment',
                 bookTitle: 'Book Your Visit & Pay Remotely with Ease',
-                bookDesc: 'Pick your treatment plan or cart packages, and choose remote card/wallet payment or pay at the clinic.',
+                bookDesc: 'Pick your physical therapy, dermatology, or laser plan and choose remote payment or pay at the clinic.',
                 checkoutCartSummaryTitle: 'Items in Your Cart:',
                 checkoutEditCart: 'Edit Cart',
                 infoShield: 'Encrypted checkout flow ready for payment gateway integration',
@@ -1948,7 +2473,7 @@
                 lblName: 'Full Name *',
                 lblPhone: 'Phone / WhatsApp *',
                 lblService: 'Primary Specialty or Package',
-                lblDoctor: 'Preferred Doctor',
+                lblDoctor: 'Preferred Doctor / Specialist',
                 lblDate: 'Preferred Date',
                 lblPromo: 'Promo Code (Optional)',
                 applyPromo: 'Apply',
@@ -1961,16 +2486,15 @@
                 submitClinicBtn: 'Confirm Booking (Pay at Clinic)',
                 modalTitle: 'Booking Request Registered!',
                 modalClose: 'Done',
-                footerAbout: 'Rosa Dental & Aesthetic Centers deliver modern dental, skin, and laser care with comfort and clinical precision.',
+                footerAbout: 'Rosa Centers deliver physical therapy, dermatology, and medical laser care with precision and comfort.',
                 footerLinksTitle: 'Quick Links',
                 footerServicesTitle: 'Top Specialties',
                 footerContactTitle: 'Contact Us',
                 footerAddr: 'New Cairo - Fifth Settlement, Rosa Centers',
                 extraPagesTitle: 'Extra Pages',
-                pageSkinHair: 'Skin & Hair Care',
-                pageLaser: 'Laser & Dermatology',
-                pageDental: 'Dental & Hollywood Smile',
-                pageAestheticInject: 'Aesthetic Injectables & Sculpt',
+                pagePt: 'Physical Therapy & Rehab',
+                pageDerm: 'Dermatology & Skin Care',
+                pageLaser: 'Medical Laser Sessions',
                 memberMenuGroup: 'My Account & Post-Login',
                 pageAccount: 'Profile & Bookings',
                 pageCashback: 'Cashback',
@@ -2001,23 +2525,24 @@
                 ordersHistoryTitle: 'Orders & Bookings History',
                 newComplaintTitle: 'Submit a Complaint or Support Note',
                 sendComplaintBtn: 'Submit Complaint',
-                copyright: '© 2026 Rosa Centers (ROSA Dental & Aesthetic). All rights reserved.',
+                copyright: '© 2026 Rosa Centers (ROSA Physical Therapy, Dermatology & Laser). All rights reserved.',
                 craftedWith: 'Crafted for a seamless digital experience'
             }
         };
 
-        // Global State
         let currentLang = 'ar';
         let activeCategory = 'all';
         let currentCaseIndex = 0;
         let promoActive = false;
         let cart = [];
-        let wizardState = { goal: '', goalKey: 'hollywood', shade: '', timeline: '' };
+        let wizardState = { goal: '', goalKey: 'pt-spine', shade: '', timeline: '' };
 
-        // ==================== THEME TOGGLE (DARK / LIGHT) ====================
         function initTheme() {
             const savedTheme = localStorage.getItem('rosa_theme');
-            if (savedTheme === 'dark') {
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcon(false);
+            } else {
                 document.documentElement.classList.add('dark');
                 updateThemeIcon(true);
             }
@@ -2035,7 +2560,6 @@
             icon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
         }
 
-        // ==================== DRAWERS (MENU & CART) ====================
         function openMenuDrawer() {
             document.getElementById('menuDrawerBackdrop').classList.remove('hidden');
             setTimeout(() => {
@@ -2065,7 +2589,6 @@
             }, 250);
         }
 
-        // ==================== SHOPPING CART LOGIC ====================
         function addToCart(serviceId) {
             const srv = servicesData.find(item => item.id === serviceId);
             if (!srv) return;
@@ -2142,7 +2665,7 @@
                             <i class="fa-solid fa-bag-shopping"></i>
                         </div>
                         <p class="text-sm font-bold text-slate-600 dark:text-slate-300">${currentLang === 'ar' ? 'السلة فارغة حالياً' : 'Your cart is currently empty'}</p>
-                        <p class="text-xs text-slate-400">${currentLang === 'ar' ? 'أضف باقات التجميل أو الزراعة أو التقويم من قسم الخدمات' : 'Add cosmetic, implant, or aligner packages from Services'}</p>
+                        <p class="text-xs text-slate-400">${currentLang === 'ar' ? 'أضف باقات العلاج الطبيعي أو الجلدية أو الليزر من قسم الخدمات' : 'Add physical therapy, dermatology, or laser packages from Services'}</p>
                     </div>
                 `;
                 if (checkoutCartList) {
@@ -2180,7 +2703,6 @@
             document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // ==================== SERVICES RENDER & FILTER ====================
         function renderServices() {
             const grid = document.getElementById('servicesGrid');
             const filtered = activeCategory === 'all'
@@ -2188,7 +2710,7 @@
                 : servicesData.filter(s => s.cat === activeCategory);
 
             grid.innerHTML = filtered.map(srv => `
-                <div class="p-7 rounded-[2rem] bg-rosa-blush/45 dark:bg-rosa-nightCard hover:bg-white dark:hover:bg-white/10 border border-rosa-soft dark:border-white/10 hover:border-rosa-primary/40 shadow-sm hover:shadow-rosa tilt-card flex flex-col justify-between transition-all">
+                <div class="p-7 rounded-[2rem] bg-rosa-blush/55 dark:bg-rosa-nightCard/95 hover:bg-white dark:hover:bg-white/10 border border-rosa-soft dark:border-white/10 hover:border-rosa-primary/40 shadow-sm hover:shadow-rosa tilt-card flex flex-col justify-between transition-all">
                     <div>
                         <div class="flex items-center justify-between mb-6">
                             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${srv.accent} text-white flex items-center justify-center text-2xl shadow-md">
@@ -2239,14 +2761,6 @@
             }
         }
 
-        function selectDoctorInForm(docName) {
-            const docSelect = document.getElementById('doctorSelect');
-            if (docSelect) {
-                docSelect.value = docName;
-            }
-        }
-
-        // ==================== LANGUAGE SWITCHER (AR / EN) ====================
         function toggleLanguage() {
             currentLang = currentLang === 'ar' ? 'en' : 'ar';
             const htmlEl = document.documentElement;
@@ -2263,12 +2777,13 @@
             });
 
             renderServices();
+            renderDoctorSpotlight();
             renderCart();
             selectCase(currentCaseIndex);
             updateCostEstimate();
+            refreshMemberUI();
         }
 
-        // ==================== BEFORE & AFTER SLIDER ====================
         function selectCase(index) {
             currentCaseIndex = index;
             const item = casesData[index];
@@ -2337,7 +2852,6 @@
             });
         }
 
-        // ==================== SMILE WIZARD LOGIC ====================
         function goToWizardStep(step) {
             document.querySelectorAll('.wizard-step').forEach(s => s.classList.add('hidden'));
             document.getElementById('wizardResult').classList.add('hidden');
@@ -2372,8 +2886,8 @@
             resultBox.classList.remove('hidden');
 
             document.getElementById('wizardSummaryText').textContent = currentLang === 'ar'
-                ? `بناءً على اختياراتك (${wizardState.goal}، درجة ${wizardState.shade}، والبدء: ${timeline})، نرشح لك استشارة رقمية متكاملة في مراكز روزا مع تفعيل كود الخصم الفوري.`
-                : `Based on your choices (${wizardState.goalKey}, ${wizardState.shade}, ${timeline}), we recommend a tailored Rosa Centers consultation with your instant VIP voucher.`;
+                ? `بناءً على اختياراتك (${wizardState.goal}، الأولوية: ${wizardState.shade}، والبدء: ${timeline})، نرشح لك خطة متكاملة في مراكز روزا مع تفعيل كود الخصم الفوري.`
+                : `Based on your choices (${wizardState.goalKey}, priority: ${wizardState.shade}, ${timeline}), we recommend a tailored Rosa Centers plan with your instant VIP voucher.`;
 
             selectServiceInForm(wizardState.goalKey);
         }
@@ -2391,11 +2905,10 @@
         }
 
         function resetWizard() {
-            wizardState = { goal: '', goalKey: 'hollywood', shade: '', timeline: '' };
+            wizardState = { goal: '', goalKey: 'pt-spine', shade: '', timeline: '' };
             goToWizardStep(1);
         }
 
-        // ==================== BOOKING & REMOTE PAYMENT CALCULATION ====================
         function updateCostEstimate() {
             const select = document.getElementById('serviceSelect');
             const promoInput = document.getElementById('promoInput');
@@ -2442,7 +2955,6 @@
         function handleBookingSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('patientName').value.trim();
-            const phone = document.getElementById('patientPhone').value.trim();
             const select = document.getElementById('serviceSelect');
             const serviceLabel = select.options[select.selectedIndex].text;
             const doctor = document.getElementById('doctorSelect').value;
@@ -2486,7 +2998,6 @@
             modal.classList.remove('flex');
         }
 
-        // ==================== SCROLL PROGRESS, COUNTERS & REVEALS ====================
         function scrollReviews(direction) {
             const track = document.getElementById('reviewsTrack');
             if (!track) return;
@@ -2560,18 +3071,17 @@
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
 
-        // ==================== SPOTLIGHT DOCTORS SHOWCASE ====================
         const doctorsSpotlightData = [
             {
                 id: 'doc-nour',
                 nameAr: 'د. نور الدين',
                 nameEn: 'Dr. Nour El-Din',
-                roleAr: 'أخصائية تقويم الأسنان الشفاف وعلاج اللثة',
-                roleEn: 'Clear Aligners & Laser Periodontics Specialist',
-                subAr: 'تقويم شفاف • فرع النخبة (+11 سنة خبرة)',
-                subEn: 'Clear Aligners • Elite Branch (11+ Yrs Exp.)',
-                bioAr: 'خبيرة في حالات التقويم الشفاف غير المرئي وتجميل وتوريد اللثة بالليزر الدقيق بأعلى درجات الراحة.',
-                bioEn: 'Focused on discreet clear aligner orthodontics and precision laser gum contouring.',
+                roleAr: 'أخصائية الأمراض الجلدية وعلاج البشرة',
+                roleEn: 'Dermatology & Skin Care Specialist',
+                subAr: 'جلدية ونضارة • فرع النخبة (+11 سنة خبرة)',
+                subEn: 'Dermatology & Glow • Elite Branch (11+ Yrs Exp.)',
+                bioAr: 'متخصصة في تشخيص وعلاج مشكلات البشرة والتصبغات وآثار الحبوب ببروتوكولات طبية متوازنة.',
+                bioEn: 'Specialized in clinical skin diagnostics, pigmentation care, and blemish recovery protocols.',
                 img: 'https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85',
                 fallback: 'https://placehold.co/700x780/B76E79/FFFFFF?text=Dr.+Nour'
             },
@@ -2579,12 +3089,12 @@
                 id: 'doc-tarek',
                 nameAr: 'د. طارق منصور',
                 nameEn: 'Dr. Tarek Mansour',
-                roleAr: 'استشاري تجميل الأسنان والتركيبات الرقمية',
-                roleEn: 'Consultant in Cosmetic & Digital Prosthodontics',
-                subAr: 'هوليود سمايل وإيماكس • الفرع الرئيسي (+14 سنة خبرة)',
-                subEn: 'Hollywood Smile & E.max • Main Branch (14+ Yrs Exp.)',
-                bioAr: 'متخصص في تصميم ابتسامة هوليود الرقمية (3D DSD) وعدسات الإيماكس فائقة الرقة مع الحفاظ على بنية السن.',
-                bioEn: 'Specialist in 3D Digital Smile Design and ultra-thin E.max veneers preserving natural tooth structure.',
+                roleAr: 'استشاري العلاج الطبيعي والتأهيل الحركي',
+                roleEn: 'Consultant in Physical Therapy & Rehab',
+                subAr: 'تأهيل الفقرات والمفاصل • الفرع الرئيسي (+14 سنة خبرة)',
+                subEn: 'Spine & Joint Rehab • Main Branch (14+ Yrs Exp.)',
+                bioAr: 'متخصص في برامج العلاج الطبيعي وتأهيل العمود الفقري والمفاصل واستعادة الكفاءة الحركية.',
+                bioEn: 'Specialist in physical therapy programs, spine and joint rehab, and mobility restoration.',
                 img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85',
                 fallback: 'https://placehold.co/700x780/9E4758/FFFFFF?text=Dr.+Tarek'
             },
@@ -2592,12 +3102,12 @@
                 id: 'doc-karim',
                 nameAr: 'د. كريم حافظ',
                 nameEn: 'Dr. Karim Hafez',
-                roleAr: 'استشاري جراحة وزراعة الأسنان والوجه والفكين',
-                roleEn: 'Consultant in Dental Implants & Oral Surgery',
-                subAr: 'زراعة فورية موجهة • الفرع الرئيسي (+13 سنة خبرة)',
-                subEn: 'Guided Immediate Implants • Main Branch (13+ Yrs Exp.)',
-                bioAr: 'متخصص في الزراعة الموجهة بالكمبيوتر والزراعة الفورية بدون شق جراحي مع تعويضات ثابتة عالية المتانة.',
-                bioEn: 'Specialist in computer-guided immediate dental implants and durable fixed restorations.',
+                roleAr: 'استشاري الليزر الطبي والجلدية',
+                roleEn: 'Consultant in Medical Laser & Dermatology',
+                subAr: 'ليزر طبي متقدم • الفرع الرئيسي (+13 سنة خبرة)',
+                subEn: 'Medical Laser • Main Branch (13+ Yrs Exp.)',
+                bioAr: 'متخصص في جلسات الليزر الطبي وتجديد البشرة بأجهزة حديثة وأنظمة تبريد دقيقة.',
+                bioEn: 'Specialist in medical laser sessions and skin renewal using modern cooled systems.',
                 img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=85',
                 fallback: 'https://placehold.co/700x780/00A896/FFFFFF?text=Dr.+Karim'
             },
@@ -2605,12 +3115,12 @@
                 id: 'doc-salma',
                 nameAr: 'د. سلمى إبراهيم',
                 nameEn: 'Dr. Salma Ibrahim',
-                roleAr: 'أخصائية طب الأسنان التجميلي والليزر',
-                roleEn: 'Aesthetic Dentistry & Laser Specialist',
-                subAr: 'تبييض وتجميل بالليزر • فرع النخبة (+9 سنوات خبرة)',
-                subEn: 'Laser Whitening & Aesthetics • Elite Branch (9+ Yrs Exp.)',
-                bioAr: 'متخصصة في جلسات التبييض السريع بالليزر وتجميل الحشوات التجميلية بأدق مطابقة للون الأسنان.',
-                bioEn: 'Specialized in rapid laser whitening sessions and natural aesthetic composite restorations.',
+                roleAr: 'أخصائية العلاج الطبيعي وتأهيل الإصابات',
+                roleEn: 'Physical Therapy & Injury Rehab Specialist',
+                subAr: 'تأهيل عضلي ومفصلي • فرع النخبة (+9 سنوات خبرة)',
+                subEn: 'Muscle & Joint Rehab • Elite Branch (9+ Yrs Exp.)',
+                bioAr: 'متخصصة في التأهيل الحركي والعلاج الطبيعي للعضلات والمفاصل لتحسين الحركة وتخفيف الألم.',
+                bioEn: 'Specialized in musculoskeletal physical therapy to improve mobility and reduce pain.',
                 img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85',
                 fallback: 'https://placehold.co/700x780/B76E79/FFFFFF?text=Dr.+Salma'
             },
@@ -2618,12 +3128,12 @@
                 id: 'doc-omar',
                 nameAr: 'د. عمر الشريف',
                 nameEn: 'Dr. Omar El-Sherif',
-                roleAr: 'أخصائي علاج الجذور والتركيبات الثابتة',
-                roleEn: 'Endodontics & Fixed Prosthodontics Specialist',
-                subAr: 'علاج جذور ميكروسكوبي • الفرع الرئيسي (+10 سنوات خبرة)',
-                subEn: 'Microscopic Endodontics • Main Branch (10+ Yrs Exp.)',
-                bioAr: 'يعتمد على الميكروسكوب الطبي والأجهزة الرقمية لعلاج الجذور بدقة عالية وراحة تامة للمراجع.',
-                bioEn: 'Uses medical microscopy and digital endodontics for precise, comfortable root treatments.',
+                roleAr: 'أخصائي الليزر الطبي والعناية الجلدية',
+                roleEn: 'Medical Laser & Skin Care Specialist',
+                subAr: 'ليزر وجلدية • الفرع الرئيسي (+10 سنوات خبرة)',
+                subEn: 'Laser & Skin Care • Main Branch (10+ Yrs Exp.)',
+                bioAr: 'يعتمد على بروتوكولات مدروسة في الليزر الطبي والعناية بالبشرة لنتائج متوازنة وآمنة.',
+                bioEn: 'Applies structured medical laser and skin care protocols for safe, consistent outcomes.',
                 img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=85',
                 fallback: 'https://placehold.co/700x780/028090/FFFFFF?text=Dr.+Omar'
             }
@@ -2744,29 +3254,12 @@
             }
         }
 
-        const _prevToggleLanguage = toggleLanguage;
-        toggleLanguage = function() {
-            _prevToggleLanguage();
-            renderDoctorSpotlight();
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            renderServices();
-            renderDoctorSpotlight();
-            renderCart();
-            initBeforeAfterSlider();
-            initScrollEffects();
-            animateCounters();
-            updateCostEstimate();
-
-        // ==================== MENU EXTRA PAGES & LOGIN / POST-LOGIN PORTAL ====================
         let currentMember = null;
         let cashbackBalance = 500;
         let memberOrders = [
             {
                 id: 'ORD-1024',
-                title: 'استشارة وفحص شامل — مراكز روزا',
+                title: 'استشارة وتقييم شامل — مراكز روزا',
                 doctor: 'د. نور الدين',
                 date: '2026-12-02',
                 amount: '500 EGP',
@@ -2977,7 +3470,18 @@
             }
         }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            initSplashScreen();
+            initTheme();
+            renderServices();
+            renderDoctorSpotlight();
+            renderCart();
+            initBeforeAfterSlider();
+            initScrollEffects();
+            animateCounters();
+            updateCostEstimate();
             refreshMemberUI();
+
             const dateInput = document.getElementById('bookingDate');
             if (dateInput) {
                 const tomorrow = new Date();
