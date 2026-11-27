@@ -30,11 +30,11 @@
                             soft: '#F9ECEE',         // Subtle Rose Tint
                             teal: '#00A896',         // Clinical Emerald Teal
                             tealDark: '#028090',     // Deep Clinical Teal
-                            gold: '#E5B87B',         // Warm Champagne Gold
-                            goldLight: '#F6DCAD',    // Soft Highlight Gold
                             slate: '#1E293B',
                             night: '#061A1D',        // Deep Starry Teal-Night
-                            nightCard: '#0B2428'
+                            nightCard: '#0B2428',
+                            gold: '#E5B87B',         // Warm Champagne Gold
+                            goldLight: '#F6DCAD'     // Soft Highlight Gold
                         }
                     },
                     fontFamily: {
@@ -301,14 +301,33 @@
         }
 
         .drawer-backdrop {
-            background: rgba(2, 12, 15, 0.65);
-            backdrop-filter: blur(6px);
+            background: rgba(2, 12, 15, 0.35);
+            backdrop-filter: blur(4px);
+        }
+        /* Luxury arch & geometric octagon photo frames for About section */
+        .rosa-arch-photo-frame {
+            border-radius: 9999px 9999px 1.75rem 1.75rem;
+        }
+        .rosa-octagon-frame {
+            clip-path: polygon(
+                28% 2%,
+                72% 2%,
+                98% 28%,
+                98% 72%,
+                72% 98%,
+                28% 98%,
+                2% 72%,
+                2% 28%
+            );
+        }
+        .rosa-arch-frame {
+            border-radius: 9999px 9999px 1.25rem 1.25rem;
         }
     </style>
 </head>
 <body class="bg-white dark:bg-rosa-night rosa-grid-bg text-slate-800 dark:text-slate-100 antialiased selection:bg-rosa-gold selection:text-slate-950">
 
-    <!-- ==================== 0. PROFESSIONAL SPLASH SCREEN WITH PARTICLES & CUSTOM ROSA LOGO ==================== -->
+    <!-- ==================== 0. PROFESSIONAL SPLASH SCREEN WITH PARTICLES, STARLIGHT ROSA EMBLEM & CUSTOM LOGO ==================== -->
     <div id="rosaSplashScreen" role="dialog" aria-label="Rosa Centers Intro">
         <canvas id="splashParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
         <div class="absolute w-96 h-96 rounded-full bg-rosa-gold/20 blur-[115px] pointer-events-none"></div>
@@ -320,10 +339,21 @@
         </button>
 
         <div class="relative z-10 flex flex-col items-center text-center px-6 splash-content-anim">
-            <div class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-5">
-                <div class="splash-ring-outer absolute inset-0 rounded-[2.75rem] border-2 border-dashed border-rosa-gold/55"></div>
-                <div class="absolute inset-3 rounded-[2.25rem] border border-rosa-teal/40"></div>
-                <div id="splashLogoMount" class="w-36 h-36 sm:w-44 sm:h-44 rounded-[2rem] bg-[#092125]/95 border border-rosa-gold/45 shadow-gold-glow flex items-center justify-center p-2.5 relative overflow-hidden"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-5">
+                <!-- Custom Rosa AESTHETIC CLINIC Golden Logo -->
+                <div class="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
+                    <div class="splash-ring-outer absolute inset-0 rounded-[2.6rem] border-2 border-dashed border-rosa-gold/55"></div>
+                    <div class="absolute inset-3 rounded-[2.1rem] border border-rosa-teal/40"></div>
+                    <div id="splashLogoMount" class="w-32 h-32 sm:w-40 sm:h-40 rounded-[1.85rem] bg-[#092125]/95 border border-rosa-gold/45 shadow-gold-glow flex items-center justify-center p-2.5 relative overflow-hidden"></div>
+                </div>
+
+                <!-- Signature Golden Starlight Rosa Emblem -->
+                <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-[2.25rem] bg-[#071F23]/95 border border-rosa-gold/45 shadow-gold-glow overflow-hidden flex flex-col items-center justify-center">
+                    <canvas id="splashStarlightCanvas" class="w-full h-full block"></canvas>
+                    <span class="absolute bottom-2.5 px-2.5 py-0.5 rounded-full bg-black/55 border border-rosa-gold/30 text-[10px] font-black text-rosa-goldLight tracking-wide" data-i18n="starlightSignatureTag">
+                        شعارنا بالنجوم ✨
+                    </span>
+                </div>
             </div>
 
             <div class="space-y-1">
@@ -350,7 +380,10 @@
                     </button>
 
                     <a href="#home" title="Rosa Aesthetic Clinic - مراكز روزا" class="rosa-logo-group flex items-center gap-3 group">
-                        <div id="headerLogoMount" class="rosa-logo-badge w-24 sm:w-28 h-14 rounded-2xl bg-[#071D20] dark:bg-[#041316] border border-rosa-gold/45 shadow-sm flex items-center justify-center px-1.5 py-1 overflow-hidden"></div>
+                        <div class="relative">
+                            <div id="headerLogoMount" class="rosa-logo-badge w-24 sm:w-28 h-14 rounded-2xl bg-[#071D20] dark:bg-[#041316] border border-rosa-gold/45 shadow-sm flex items-center justify-center px-1.5 py-1 overflow-hidden"></div>
+                            <span id="headerStarBadgeMount" class="w-6 h-6 rounded-full bg-[#071F23] border border-rosa-gold/60 shadow flex items-center justify-center overflow-hidden" style="position:absolute;top:-6px;inset-inline-end:-6px;"></span>
+                        </div>
                         <div class="flex flex-col">
                             <span class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white leading-none flex items-center gap-1.5">
                                 <span data-i18n="brandName">مراكز روزا</span>
@@ -397,14 +430,17 @@
 
     <!-- ==================== SLIDE-OVER NAVIGATION MENU DRAWER ==================== -->
     <div id="menuDrawerBackdrop" onclick="closeMenuDrawer()" class="fixed inset-0 z-[60] drawer-backdrop hidden transition-opacity"></div>
-    <aside id="menuDrawer" class="fixed top-0 bottom-0 start-0 w-80 max-w-[88vw] z-[70] bg-white dark:bg-rosa-nightCard border-e border-rosa-soft dark:border-white/10 shadow-2xl transform -translate-x-full rtl:translate-x-full transition-transform duration-300 flex flex-col justify-between p-5 overflow-y-auto">
-        <div class="space-y-5">
+    <aside id="menuDrawer" class="fixed top-0 bottom-0 start-0 w-80 max-w-[85vw] z-[70] bg-white dark:bg-rosa-nightCard border-e border-rosa-soft dark:border-white/10 shadow-2xl transform -translate-x-full rtl:translate-x-full transition-transform duration-300 flex flex-col justify-between p-6 overflow-y-auto">
+        <div class="space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-rosa-soft dark:border-white/10">
-                <div class="flex items-center gap-2.5">
-                    <div id="drawerLogoMount" class="w-16 h-11 rounded-xl bg-[#071D20] border border-rosa-gold/40 flex items-center justify-center px-1 overflow-hidden"></div>
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div id="drawerLogoMount" class="w-24 h-12 rounded-xl bg-[#071D20] border border-rosa-gold/45 flex items-center justify-center p-1 overflow-hidden"></div>
+                        <span id="drawerStarBadgeMount" class="w-5 h-5 rounded-full bg-[#071F23] border border-rosa-gold/60 flex items-center justify-center overflow-hidden" style="position:absolute;top:-5px;inset-inline-end:-5px;"></span>
+                    </div>
                     <div>
                         <div class="font-black text-slate-900 dark:text-white text-sm" data-i18n="brandName">مراكز روزا</div>
-                        <div id="drawerUserStatusSub" class="text-[11px] text-rosa-teal font-bold" data-i18n="drawerMenuSub">القائمة الرئيسية</div>
+                        <div id="drawerUserStatusSub" class="text-[11px] font-bold text-rosa-teal" data-i18n="drawerMenuSub">القائمة الرئيسية</div>
                     </div>
                 </div>
                 <button onclick="closeMenuDrawer()" class="w-9 h-9 rounded-lg bg-rosa-blush dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-rosa-deep">
@@ -416,6 +452,10 @@
                 <a href="#home" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
                     <i class="fa-solid fa-house text-rosa-gold w-5"></i>
                     <span data-i18n="navHome">الرئيسية</span>
+                </a>
+                <a href="#about-services-showcase" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
+                    <i class="fa-solid fa-compass text-rosa-gold w-5"></i>
+                    <span data-i18n="navAboutShowcase">من نحن وخدماتنا</span>
                 </a>
                 <a href="#stories-offers" onclick="closeMenuDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-rosa-blush dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors">
                     <i class="fa-solid fa-fire text-rosa-teal w-5"></i>
@@ -541,7 +581,7 @@
         </div>
     </aside>
 
-    <!-- ==================== 2. DYNAMIC HERO SECTION WITH LUXURY PHOTO FRAMES ==================== -->
+    <!-- ==================== 2. DYNAMIC HERO SECTION (VISIBLE BY DEFAULT) ==================== -->
     <section id="home" class="relative pt-28 pb-14 lg:pt-36 lg:pb-20 overflow-hidden bg-gradient-to-b from-rosa-blush/90 via-transparent to-transparent dark:from-rosa-night/80 dark:via-transparent dark:to-transparent">
         <div id="parallaxOrb1" class="absolute top-20 -start-24 w-96 h-96 bg-rosa-gold/15 dark:bg-rosa-gold/12 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
         <div id="parallaxOrb2" class="absolute bottom-10 -end-24 w-96 h-96 bg-rosa-teal/15 dark:bg-rosa-teal/12 rounded-full blur-3xl pointer-events-none transition-transform duration-200"></div>
@@ -659,30 +699,146 @@
         </div>
     </section>
 
-    <!-- ==================== 2.2 STARLIGHT PARTICLE EMBLEM & CLINICAL HIGHLIGHTS STRIP ==================== -->
-    <section id="starlight-emblem" class="py-14 lg:py-20 relative overflow-hidden bg-[#061A1D] text-white border-y border-rosa-gold/20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <!-- ==================== 2.1 ABOUT US & FEATURED SERVICES SHOWCASE (REFERENCE INSPIRED) ==================== -->
+    <section id="about-services-showcase" class="py-16 lg:py-24 relative overflow-hidden bg-[#061A1D] text-white border-y border-rosa-gold/20">
+        <div class="absolute top-20 -start-20 w-80 h-80 rounded-full bg-rosa-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -end-20 w-80 h-80 rounded-full bg-rosa-teal/10 blur-3xl pointer-events-none"></div>
 
-                <!-- Golden Particle Starlight Canvas -->
-                <div class="lg:col-span-6 flex flex-col items-center justify-center">
-                    <div class="relative w-full max-w-[380px] h-[340px] sm:h-[370px] rounded-[2.25rem] bg-[#071F23] border border-rosa-gold/25 shadow-2xl overflow-hidden flex items-center justify-center">
-                        <canvas id="rosaStarlightCanvas" class="w-full h-full block"></canvas>
-                        <div class="absolute bottom-3.5 inset-x-4 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-rosa-gold/20 text-[11px]">
-                            <span class="font-extrabold text-rosa-goldLight flex items-center gap-1.5">
-                                <i class="fa-solid fa-sparkles text-rosa-gold"></i>
-                                <span data-i18n="starlightBadge">ROSA AESTHETIC CLINIC</span>
-                            </span>
-                            <span class="text-rosa-teal font-bold" data-i18n="starlightSub">عناية دقيقة ومتكاملة</span>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
+
+            <!-- Part A: About Rosa Centers with Arch & Octagon Photo Frames & "Read More" -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[360px] sm:min-h-[420px]">
+                    <div class="relative w-52 h-60 sm:w-60 sm:h-68 self-start ms-2 sm:ms-6 p-1.5 rounded-t-full rounded-b-3xl bg-gradient-to-br from-rosa-gold/65 via-rosa-gold/25 to-transparent shadow-gold-glow animate-float">
+                        <div class="w-full h-full rosa-arch-photo-frame overflow-hidden bg-[#0B2428] border border-rosa-gold/25">
+                            <img
+                                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B2428/E5B87B?text=Rosa+Care';"
+                                alt="Rosa Rehabilitation & Care"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 self-end me-2 sm:me-4 -mt-14 sm:-mt-16 p-1.5 rounded-[2.25rem] bg-gradient-to-tl from-rosa-gold/65 via-rosa-teal/25 to-transparent shadow-gold-glow animate-float-delayed">
+                        <div class="w-full h-full rosa-octagon-frame overflow-hidden bg-[#0B2428]">
+                            <img
+                                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x600/0B2428/F6DCAD?text=Rosa+Aesthetic';"
+                                alt="Rosa Aesthetic & Skin"
+                                class="w-full h-full object-cover object-top"
+                            >
                         </div>
                     </div>
                 </div>
 
-                <!-- 4 Clinical & Aesthetic Badges Grid (Inspired by Screenshot) -->
+                <div class="lg:col-span-6 text-center lg:text-start space-y-5">
+                    <span class="inline-block text-sm font-black text-rosa-gold tracking-wide" data-i18n="aboutShowcaseTag">
+                        من نحن
+                    </span>
+
+                    <h1 class="text-2xl sm:text-4xl lg:text-[38px] font-black leading-[1.3] text-rosa-gold">
+                        <span class="text-white" data-i18n="aboutShowcaseLead">عن</span>
+                        <span data-i18n="aboutShowcaseHeadline">مراكز روزا أفضل مراكز علاج طبيعي وجلدية وليزر وعناية متكاملة</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="aboutShowcaseSummary">
+                        مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية طبية وجمالية متقدمة تجمع بين التأهيل الحركي الدقيق وعلاجات البشرة والليزر بأحدث التقنيات المعتمدة لتمنحك نتائج طبيعية ومريحة.
+                    </p>
+
+                    <div id="aboutExpandedDetails" class="hidden p-4 rounded-2xl bg-[#0B2428]/90 border border-rosa-gold/30 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2 text-start">
+                        <p data-i18n="aboutShowcaseMore1">• برامج علاج طبيعي وتأهيل للفقرات والمفاصل والعضلات بإشراف أخصائيين واستشاريين.</p>
+                        <p data-i18n="aboutShowcaseMore2">• عيادات جلدية لعلاج التصبغات وآثار الحبوب وتجديد النضارة مع أنظمة ليزر طبية حديثة.</p>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <button type="button" onclick="toggleAboutMoreDetails()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rosa-goldLight via-rosa-gold to-[#C98A4B] text-slate-950 font-black text-sm shadow-gold-glow hover:scale-[1.02] transition-all inline-flex items-center gap-2.5">
+                            <span id="aboutReadMoreLabel" data-i18n="aboutReadMoreBtn">اقرأ المزيد</span>
+                            <span class="w-6 h-6 rounded-full bg-white/80 text-slate-900 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </span>
+                        </button>
+                        <a href="#booking" class="px-6 py-3.5 rounded-full border border-rosa-gold/40 text-rosa-goldLight hover:bg-white/5 font-extrabold text-xs sm:text-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span data-i18n="navCta">احجز موعد</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part B: Discover Our Best Services with Arch Frame & Numbered Spotlight (01 / 02 / 03) -->
+            <div class="pt-6 border-t border-rosa-gold/15 space-y-8">
+                <div class="text-center">
+                    <h2 class="text-2xl sm:text-4xl font-black">
+                        <span class="text-rosa-gold" data-i18n="discoverTitleGold">اكتشف</span>
+                        <span class="text-white" data-i18n="discoverTitleWhite">أفضل خدماتنا</span>
+                    </h2>
+                </div>
+
+                <div class="max-w-md mx-auto">
+                    <div class="p-1.5 rounded-t-full rounded-b-3xl bg-gradient-to-b from-rosa-gold via-rosa-gold/45 to-rosa-gold/20 shadow-gold-glow">
+                        <div class="rosa-arch-frame overflow-hidden bg-[#0B2428] h-[360px] sm:h-[420px] relative">
+                            <img
+                                id="showcaseServiceImg"
+                                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x700/0B2428/E5B87B?text=Rosa+Services';"
+                                alt="Rosa Featured Service"
+                                class="w-full h-full object-cover object-top transition-all duration-300"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Numbered Service Tabs (01 / 02 / 03) -->
+                <div class="flex items-center justify-center gap-3">
+                    <button type="button" onclick="selectShowcaseService(0)" id="showSrvBtn0" class="px-4 py-1.5 rounded-full text-xs font-black bg-rosa-gold text-slate-950 transition-all">01</button>
+                    <button type="button" onclick="selectShowcaseService(1)" id="showSrvBtn1" class="px-4 py-1.5 rounded-full text-xs font-black bg-white/10 text-rosa-goldLight border border-rosa-gold/25 hover:border-rosa-gold transition-all">02</button>
+                    <button type="button" onclick="selectShowcaseService(2)" id="showSrvBtn2" class="px-4 py-1.5 rounded-full text-xs font-black bg-white/10 text-rosa-goldLight border border-rosa-gold/25 hover:border-rosa-gold transition-all">03</button>
+                </div>
+
+                <!-- Numbered Service Title & Description Block -->
+                <div class="max-w-3xl mx-auto text-center space-y-3 pt-2 border-t border-rosa-gold/15">
+                    <div class="flex items-center justify-center gap-3">
+                        <h3 id="showcaseServiceTitle" class="text-xl sm:text-2xl font-black text-white">الليزر</h3>
+                        <span id="showcaseServiceNum" class="text-lg sm:text-xl font-black text-slate-400 font-mono">01</span>
+                    </div>
+                    <p id="showcaseServiceDesc" class="text-xs sm:text-base text-slate-300 leading-relaxed">
+                        جلسات الليزر الطبي في مراكز روزا تعتمد على أجهزة متطورة وأنظمة تبريد فعالة لتقديم تجربة مريحة وآمنة ونتائج دقيقة ومتوازنة.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 2.2 GEOMETRIC ROSA SIGNATURE EMBLEM & CLINICAL HIGHLIGHTS STRIP ==================== -->
+    <section id="starlight-emblem" class="py-14 lg:py-20 relative overflow-hidden bg-[#061A1D] text-white border-y border-rosa-gold/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Interactive Golden Geometric Shapes Rosa Signature Emblem Canvas -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                    <div id="rosaStarlightCard" class="relative w-full max-w-[390px] h-[350px] sm:h-[380px] rounded-[2.25rem] bg-[#071F23] border border-rosa-gold/30 hover:border-rosa-gold/65 shadow-2xl overflow-hidden flex items-center justify-center transition-colors">
+                        <canvas id="rosaStarlightCanvas" class="w-full h-full block cursor-pointer"></canvas>
+                        <div class="absolute top-3.5 start-4 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-rosa-gold/25 text-[10px] font-black text-rosa-gold flex items-center gap-1.5 pointer-events-none">
+                            <i class="fa-solid fa-shapes"></i>
+                            <span data-i18n="starlightHoverHint">مرّر الماوس للتفاعل مع المربعات والأشكال</span>
+                        </div>
+                        <div class="absolute bottom-3.5 inset-x-4 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-black/45 backdrop-blur-md border border-rosa-gold/20 text-[11px] pointer-events-none">
+                            <span class="font-extrabold text-rosa-goldLight flex items-center gap-1.5">
+                                <i class="fa-solid fa-vector-square text-rosa-gold"></i>
+                                <span data-i18n="starlightBadge">ROSA GEOMETRIC SIGNATURE</span>
+                            </span>
+                            <span class="text-rosa-teal font-bold" data-i18n="starlightSub">شعار روزا بالمربعات والأشكال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Clinical & Aesthetic Badges Grid -->
                 <div class="lg:col-span-6 space-y-5">
                     <div class="text-center lg:text-start space-y-1.5">
                         <span class="inline-block px-3.5 py-1 rounded-full bg-rosa-gold/15 text-rosa-gold text-xs font-extrabold border border-rosa-gold/30" data-i18n="highlightsTag">
-                            معايير الجودة في مراكز روزا
+                            شعارنا بالمربعات والأشكال ومعايير الجودة في مراكز روزا
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-black text-white" data-i18n="highlightsTitle">
                             تجربة علاجية وجمالية ترتقي لتطلعاتك
@@ -690,46 +846,42 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Badge 1: نتائج طبيعية ومثالية -->
                         <div class="p-4 rounded-2xl bg-[#0B2428]/90 border border-rosa-gold/20 hover:border-rosa-gold/55 transition-all flex items-center gap-3.5">
                             <div class="w-12 h-12 rounded-full bg-white/5 border border-rosa-gold/30 text-rosa-gold flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-regular fa-face-smile"></i>
                             </div>
                             <div>
-                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl1Title">نتائج طبيعية ومثالية</div>
+                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl1Title">نتائج طبيعية وإشراقة</div>
                                 <div class="text-xs text-slate-400 mt-0.5" data-i18n="hl1Desc">توازن وجمال مدروس</div>
                             </div>
                         </div>
 
-                        <!-- Badge 2: دعم متواصل على مدار الساعة -->
                         <div class="p-4 rounded-2xl bg-[#0B2428]/90 border border-rosa-gold/20 hover:border-rosa-gold/55 transition-all flex items-center gap-3.5">
                             <div class="w-12 h-12 rounded-full bg-white/5 border border-rosa-gold/30 text-rosa-gold flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                             </div>
                             <div>
-                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl2Title">دعم متواصل</div>
+                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl2Title">دعم متواصل على مدار الساعة</div>
                                 <div class="text-xs text-slate-400 mt-0.5" data-i18n="hl2Desc">متابعة واستجابة سريعة</div>
                             </div>
                         </div>
 
-                        <!-- Badge 3: حجز سريع بخطوات بسيطة -->
                         <div class="p-4 rounded-2xl bg-[#0B2428]/90 border border-rosa-gold/20 hover:border-rosa-gold/55 transition-all flex items-center gap-3.5">
                             <div class="w-12 h-12 rounded-full bg-white/5 border border-rosa-gold/30 text-rosa-gold flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </div>
                             <div>
-                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl3Title">حجز سريع</div>
+                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl3Title">حجز سريع خطوات بسيطة</div>
                                 <div class="text-xs text-slate-400 mt-0.5" data-i18n="hl3Desc">خطوات سهلة ودفع مرن</div>
                             </div>
                         </div>
 
-                        <!-- Badge 4: أمان وموثوقية بمعايير عالمية -->
                         <div class="p-4 rounded-2xl bg-[#0B2428]/90 border border-rosa-gold/20 hover:border-rosa-gold/55 transition-all flex items-center gap-3.5">
                             <div class="w-12 h-12 rounded-full bg-white/5 border border-rosa-gold/30 text-rosa-gold flex items-center justify-center text-lg shrink-0">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
                             <div>
-                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl4Title">أمان وموثوقية</div>
+                                <div class="text-sm font-black text-rosa-goldLight" data-i18n="hl4Title">أمان وموثوقية معايير عالمية</div>
                                 <div class="text-xs text-slate-400 mt-0.5" data-i18n="hl4Desc">تعقيم وأجهزة معتمدة</div>
                             </div>
                         </div>
@@ -1223,86 +1375,129 @@
         </div>
     </section>
 
-    <!-- ==================== 6. SPOTLIGHT MEDICAL & AESTHETIC TEAM ==================== -->
-    <section id="doctors" class="py-20 lg:py-28 bg-rosa-blush/70 dark:bg-rosa-nightCard/75 relative overflow-hidden">
+    <!-- ==================== 6. ELEVATED SPOTLIGHT MEDICAL & AESTHETIC TEAM ==================== -->
+    <section id="doctors" class="py-20 lg:py-28 bg-gradient-to-b from-rosa-blush/85 via-rosa-blush/55 to-transparent dark:from-rosa-nightCard/90 dark:via-rosa-nightCard/65 dark:to-transparent relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 reveal">
-                <div>
-                    <button type="button" onclick="toggleAllDoctorsModal()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-extrabold shadow-rosa-glow transition-all inline-flex items-center gap-2.5">
-                        <i class="fa-solid fa-users-viewfinder"></i>
-                        <span data-i18n="viewAllDoctors">عرض جميع الأطباء</span>
-                    </button>
-                </div>
-
-                <div class="text-start sm:text-end">
-                    <span class="block text-xs font-extrabold text-rosa-teal tracking-wide mb-1" data-i18n="docsTag">
-                        نخبة الأطباء والأخصائيين في مراكز روزا
+            <!-- Header & Action Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 dark:bg-white/10 text-rosa-teal font-extrabold text-xs border border-rosa-gold/30 shadow-sm">
+                        <i class="fa-solid fa-sparkles text-rosa-gold"></i>
+                        <span data-i18n="docsTag">نخبة الأطباء والأخصائيين في مراكز روزا</span>
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white" data-i18n="docsTitle">
                         أطباؤنا الخبراء
                     </h2>
                 </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="toggleAllDoctorsModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-extrabold shadow-rosa-glow transition-all inline-flex items-center gap-2">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                        <span data-i18n="viewAllDoctors">عرض جميع الأطباء</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+            <!-- Specialty Filter Pills for Doctors -->
+            <div class="flex flex-wrap items-center gap-2 mb-8 reveal">
+                <button type="button" onclick="filterSpotlightDoctors('all')" data-doc-filter="all" class="doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-rosa-gold to-rosa-primary text-slate-950 dark:text-white shadow-sm" data-i18n="docFilterAll">
+                    الكل (5)
+                </button>
+                <button type="button" onclick="filterSpotlightDoctors('pt')" data-doc-filter="pt" class="doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-gold" data-i18n="docFilterPt">
+                    العلاج الطبيعي
+                </button>
+                <button type="button" onclick="filterSpotlightDoctors('derm')" data-doc-filter="derm" class="doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-gold" data-i18n="docFilterDerm">
+                    الجلدية
+                </button>
+                <button type="button" onclick="filterSpotlightDoctors('laser')" data-doc-filter="laser" class="doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-gold" data-i18n="docFilterLaser">
+                    الليزر الطبي
+                </button>
+            </div>
 
-                <div class="lg:col-span-6 space-y-6 order-2 lg:order-1">
-                    <div class="space-y-2">
-                        <h3 id="spotlightDocName" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white">
-                            د. نور الدين
-                        </h3>
-                        <p id="spotlightDocRole" class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-rosa-gold">
-                            أخصائية الأمراض الجلدية وعلاج البشرة
-                        </p>
-                        <p id="spotlightDocSubRole" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
-                            جلدية ونضارة • فرع النخبة (+11 سنة خبرة)
-                        </p>
-                        <p id="spotlightDocBio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1 max-w-xl">
+            <!-- Editorial Spotlight Card -->
+            <div class="bg-white/90 dark:bg-rosa-nightCard/90 backdrop-blur-md rounded-[2.5rem] p-5 sm:p-8 lg:p-10 border border-rosa-gold/25 dark:border-white/10 shadow-rosa reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                    <div class="lg:col-span-6 space-y-5 order-2 lg:order-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="spotlightDocBadge" class="px-3.5 py-1 rounded-full bg-rosa-blush dark:bg-white/10 text-rosa-deep dark:text-rosa-gold text-[11px] font-black border border-rosa-gold/30">
+                                جلدية وعناية بالبشرة
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-rosa-teal/15 text-rosa-teal text-[11px] font-extrabold inline-flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-rosa-teal animate-pulse"></span>
+                                <span data-i18n="docAvailableBadge">متاح للحجز الفوري</span>
+                            </span>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h3 id="spotlightDocName" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white">
+                                د. نور الدين
+                            </h3>
+                            <p id="spotlightDocRole" class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-rosa-gold">
+                                أخصائية الأمراض الجلدية وعلاج البشرة
+                            </p>
+                            <p id="spotlightDocSubRole" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
+                                جلدية ونضارة • فرع النخبة (+11 سنة خبرة)
+                            </p>
+                        </div>
+
+                        <p id="spotlightDocBio" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
                             متخصصة في تشخيص وعلاج مشكلات البشرة والتصبغات وآثار الحبوب ببروتوكولات طبية متوازنة.
                         </p>
-                    </div>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="#booking" onclick="bookCurrentSpotlightDoctor()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-extrabold shadow-rosa-glow transition-all inline-flex items-center gap-2">
-                            <i class="fa-regular fa-calendar-check"></i>
-                            <span data-i18n="bookWithDoc">احجز مع الطبيب</span>
-                        </a>
-                        <button type="button" onclick="addCurrentSpotlightDoctorConsultationToCart()" class="px-5 py-3 rounded-xl bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 text-rosa-deep dark:text-rosa-gold text-xs sm:text-sm font-extrabold hover:bg-rosa-blush transition-all inline-flex items-center gap-2">
-                            <i class="fa-solid fa-cart-plus"></i>
-                            <span data-i18n="addConsultCart">إضافة كشف للسلة</span>
-                        </button>
-                    </div>
+                        <!-- Doctor Clinical Highlights Chips -->
+                        <div id="spotlightDocHighlights" class="flex flex-wrap gap-2 pt-1"></div>
 
-                    <div class="pt-4 space-y-3">
-                        <div id="doctorThumbsStrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2"></div>
-
-                        <div class="flex items-center gap-2.5 pt-1">
-                            <button type="button" onclick="prevSpotlightDoctor()" aria-label="Previous Doctor" class="w-10 h-10 rounded-full bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 hover:border-rosa-gold text-slate-700 dark:text-white flex items-center justify-center transition-all shadow-sm">
-                                <i class="fa-solid fa-chevron-right rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#booking" onclick="bookCurrentSpotlightDoctor()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rosa-primary to-rosa-deep hover:from-rosa-deep hover:to-rosa-dark text-white text-xs sm:text-sm font-extrabold shadow-rosa-glow transition-all inline-flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span data-i18n="bookWithDoc">احجز مع الطبيب</span>
+                            </a>
+                            <button type="button" onclick="addCurrentSpotlightDoctorConsultationToCart()" class="px-5 py-3.5 rounded-2xl bg-rosa-blush dark:bg-white/10 border border-rosa-gold/30 text-rosa-deep dark:text-rosa-gold text-xs sm:text-sm font-extrabold hover:bg-rosa-soft transition-all inline-flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span data-i18n="addConsultCart">إضافة كشف للسلة</span>
                             </button>
-                            <button type="button" onclick="nextSpotlightDoctor()" aria-label="Next Doctor" class="w-10 h-10 rounded-full bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 hover:border-rosa-gold text-slate-700 dark:text-white flex items-center justify-center transition-all shadow-sm">
-                                <i class="fa-solid fa-chevron-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
-                            </button>
-                            <span id="spotlightCounterLabel" class="text-xs font-extrabold text-slate-500 dark:text-slate-400 ms-2">1 / 5</span>
+                        </div>
+
+                        <!-- Interactive Avatar Selector Strip & Controls -->
+                        <div class="pt-4 border-t border-rosa-soft dark:border-white/10 space-y-3">
+                            <div id="doctorThumbsStrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button" onclick="prevSpotlightDoctor()" aria-label="Previous Doctor" class="w-10 h-10 rounded-full bg-rosa-blush dark:bg-white/10 border border-rosa-soft dark:border-white/15 hover:border-rosa-gold text-slate-700 dark:text-white flex items-center justify-center transition-all shadow-sm">
+                                        <i class="fa-solid fa-chevron-right rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+                                    </button>
+                                    <button type="button" onclick="nextSpotlightDoctor()" aria-label="Next Doctor" class="w-10 h-10 rounded-full bg-rosa-blush dark:bg-white/10 border border-rosa-soft dark:border-white/15 hover:border-rosa-gold text-slate-700 dark:text-white flex items-center justify-center transition-all shadow-sm">
+                                        <i class="fa-solid fa-chevron-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+                                    </button>
+                                    <span id="spotlightCounterLabel" class="text-xs font-extrabold text-slate-500 dark:text-slate-400 ms-1">1 / 5</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-rosa-gold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span data-i18n="docRatingTag">تقييم ممتاز • مراكز روزا</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="lg:col-span-6 order-1 lg:order-2">
-                    <div class="luxury-photo-frame mx-auto max-w-md lg:max-w-lg">
-                        <div class="luxury-photo-frame-inner bg-gradient-to-b from-rosa-blush/60 to-rosa-soft/80 dark:from-rosa-night dark:to-rosa-nightCard pt-5 px-4 sm:px-6">
-                            <img
-                                id="spotlightDocImg"
-                                src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85"
-                                onerror="this.onerror=null;this.src='https://placehold.co/700x780/B76E79/FFFFFF?text=Rosa+Specialist';"
-                                alt="Spotlight Specialist"
-                                class="w-full h-[360px] sm:h-[440px] object-cover object-top rounded-t-[1.75rem] transition-all duration-300"
-                            >
+                    <div class="lg:col-span-6 order-1 lg:order-2">
+                        <div class="luxury-photo-frame mx-auto max-w-md lg:max-w-lg">
+                            <div class="luxury-photo-frame-inner bg-gradient-to-b from-rosa-blush/60 to-rosa-soft/80 dark:from-rosa-night dark:to-rosa-nightCard pt-5 px-4 sm:px-6 relative">
+                                <div class="absolute top-3 end-3 z-10 w-10 h-10 rounded-full bg-[#071F23]/90 border border-rosa-gold/50 p-1.5 shadow-lg" id="doctorCardStarBadge"></div>
+                                <img
+                                    id="spotlightDocImg"
+                                    src="https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/700x780/B76E79/FFFFFF?text=Rosa+Specialist';"
+                                    alt="Spotlight Specialist"
+                                    class="w-full h-[360px] sm:h-[430px] object-cover object-top rounded-t-[1.75rem] transition-all duration-300"
+                                >
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
     </section>
@@ -1385,7 +1580,7 @@
                         <div class="w-11 h-11 rounded-full bg-rosa-teal text-white font-black flex items-center justify-center">م</div>
                         <div>
                             <div class="font-extrabold text-slate-900 dark:text-white text-sm" data-i18n="rev2Name">محمود حسن</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="verifiedClient">عميل معتمدة • مراكز روزا</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="verifiedClient">عميل معتمد • مراكز روزا</div>
                         </div>
                     </div>
                 </div>
@@ -1584,58 +1779,94 @@
     </section>
 
     <!-- ==================== 9. FOOTER WITH CUSTOM ROSA AESTHETIC CLINIC LOGO ==================== -->
-    <footer class="bg-[#041316] text-slate-300 pt-16 pb-10 border-t border-rosa-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-                <div class="space-y-4">
-                    <div class="flex flex-col items-start gap-3">
-                        <div id="footerLogoMount" class="w-40 h-28 rounded-2xl bg-[#071F23] border border-rosa-gold/35 shadow-gold-glow flex items-center justify-center p-2 overflow-hidden"></div>
-                        <div>
-                            <span class="text-lg font-black text-white block leading-none" data-i18n="brandName">مراكز روزا</span>
-                            <span class="text-xs text-rosa-teal font-bold mt-1 block" data-i18n="brandSub">للعلاج الطبيعي والجلدية والليزر</span>
+    <footer class="bg-gradient-to-b from-[#061A1D] to-[#030E10] text-slate-300 pt-16 pb-10 border-t border-rosa-gold/25 relative overflow-hidden">
+        <div class="absolute -top-24 start-1/4 w-96 h-96 bg-rosa-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 end-1/4 w-96 h-96 bg-rosa-teal/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-rosa-gold/15">
+                
+                <!-- Brand & Description Column -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="flex items-center gap-3.5">
+                        <div id="footerLogoMount" class="w-36 h-20 rounded-2xl bg-[#071F23] border border-rosa-gold/40 shadow-gold-glow flex items-center justify-center p-2 overflow-hidden shrink-0"></div>
+                        <div class="w-20 h-20 rounded-2xl bg-[#071F23] border border-rosa-gold/40 shadow-gold-glow flex items-center justify-center overflow-hidden shrink-0">
+                            <canvas id="footerStarlightCanvas" class="w-full h-full block"></canvas>
                         </div>
                     </div>
-                    <p class="text-xs text-slate-400 leading-relaxed" data-i18n="footerAbout">
-                        مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية متخصصة بمعايير دقيقة وتجربة مريحة تمنحك التعافي والإشراقة.
-                    </p>
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-black text-white flex items-center gap-2">
+                            <span data-i18n="brandName">مراكز روزا</span>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-rosa-gold/15 text-rosa-gold border border-rosa-gold/30 font-extrabold">ROSA CLINICS</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="footerAbout">
+                            مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية متخصصة بمعايير دقيقة وتجربة مريحة تمنحك التعافي والإشراقة.
+                        </p>
+                    </div>
                 </div>
 
-                <div>
-                    <h4 class="text-rosa-goldLight font-extrabold text-sm mb-4" data-i18n="footerLinksTitle">روابط سريعة</h4>
-                    <ul class="space-y-2.5 text-xs">
-                        <li><a href="#stories-offers" class="hover:text-rosa-gold transition-colors" data-i18n="navStories">القصص والعروض</a></li>
-                        <li><a href="#services" class="hover:text-rosa-gold transition-colors" data-i18n="navServices">خدماتنا</a></li>
-                        <li><a href="#before-after" class="hover:text-rosa-gold transition-colors" data-i18n="navBeforeAfter">قبل وبعد</a></li>
-                        <li><a href="#smile-wizard" class="hover:text-rosa-gold transition-colors" data-i18n="navWizard">خطتك العلاجية</a></li>
-                        <li><a href="#booking" class="hover:text-rosa-gold transition-colors" data-i18n="navCheckoutJump">الحجز والدفع عن بعد</a></li>
+                <!-- Quick Links Column -->
+                <div class="lg:col-span-2 space-y-4">
+                    <h4 class="text-rosa-goldLight font-extrabold text-sm tracking-wide flex items-center gap-2">
+                        <span class="w-1.5 h-4 rounded-full bg-rosa-gold inline-block"></span>
+                        <span data-i18n="footerLinksTitle">روابط سريعة</span>
+                    </h4>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300">
+                        <li><a href="#home" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-left rtl:rotate-0 ltr:rotate-180 text-[10px] text-rosa-gold/70"></i><span data-i18n="navHome">الرئيسية</span></a></li>
+                        <li><a href="#about-services-showcase" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-left rtl:rotate-0 ltr:rotate-180 text-[10px] text-rosa-gold/70"></i><span data-i18n="navAboutShowcase">من نحن وخدماتنا</span></a></li>
+                        <li><a href="#stories-offers" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-left rtl:rotate-0 ltr:rotate-180 text-[10px] text-rosa-gold/70"></i><span data-i18n="navStories">القصص والعروض</span></a></li>
+                        <li><a href="#before-after" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-left rtl:rotate-0 ltr:rotate-180 text-[10px] text-rosa-gold/70"></i><span data-i18n="navBeforeAfter">قبل وبعد</span></a></li>
+                        <li><a href="#doctors" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-left rtl:rotate-0 ltr:rotate-180 text-[10px] text-rosa-gold/70"></i><span data-i18n="navDoctors">الأطباء</span></a></li>
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="text-rosa-goldLight font-extrabold text-sm mb-4" data-i18n="footerServicesTitle">أبرز التخصصات</h4>
-                    <ul class="space-y-2.5 text-xs">
-                        <li><a href="#services" onclick="filterServices('pt')" class="hover:text-rosa-gold transition-colors">العلاج الطبيعي والتأهيل الحركي</a></li>
-                        <li><a href="#services" onclick="filterServices('derm')" class="hover:text-rosa-gold transition-colors">الجلدية وعلاج البشرة</a></li>
-                        <li><a href="#services" onclick="filterServices('laser')" class="hover:text-rosa-gold transition-colors">جلسات الليزر الطبي</a></li>
-                        <li><a href="#booking" class="hover:text-rosa-gold transition-colors">استشارة وتقييم شامل</a></li>
+                <!-- Top Specialties Column -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-rosa-goldLight font-extrabold text-sm tracking-wide flex items-center gap-2">
+                        <span class="w-1.5 h-4 rounded-full bg-rosa-teal inline-block"></span>
+                        <span data-i18n="footerServicesTitle">أبرز التخصصات</span>
+                    </h4>
+                    <ul class="space-y-2.5 text-xs font-semibold text-slate-300">
+                        <li><a href="#services" onclick="filterServices('pt')" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-person-walking text-rosa-gold w-4"></i><span>العلاج الطبيعي والتأهيل الحركي</span></a></li>
+                        <li><a href="#services" onclick="filterServices('derm')" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-sparkles text-rosa-teal w-4"></i><span>الجلدية وعلاج البشرة</span></a></li>
+                        <li><a href="#services" onclick="filterServices('laser')" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-bolt text-rosa-gold w-4"></i><span>جلسات الليزر الطبي</span></a></li>
+                        <li><a href="#booking" class="hover:text-rosa-gold transition-colors flex items-center gap-2"><i class="fa-solid fa-stethoscope text-rosa-teal w-4"></i><span>استشارة وتقييم شامل</span></a></li>
                     </ul>
                 </div>
 
-                <div class="space-y-3 text-xs">
-                    <h4 class="text-rosa-goldLight font-extrabold text-sm mb-4" data-i18n="footerContactTitle">تواصل معنا</h4>
-                    <p class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-rosa-gold"></i> <span data-i18n="footerAddr">القاهرة الجديدة - التجمع الخامس، مراكز روزا</span></p>
-                    <p class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-rosa-teal"></i> <span dir="ltr">+20 100 000 0000</span></p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                <!-- Contact & Working Hours Card Column -->
+                <div class="lg:col-span-3">
+                    <div class="p-5 rounded-2xl bg-[#092125]/90 border border-rosa-gold/25 space-y-3.5 text-xs shadow-lg">
+                        <h4 class="text-rosa-goldLight font-extrabold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-rosa-gold"></i>
+                            <span data-i18n="footerContactTitle">تواصل معنا</span>
+                        </h4>
+                        <p class="flex items-start gap-2.5 text-slate-300 leading-relaxed">
+                            <i class="fa-solid fa-location-dot text-rosa-gold mt-0.5"></i>
+                            <span data-i18n="footerAddr">القاهرة الجديدة - التجمع الخامس، مراكز روزا</span>
+                        </p>
+                        <p class="flex items-center gap-2.5 text-slate-300 font-bold">
+                            <i class="fa-solid fa-phone text-rosa-teal"></i>
+                            <span dir="ltr">+20 100 000 0000</span>
+                        </p>
+                        <p class="flex items-center gap-2.5 text-slate-400">
+                            <i class="fa-regular fa-clock text-rosa-gold"></i>
+                            <span data-i18n="workingHours">السبت - الخميس: 10 ص - 10 م</span>
+                        </p>
+                        <div class="flex items-center gap-2.5 pt-2 border-t border-white/10">
+                            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white border border-white/10 flex items-center justify-center transition-all"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white border border-white/10 flex items-center justify-center transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rosa-gold hover:text-slate-950 text-white border border-white/10 flex items-center justify-center transition-all"><i class="fa-brands fa-tiktok"></i></a>
+                            <a href="#booking" class="ms-auto px-3.5 py-2 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white font-extrabold text-[11px] shadow-rosa-glow hover:opacity-95 transition-opacity" data-i18n="navCta">احجز موعد</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <!-- Bottom Copyright Bar -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
                 <p data-i18n="copyright">© 2026 مراكز روزا (ROSA Physical Therapy, Dermatology & Laser). جميع الحقوق محفوظة.</p>
-                <p data-i18n="craftedWith">مصمم بعناية لتجربة رقمية متكاملة</p>
+                <p class="text-rosa-goldLight/80 font-semibold" data-i18n="craftedWith">مصمم بعناية لتجربة رقمية متكاملة</p>
             </div>
         </div>
     </footer>
@@ -1888,50 +2119,47 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Stylized Profile & Flowing Hair Silhouette above 'os' -->
                     <g fill="url(#${uid})">
-                        <!-- Outer flowing hair crown & wave -->
                         <path d="M188 18 C218 10, 248 24, 256 48 C236 32, 206 28, 184 44 C166 56, 158 76, 148 92 C144 68, 156 28, 188 18 Z"/>
-                        <!-- Secondary hair strand -->
                         <path d="M174 34 C150 48, 138 76, 134 106 C128 84, 134 52, 158 34 C164 30, 170 31, 174 34 Z"/>
-                        <!-- Inner sweeping curl -->
                         <path d="M196 36 C174 44, 162 66, 158 92 C154 114, 164 134, 176 146 C154 132, 144 104, 152 74 C158 52, 176 38, 196 36 Z"/>
-                        <!-- Profile face & neck contour -->
                         <path d="M254 44 C264 56, 268 72, 276 80 C281 85, 286 88, 283 92 C280 95, 276 95, 276 98 C276 102, 279 105, 276 108 C274 110, 272 111, 273 114 C274 117, 271 120, 265 121 C254 123, 240 122, 226 125 C204 130, 192 146, 186 168 C176 154, 174 132, 186 112 C202 86, 232 72, 254 44 Z"/>
                     </g>
 
-                    <!-- Flowing Script 'Rosa' -->
                     <g fill="none" stroke="url(#${uid})" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Capital 'R' -->
                         <path d="M52 178 C54 132, 56 102, 58 94 C60 88, 66 90, 65 98 C62 126, 56 164, 52 184 C68 152, 92 94, 118 94 C132 94, 136 112, 126 128 C116 144, 96 152, 78 154 C96 158, 108 172, 116 194 C122 210, 134 212, 148 194" stroke-width="11.5"/>
-                        <!-- Script 'o' -->
                         <path d="M148 194 C158 174, 176 154, 194 154 C208 154, 212 168, 202 184 C192 200, 174 206, 162 200 C152 194, 152 174, 166 162" stroke-width="10.5"/>
-                        <!-- Script 's' with decorative lower flourish -->
                         <path d="M204 186 C218 176, 234 158, 244 146 C250 138, 244 132, 236 138 C226 146, 234 162, 248 172 C260 180, 262 194, 248 204 C232 214, 212 210, 206 198" stroke-width="10.5"/>
                         <path d="M254 192 C264 204, 264 224, 248 236 C230 248, 204 244, 198 228 C192 212, 208 194, 228 186" stroke-width="8.5"/>
-                        <!-- Script 'a' -->
                         <path d="M256 194 C266 174, 282 154, 298 154 C310 154, 312 170, 302 186 C292 200, 274 204, 264 196 C258 190, 266 172, 282 162 C296 154, 306 166, 304 184 C302 198, 312 204, 326 190" stroke-width="10.5"/>
                     </g>
 
-                    <!-- Decorative Rose & Floral Branch on Right -->
                     <g fill="none" stroke="url(#${shineId})" stroke-linecap="round" stroke-linejoin="round">
-                        <!-- Stem -->
                         <path d="M324 192 C346 178, 366 150, 372 118" stroke-width="4.5"/>
-                        <!-- Swirl tendrils -->
                         <path d="M346 164 C336 146, 312 144, 304 160 C298 172, 310 184, 322 180 C330 177, 330 166, 322 164" stroke-width="3.2"/>
                         <path d="M358 156 C374 156, 386 168, 380 180 C376 188, 364 186, 362 178" stroke-width="3"/>
-                        <!-- Rosebud top -->
                         <path d="M372 118 C356 114, 348 98, 354 84 C362 88, 370 86, 374 78 C380 86, 388 88, 396 84 C400 98, 390 114, 372 118 Z" stroke-width="4"/>
                         <path d="M364 102 C368 94, 380 94, 384 102 C380 108, 368 108, 364 102 Z" stroke-width="3"/>
-                        <!-- Leaves -->
                         <path d="M356 132 C342 126, 338 112, 348 106 C358 112, 360 124, 356 132 Z" fill="url(#${uid})" stroke-width="2"/>
                         <path d="M354 188 C338 188, 332 202, 342 210 C354 206, 358 196, 354 188 Z" fill="url(#${uid})" stroke-width="2"/>
                         <path d="M364 206 C356 218, 362 232, 374 230 C380 220, 374 210, 364 206 Z" fill="url(#${uid})" stroke-width="2"/>
                     </g>
 
-                    <!-- 'AESTHETIC CLINIC' Subtext -->
                     <text x="64" y="256" fill="url(#${uid})" font-family="'Plus Jakarta Sans', 'Playfair Display', sans-serif" font-size="14.5" font-weight="700" letter-spacing="5.5">AESTHETIC</text>
                     <text x="278" y="256" fill="url(#${uid})" font-family="'Plus Jakarta Sans', 'Playfair Display', sans-serif" font-size="14.5" font-weight="700" letter-spacing="5.5">CLINIC</text>
+                </svg>
+            `;
+        }
+
+        function renderCompactStarBadgeSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Rosa Woman Geometric Badge">
+                    <circle cx="32" cy="32" r="28" fill="#071F23"/>
+                    <path d="M36 11 C25 11, 17 20, 17 31 C17 39, 22 45, 29 48 C26 42, 26 35, 31 30 C35 26, 39 22, 41 16 C43 21, 45 27, 45 33 C45 36, 47 38, 46 40 C44 41, 44 43, 45 45 C42 47, 38 48, 35 48" fill="none" stroke="#F6DCAD" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="32.5" y="22.5" width="3" height="3" fill="#FFF3D1"/>
+                    <rect x="20.5" y="16.5" width="2.6" height="2.6" transform="rotate(45 21.8 17.8)" fill="#E5B87B"/>
+                    <polygon points="48,14 50,17.5 46,17.5" fill="#00A896"/>
+                    <rect x="17.8" y="42.8" width="2.6" height="2.6" fill="#F6DCAD"/>
                 </svg>
             `;
         }
@@ -1947,77 +2175,193 @@
                 const el = document.getElementById(t.id);
                 if (el) el.innerHTML = renderRosaLogoSvg(t.variant);
             });
+
+            ['headerStarBadgeMount', 'drawerStarBadgeMount', 'doctorCardStarBadge'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = renderCompactStarBadgeSvg();
+            });
         }
 
-        /* ==================== GOLDEN PARTICLE STARLIGHT EMBLEM CANVAS ==================== */
-        function initRosaStarlightCanvas() {
-            const canvas = document.getElementById('rosaStarlightCanvas');
-            if (!canvas) return;
+        /**
+         * Helper to draw crisp geometric shapes (squares, diamonds, triangles, hexagons)
+         * on HTML5 Canvas for the Rosa emblem and splash particles.
+         */
+        function drawGeometricShape(ctx, shape, x, y, size, spinAngle) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(spinAngle);
+            if (shape === 'square') {
+                ctx.fillRect(-size, -size, size * 2, size * 2);
+            } else if (shape === 'hollowSquare') {
+                ctx.lineWidth = Math.max(0.8, size * 0.45);
+                ctx.strokeStyle = ctx.fillStyle;
+                ctx.strokeRect(-size, -size, size * 2, size * 2);
+            } else if (shape === 'diamond') {
+                ctx.rotate(Math.PI / 4);
+                ctx.fillRect(-size * 0.9, -size * 0.9, size * 1.8, size * 1.8);
+            } else if (shape === 'triangle') {
+                ctx.beginPath();
+                ctx.moveTo(0, -size * 1.25);
+                ctx.lineTo(size * 1.15, size * 0.95);
+                ctx.lineTo(-size * 1.15, size * 0.95);
+                ctx.closePath();
+                ctx.fill();
+            } else {
+                // Hexagon
+                ctx.beginPath();
+                for (let side = 0; side < 6; side++) {
+                    const a = (side * Math.PI) / 3;
+                    const px = Math.cos(a) * size * 1.1;
+                    const py = Math.sin(a) * size * 1.1;
+                    if (side === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        /**
+         * Interactive Golden Geometric Rosa Signature Emblem Controller:
+         * Renders glowing golden squares, diamonds, triangles, and hexagons forming the Rosa silhouette
+         * with continuous 360-degree rotation from right to left and interactive mouse swirl.
+         */
+        function createStarlightController(canvasId, options = {}) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return null;
             const ctx = canvas.getContext('2d');
+            const compact = !!options.compact;
+
             let width = 0;
             let height = 0;
-            let stars = [];
-            let ambientDots = [];
+            let particles = [];
+            let ambientShapes = [];
+            let rotationAngle = 0;
+            const pointer = { x: -9999, y: -9999, active: false, pulse: 0 };
+            const shapePool = ['square', 'square', 'diamond', 'hollowSquare', 'triangle', 'hexagon'];
 
-            // Sample points along a 5-point star + subtle floral/crown contour in golden particles
-            function buildStarPoints(cx, cy, outerR, innerR) {
+            const silhouetteStrokes = [
+                [
+                    [0.24, -0.78], [0.02, -0.86], [-0.26, -0.82], [-0.52, -0.64],
+                    [-0.68, -0.36], [-0.66, -0.06], [-0.52, 0.16], [-0.56, 0.44],
+                    [-0.44, 0.72], [-0.22, 0.88], [-0.08, 0.82], [-0.24, 0.56],
+                    [-0.32, 0.28], [-0.14, 0.04], [0.08, -0.22], [0.22, -0.52], [0.24, -0.78]
+                ],
+                [
+                    [0.14, -0.66], [-0.08, -0.70], [-0.34, -0.54], [-0.46, -0.28],
+                    [-0.38, -0.04], [-0.16, -0.18], [0.04, -0.42], [0.14, -0.66]
+                ],
+                [
+                    [0.06, -0.76], [-0.20, -0.74], [-0.42, -0.56], [-0.50, -0.36]
+                ],
+                [
+                    [0.26, -0.72], [0.42, -0.54], [0.48, -0.28], [0.48, -0.06],
+                    [0.56, 0.04], [0.48, 0.12], [0.50, 0.24], [0.44, 0.30],
+                    [0.48, 0.36], [0.42, 0.42], [0.36, 0.56], [0.20, 0.66],
+                    [-0.04, 0.64], [-0.18, 0.52]
+                ],
+                [
+                    [0.32, -0.44], [0.38, -0.18], [0.34, 0.14], [0.22, 0.44]
+                ]
+            ];
+
+            function sampleWomanSilhouetteConstellation(radius) {
                 const pts = [];
-                const spikes = 5;
-                let rot = Math.PI / 2 * 3;
-                const step = Math.PI / spikes;
+                const stepsPerSegment = compact ? 5 : 14;
 
-                const vertices = [];
-                for (let i = 0; i < spikes; i++) {
-                    vertices.push({ x: cx + Math.cos(rot) * outerR, y: cy + Math.sin(rot) * outerR });
-                    rot += step;
-                    vertices.push({ x: cx + Math.cos(rot) * innerR, y: cy + Math.sin(rot) * innerR });
-                    rot += step;
-                }
+                silhouetteStrokes.forEach((stroke, sIdx) => {
+                    for (let i = 0; i < stroke.length - 1; i++) {
+                        const [x1, y1] = stroke[i];
+                        const [x2, y2] = stroke[i + 1];
+                        for (let s = 0; s <= stepsPerSegment; s++) {
+                            const t = s / stepsPerSegment;
+                            const nx = x1 + (x2 - x1) * t;
+                            const ny = y1 + (y2 - y1) * t;
 
-                for (let i = 0; i < vertices.length; i++) {
-                    const a = vertices[i];
-                    const b = vertices[(i + 1) % vertices.length];
-                    const segments = 26;
-                    for (let s = 0; s <= segments; s++) {
-                        const t = s / segments;
-                        const bx = a.x + (b.x - a.x) * t;
-                        const by = a.y + (b.y - a.y) * t;
-                        const jitter = (Math.random() - 0.5) * 14;
-                        const angle = Math.random() * Math.PI * 2;
-                        pts.push({
-                            baseX: bx + Math.cos(angle) * Math.abs(jitter),
-                            baseY: by + Math.sin(angle) * Math.abs(jitter),
-                            x: bx,
-                            y: by,
-                            r: Math.random() * 1.9 + 0.7,
-                            phase: Math.random() * Math.PI * 2,
-                            speed: Math.random() * 0.035 + 0.015,
-                            color: Math.random() > 0.25 ? '#F5D48A' : '#E5A95C'
-                        });
+                            const jitterSpread = compact ? 0.025 : 0.055;
+                            const jAngle = Math.random() * Math.PI * 2;
+                            const jDist = Math.random() * jitterSpread;
+
+                            const localX = (nx + Math.cos(jAngle) * jDist) * radius;
+                            const localY = (ny + Math.sin(jAngle) * jDist) * radius;
+
+                            const roll = Math.random();
+                            const color = roll > 0.72 ? '#FFF3D1' : (roll > 0.28 ? '#F6DCAD' : '#E5B87B');
+
+                            pts.push({
+                                localX,
+                                localY,
+                                x: 0,
+                                y: 0,
+                                vx: 0,
+                                vy: 0,
+                                r: compact ? (Math.random() * 1.2 + 0.85) : (Math.random() * 2.2 + 1.15),
+                                shape: shapePool[Math.floor(Math.random() * shapePool.length)],
+                                spin: Math.random() * Math.PI * 2,
+                                spinSpeed: (Math.random() - 0.5) * 0.04,
+                                phase: Math.random() * Math.PI * 2 + sIdx * 0.4,
+                                speed: Math.random() * 0.035 + 0.015,
+                                color
+                            });
+                        }
                     }
+                });
+
+                const innerCount = compact ? 16 : 64;
+                for (let k = 0; k < innerCount; k++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const rad = Math.random() * 0.42 * radius;
+                    pts.push({
+                        localX: Math.cos(ang) * rad - radius * 0.06,
+                        localY: Math.sin(ang) * rad - radius * 0.05,
+                        x: 0,
+                        y: 0,
+                        vx: 0,
+                        vy: 0,
+                        r: compact ? (Math.random() * 1.1 + 0.7) : (Math.random() * 1.85 + 0.9),
+                        shape: shapePool[Math.floor(Math.random() * shapePool.length)],
+                        spin: Math.random() * Math.PI * 2,
+                        spinSpeed: (Math.random() - 0.5) * 0.04,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.04 + 0.015,
+                        color: '#FFF1CE'
+                    });
                 }
+
                 return pts;
             }
+
+            let constellationRadius = 90;
 
             function resize() {
                 const rect = canvas.getBoundingClientRect();
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = Math.max(240, rect.width);
-                height = Math.max(240, rect.height);
+                width = Math.max(60, rect.width);
+                height = Math.max(60, rect.height);
                 canvas.width = width * dpr;
                 canvas.height = height * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                const cx = width * 0.5;
-                const cy = height * 0.46;
-                const outerR = Math.min(width, height) * 0.34;
-                const innerR = outerR * 0.44;
-                stars = buildStarPoints(cx, cy, outerR, innerR);
+                constellationRadius = Math.min(width, height) * (compact ? 0.42 : 0.40);
+                particles = sampleWomanSilhouetteConstellation(constellationRadius);
 
-                ambientDots = Array.from({ length: 42 }, () => ({
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                particles.forEach(p => {
+                    const cosA = Math.cos(rotationAngle);
+                    const sinA = Math.sin(rotationAngle);
+                    p.x = cx + p.localX * cosA - p.localY * sinA;
+                    p.y = cy + p.localX * sinA + p.localY * cosA;
+                });
+
+                const ambCount = compact ? 8 : 38;
+                ambientShapes = Array.from({ length: ambCount }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: Math.random() * 1.3 + 0.4,
+                    r: Math.random() * 1.8 + 0.8,
+                    shape: shapePool[Math.floor(Math.random() * shapePool.length)],
+                    spin: Math.random() * Math.PI * 2,
                     alpha: Math.random() * 0.55 + 0.15,
                     vy: -(Math.random() * 0.25 + 0.08)
                 }));
@@ -2026,47 +2370,103 @@
             resize();
             window.addEventListener('resize', resize);
 
+            canvas.addEventListener('mousemove', (e) => {
+                const r = canvas.getBoundingClientRect();
+                pointer.x = e.clientX - r.left;
+                pointer.y = e.clientY - r.top;
+                pointer.active = true;
+            });
+            canvas.addEventListener('mouseleave', () => {
+                pointer.active = false;
+            });
+            canvas.addEventListener('click', (e) => {
+                const r = canvas.getBoundingClientRect();
+                pointer.x = e.clientX - r.left;
+                pointer.y = e.clientY - r.top;
+                pointer.active = true;
+                pointer.pulse = 1;
+            });
+
             let tick = 0;
             function render() {
                 tick++;
+                if (pointer.pulse > 0) pointer.pulse = Math.max(0, pointer.pulse - 0.03);
+
+                // Continuous 360-degree rotation strictly from right to left (counter-clockwise)
+                rotationAngle -= compact ? 0.008 : 0.011;
+                if (rotationAngle <= -Math.PI * 2) {
+                    rotationAngle += Math.PI * 2;
+                }
+
                 ctx.clearRect(0, 0, width, height);
 
-                // Subtle soft radial glow behind the particle star
-                const grad = ctx.createRadialGradient(width * 0.5, height * 0.46, 8, width * 0.5, height * 0.46, width * 0.42);
-                grad.addColorStop(0, 'rgba(229, 184, 123, 0.14)');
+                const cx = width * 0.5;
+                const cy = height * 0.5;
+                const cosA = Math.cos(rotationAngle);
+                const sinA = Math.sin(rotationAngle);
+
+                const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(width, height) * 0.45);
+                grad.addColorStop(0, `rgba(229, 184, 123, ${0.16 + pointer.pulse * 0.18})`);
                 grad.addColorStop(0.6, 'rgba(0, 168, 150, 0.05)');
                 grad.addColorStop(1, 'rgba(7, 31, 35, 0)');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, width, height);
 
-                // Ambient background stars
-                ambientDots.forEach(d => {
+                ambientShapes.forEach(d => {
                     d.y += d.vy;
+                    d.spin += 0.01;
                     if (d.y < 0) d.y = height;
-                    ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(246, 220, 173, ${d.alpha})`;
-                    ctx.fill();
+                    drawGeometricShape(ctx, d.shape, d.x, d.y, d.r, d.spin);
                 });
 
-                // Golden star particles
-                stars.forEach(p => {
-                    const wave = Math.sin(tick * p.speed + p.phase);
-                    const px = p.baseX + wave * 2.2;
-                    const py = p.baseY + Math.cos(tick * p.speed + p.phase) * 2.2;
-                    const twinkle = 0.55 + 0.45 * Math.sin(tick * 0.05 + p.phase);
+                const interactRadius = compact ? 36 : 78;
+                particles.forEach(p => {
+                    const driftX = Math.sin(tick * p.speed + p.phase) * (compact ? 0.7 : 1.6);
+                    const driftY = Math.cos(tick * p.speed + p.phase) * (compact ? 0.7 : 1.6);
 
-                    ctx.beginPath();
-                    ctx.arc(px, py, p.r, 0, Math.PI * 2);
+                    const rx = p.localX + driftX;
+                    const ry = p.localY + driftY;
+                    const goalX = cx + rx * cosA - ry * sinA;
+                    const goalY = cy + rx * sinA + ry * cosA;
+
+                    if (pointer.active) {
+                        const dx = p.x - pointer.x;
+                        const dy = p.y - pointer.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < interactRadius && dist > 0.1) {
+                            const force = ((interactRadius - dist) / interactRadius) * (2.6 + pointer.pulse * 4.5);
+                            const perpX = -dy / dist;
+                            const perpY = dx / dist;
+                            p.vx += ((dx / dist) * 0.65 + perpX * 0.75) * force;
+                            p.vy += ((dy / dist) * 0.65 + perpY * 0.75) * force;
+                        }
+                    }
+
+                    p.vx += (goalX - p.x) * 0.095;
+                    p.vy += (goalY - p.y) * 0.095;
+                    p.vx *= 0.82;
+                    p.vy *= 0.82;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.spin += p.spinSpeed;
+
+                    const twinkle = 0.58 + 0.42 * Math.sin(tick * 0.055 + p.phase);
                     ctx.fillStyle = p.color;
                     ctx.globalAlpha = twinkle;
-                    ctx.fill();
+                    drawGeometricShape(ctx, p.shape, p.x, p.y, p.r * (1 + pointer.pulse * 0.25), p.spin);
                 });
                 ctx.globalAlpha = 1;
 
                 requestAnimationFrame(render);
             }
             render();
+        }
+
+        function initRosaStarlightCanvases() {
+            createStarlightController('rosaStarlightCanvas', { compact: false });
+            createStarlightController('splashStarlightCanvas', { compact: false });
+            createStarlightController('footerStarlightCanvas', { compact: true });
         }
 
         /* ==================== SPLASH SCREEN & PARTICLES ==================== */
@@ -2086,7 +2486,7 @@
             startSplashParticles();
             splashTimer = setTimeout(() => {
                 dismissSplashScreen();
-            }, 3000);
+            }, 3200);
         }
 
         function dismissSplashScreen() {
@@ -2113,10 +2513,14 @@
             });
 
             const palette = ['#E5B87B', '#F6DCAD', '#B76E79', '#00A896'];
+            const splashShapes = ['square', 'diamond', 'hollowSquare', 'triangle', 'hexagon'];
             const particles = Array.from({ length: 58 }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                r: Math.random() * 2.8 + 1.1,
+                r: Math.random() * 3.2 + 1.5,
+                shape: splashShapes[Math.floor(Math.random() * splashShapes.length)],
+                spin: Math.random() * Math.PI * 2,
+                spinSpeed: (Math.random() - 0.5) * 0.03,
                 vx: (Math.random() - 0.5) * 0.75,
                 vy: (Math.random() - 0.5) * 0.75,
                 color: palette[Math.floor(Math.random() * palette.length)],
@@ -2129,14 +2533,13 @@
                     const p = particles[i];
                     p.x += p.vx;
                     p.y += p.vy;
+                    p.spin += p.spinSpeed;
                     if (p.x < 0 || p.x > width) p.vx *= -1;
                     if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fillStyle = p.color;
                     ctx.globalAlpha = p.alpha;
-                    ctx.fill();
+                    drawGeometricShape(ctx, p.shape, p.x, p.y, p.r, p.spin);
 
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
@@ -2448,21 +2851,22 @@
         const i18n = {
             ar: {
                 splashSkip: 'تخطي',
+                starlightSignatureTag: 'شعارنا بالأشكال الهندسية ✨',
                 brandName: 'مراكز روزا',
                 brandSub: 'للعلاج الطبيعي والجلدية والليزر',
                 navHome: 'الرئيسية',
+                navAboutShowcase: 'من نحن وخدماتنا',
                 navStories: 'القصص والعروض',
-                navServices: 'خدماتنا',
-                navBeforeAfter: 'قبل وبعد',
-                navWizard: 'خطتك العلاجية',
-                navDoctors: 'الأطباء',
-                navReviews: 'تجارب العملاء',
-                navCta: 'احجز موعد',
-                navCheckoutJump: 'الحجز والدفع عن بعد',
-                drawerMenuSub: 'القائمة الرئيسية',
-                drawerOpenCart: 'عرض سلة الباقات والدفع',
-                cartTitle: 'سلة الباقات والحجوزات',
-                cartSubtotal: 'إجمالي قيمة الباقات:',
+                aboutShowcaseTag: 'من نحن',
+                aboutShowcaseLead: 'عن',
+                aboutShowcaseHeadline: 'مراكز روزا أفضل مراكز علاج طبيعي وجلدية وليزر وعناية متكاملة',
+                aboutShowcaseSummary: 'مراكز روزا للعلاج الطبيعي والجلدية والليزر تقدم رعاية طبية وجمالية متقدمة تجمع بين التأهيل الحركي الدقيق وعلاجات البشرة والليزر بأحدث التقنيات المعتمدة لتمنحك نتائج طبيعية ومريحة.',
+                aboutShowcaseMore1: '• برامج علاج طبيعي وتأهيل للفقرات والمفاصل والعضلات بإشراف أخصائيين واستشاريين.',
+                aboutShowcaseMore2: '• عيادات جلدية لعلاج التصبغات وآثار الحبوب وتجديد النضارة مع أنظمة ليزر طبية حديثة.',
+                aboutReadMoreBtn: 'اقرأ المزيد',
+                aboutReadLessBtn: 'إخفاء التفاصيل',
+                discoverTitleGold: 'اكتشف',
+                discoverTitleWhite: 'أفضل خدماتنا',
                 cartDepositDue: 'عربون الحجز المطلوب اليوم (20%):',
                 cartClear: 'إفراغ السلة',
                 cartCheckoutBtn: 'إتمام الدفع',
@@ -2480,17 +2884,18 @@
                 floatPainTitle: 'تأهيل وعناية آمنة',
                 floatPainSub: 'بروتوكولات مدروسة ونتائج موثوقة',
                 float3dSub: 'تقييم دقيق وخطة مخصصة',
-                starlightBadge: 'ROSA AESTHETIC CLINIC',
-                starlightSub: 'عناية دقيقة ومتكاملة',
-                highlightsTag: 'معايير الجودة في مراكز روزا',
+                starlightHoverHint: 'مرّر الماوس للتفاعل مع المربعات والأشكال',
+                starlightBadge: 'ROSA GEOMETRIC SIGNATURE',
+                starlightSub: 'شعار روزا بالمربعات والأشكال',
+                highlightsTag: 'شعارنا بالمربعات والأشكال ومعايير الجودة في مراكز روزا',
                 highlightsTitle: 'تجربة علاجية وجمالية ترتقي لتطلعاتك',
-                hl1Title: 'نتائج طبيعية ومثالية',
+                hl1Title: 'نتائج طبيعية وإشراقة',
                 hl1Desc: 'توازن وجمال مدروس',
-                hl2Title: 'دعم متواصل',
+                hl2Title: 'دعم متواصل على مدار الساعة',
                 hl2Desc: 'متابعة واستجابة سريعة',
-                hl3Title: 'حجز سريع',
+                hl3Title: 'حجز سريع خطوات بسيطة',
                 hl3Desc: 'خطوات سهلة ودفع مرن',
-                hl4Title: 'أمان وموثوقية',
+                hl4Title: 'أمان وموثوقية معايير عالمية',
                 hl4Desc: 'تعقيم وأجهزة معتمدة',
                 storiesTag: 'يوميات وعروض مراكز روزا',
                 storiesTitle: 'قصص النجاح والعروض الحصرية',
@@ -2559,6 +2964,12 @@
                 wizRestart: 'إعادة الاختبار',
                 docsTag: 'نخبة الأطباء والأخصائيين في مراكز روزا',
                 docsTitle: 'أطباؤنا الخبراء',
+                docFilterAll: 'الكل (5)',
+                docFilterPt: 'العلاج الطبيعي',
+                docFilterDerm: 'الجلدية',
+                docFilterLaser: 'الليزر الطبي',
+                docAvailableBadge: 'متاح للحجز الفوري',
+                docRatingTag: 'تقييم ممتاز • مراكز روزا',
                 viewAllDoctors: 'عرض جميع الأطباء',
                 addConsultCart: 'إضافة كشف للسلة',
                 allDoctorsModalTitle: 'جميع أطباء وأخصائيي مراكز روزا',
@@ -2642,21 +3053,22 @@
             },
             en: {
                 splashSkip: 'Skip',
+                starlightSignatureTag: 'Geometric Signature ✨',
                 brandName: 'Rosa Centers',
                 brandSub: 'Physical Therapy, Dermatology & Laser',
                 navHome: 'Home',
+                navAboutShowcase: 'About & Services',
                 navStories: 'Stories & Offers',
-                navServices: 'Services',
-                navBeforeAfter: 'Before & After',
-                navWizard: 'Care Plan',
-                navDoctors: 'Doctors',
-                navReviews: 'Reviews',
-                navCta: 'Book Now',
-                navCheckoutJump: 'Booking & Remote Pay',
-                drawerMenuSub: 'Navigation Menu',
-                drawerOpenCart: 'Open Cart & Checkout',
-                cartTitle: 'Packages & Booking Cart',
-                cartSubtotal: 'Packages Subtotal:',
+                aboutShowcaseTag: 'About Us',
+                aboutShowcaseLead: 'About',
+                aboutShowcaseHeadline: 'Rosa Centers Leading Physical Therapy, Dermatology & Laser Care',
+                aboutShowcaseSummary: 'Rosa Centers unite precision physical therapy, dermatology care, and modern medical laser systems to deliver balanced, natural, and comfortable outcomes.',
+                aboutShowcaseMore1: '• Spine, joint, and muscle physiotherapy and rehabilitation programs with experienced specialists.',
+                aboutShowcaseMore2: '• Dermatology care for pigmentation and skin renewal paired with modern medical laser systems.',
+                aboutReadMoreBtn: 'Read More',
+                aboutReadLessBtn: 'Show Less',
+                discoverTitleGold: 'Discover',
+                discoverTitleWhite: 'Our Best Services',
                 cartDepositDue: 'Booking Deposit Due Today (20%):',
                 cartClear: 'Clear Cart',
                 cartCheckoutBtn: 'Checkout',
@@ -2674,17 +3086,18 @@
                 floatPainTitle: 'Safe Care & Rehab',
                 floatPainSub: 'Structured protocols & reliable results',
                 float3dSub: 'Accurate evaluation & tailored plan',
-                starlightBadge: 'ROSA AESTHETIC CLINIC',
-                starlightSub: 'Precision & clinical care',
-                highlightsTag: 'Rosa Centers Standards',
+                starlightHoverHint: 'Hover or click to interact with geometric shapes',
+                starlightBadge: 'ROSA GEOMETRIC SIGNATURE',
+                starlightSub: 'Rosa Geometric Emblem',
+                highlightsTag: 'Geometric Signature & Rosa Standards',
                 highlightsTitle: 'Clinical & Aesthetic Care Tailored for You',
                 hl1Title: 'Natural & Ideal Results',
                 hl1Desc: 'Balanced, refined outcomes',
-                hl2Title: 'Continuous Support',
+                hl2Title: '24/7 Continuous Support',
                 hl2Desc: 'Prompt care & follow-up',
-                hl3Title: 'Fast Booking',
-                hl3Desc: 'Simple steps & flexible pay',
-                hl4Title: 'Safety & Trust',
+                hl3Title: 'Fast Booking Simple Steps',
+                hl3Desc: 'Easy steps & flexible pay',
+                hl4Title: 'Global Safety & Trust',
                 hl4Desc: 'Certified devices & hygiene',
                 storiesTag: 'Rosa Centers Highlights & Deals',
                 storiesTitle: 'Success Stories & Exclusive Offers',
@@ -2753,6 +3166,12 @@
                 wizRestart: 'Restart Quiz',
                 docsTag: 'Meet the Specialists at Rosa Centers',
                 docsTitle: 'Our Expert Doctors',
+                docFilterAll: 'All (5)',
+                docFilterPt: 'Physical Therapy',
+                docFilterDerm: 'Dermatology',
+                docFilterLaser: 'Medical Laser',
+                docAvailableBadge: 'Available for Booking',
+                docRatingTag: 'Top Rated • Rosa Centers',
                 viewAllDoctors: 'View All Doctors',
                 addConsultCart: 'Add Consult to Cart',
                 allDoctorsModalTitle: 'All Rosa Centers Doctors & Specialists',
@@ -2867,36 +3286,58 @@
         }
 
         function openMenuDrawer() {
-            document.getElementById('menuDrawerBackdrop').classList.remove('hidden');
+            const backdrop = document.getElementById('menuDrawerBackdrop');
+            const drawer = document.getElementById('menuDrawer');
+            if (!backdrop || !drawer) return;
+            backdrop.classList.remove('hidden');
             setTimeout(() => {
-                document.getElementById('menuDrawer').classList.remove('-translate-x-full', 'rtl:translate-x-full');
+                drawer.classList.remove('-translate-x-full', 'rtl:translate-x-full');
             }, 10);
         }
 
         function closeMenuDrawer() {
-            document.getElementById('menuDrawer').classList.add('-translate-x-full', 'rtl:translate-x-full');
+            const backdrop = document.getElementById('menuDrawerBackdrop');
+            const drawer = document.getElementById('menuDrawer');
+            if (!drawer) return;
+            drawer.classList.add('-translate-x-full', 'rtl:translate-x-full');
             setTimeout(() => {
-                document.getElementById('menuDrawerBackdrop').classList.add('hidden');
+                if (backdrop) backdrop.classList.add('hidden');
             }, 250);
         }
 
+        function toggleExtraPagesMenu() {
+            const list = document.getElementById('extraPagesList');
+            const chevron = document.getElementById('extraPagesChevron');
+            if (!list) return;
+            list.classList.toggle('hidden');
+            if (chevron) {
+                chevron.classList.toggle('rotate-180');
+            }
+        }
+
+        /* ==================== CART DRAWER & ITEMS ENGINE ==================== */
         function openCartDrawer() {
-            renderCart();
-            document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+            if (!backdrop || !drawer) return;
+            backdrop.classList.remove('hidden');
             setTimeout(() => {
-                document.getElementById('cartDrawer').classList.remove('translate-x-full', 'rtl:-translate-x-full');
+                drawer.classList.remove('translate-x-full', 'rtl:-translate-x-full');
             }, 10);
         }
 
         function closeCartDrawer() {
-            document.getElementById('cartDrawer').classList.add('translate-x-full', 'rtl:-translate-x-full');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+            if (!drawer) return;
+            drawer.classList.add('translate-x-full', 'rtl:-translate-x-full');
             setTimeout(() => {
-                document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+                if (backdrop) backdrop.classList.add('hidden');
             }, 250);
         }
 
         function addToCart(serviceId) {
-            const srv = servicesData.find(item => item.id === serviceId);
+            const srv = servicesData.find(s => s.id === serviceId);
             if (!srv) return;
             const existing = cart.find(item => item.id === serviceId);
             if (existing) {
@@ -2915,13 +3356,19 @@
             openCartDrawer();
         }
 
-        function updateCartQty(serviceId, delta) {
-            const item = cart.find(i => i.id === serviceId);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== serviceId);
+        function updateCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
             }
+            renderCart();
+            updateCostEstimate();
+        }
+
+        function removeFromCart(index) {
+            if (!cart[index]) return;
+            cart.splice(index, 1);
             renderCart();
             updateCostEstimate();
         }
@@ -2942,65 +3389,77 @@
             const countLabel = document.getElementById('cartItemCountLabel');
             const subtotalEl = document.getElementById('cartSubtotalVal');
             const depositEl = document.getElementById('cartDepositVal');
-            const checkoutCartList = document.getElementById('checkoutCartList');
+            const checkoutList = document.getElementById('checkoutCartList');
 
-            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
             const subtotal = getCartTotal();
             const deposit = Math.round(subtotal * 0.2);
 
-            if (totalQty > 0) {
-                badge.textContent = totalQty;
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-            } else {
-                badge.classList.add('hidden');
-                badge.classList.remove('flex');
-            }
-
-            countLabel.textContent = currentLang === 'ar'
-                ? `${totalQty} عناصر مختارة`
-                : `${totalQty} item(s) selected`;
-
-            subtotalEl.textContent = `${subtotal.toLocaleString()} EGP`;
-            depositEl.textContent = `${deposit.toLocaleString()} EGP`;
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 space-y-3">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-rosa-blush dark:bg-white/5 text-rosa-gold flex items-center justify-center text-2xl">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </div>
-                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">${currentLang === 'ar' ? 'السلة فارغة حالياً' : 'Your cart is currently empty'}</p>
-                        <p class="text-xs text-slate-400">${currentLang === 'ar' ? 'أضف باقات العلاج الطبيعي أو الجلدية أو الليزر من قسم الخدمات' : 'Add physical therapy, dermatology, or laser packages from Services'}</p>
-                    </div>
-                `;
-                if (checkoutCartList) {
-                    checkoutCartList.innerHTML = `<p class="text-white/60">${currentLang === 'ar' ? 'لا توجد باقات إضافية في السلة حالياً.' : 'No extra cart packages added yet.'}</p>`;
+            if (badge) {
+                if (totalQty > 0) {
+                    badge.textContent = totalQty;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
                 }
-                return;
             }
 
-            container.innerHTML = cart.map(item => `
-                <div class="p-4 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${currentLang === 'ar' ? item.titleAr : item.titleEn}</div>
-                        <div class="text-xs font-bold text-rosa-deep dark:text-rosa-gold mt-0.5">${(item.price * item.qty).toLocaleString()} EGP</div>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/10 font-black text-xs flex items-center justify-center">-</button>
-                        <span class="text-xs font-black w-5 text-center">${item.qty}</span>
-                        <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-rosa-primary text-white font-black text-xs flex items-center justify-center">+</button>
-                    </div>
-                </div>
-            `).join('');
+            if (countLabel) {
+                countLabel.textContent = currentLang === 'ar'
+                    ? `${totalQty} عناصر مختارة`
+                    : `${totalQty} item(s) selected`;
+            }
 
-            if (checkoutCartList) {
-                checkoutCartList.innerHTML = cart.map(item => `
-                    <div class="flex justify-between items-center">
-                        <span>• ${currentLang === 'ar' ? item.titleAr : item.titleEn} (×${item.qty})</span>
-                        <span class="font-bold">${(item.price * item.qty).toLocaleString()} EGP</span>
-                    </div>
-                `).join('');
+            if (subtotalEl) subtotalEl.textContent = `${subtotal.toLocaleString()} EGP`;
+            if (depositEl) depositEl.textContent = `${deposit.toLocaleString()} EGP`;
+
+            if (container) {
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                            <div class="w-16 h-16 rounded-2xl bg-rosa-blush dark:bg-white/5 text-rosa-gold flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-500 dark:text-slate-400">
+                                ${currentLang === 'ar' ? 'سلة الباقات فارغة حالياً' : 'Your package cart is currently empty'}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = cart.map((item, idx) => `
+                        <div class="p-4 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 flex items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                                    ${currentLang === 'ar' ? item.titleAr : item.titleEn}
+                                </h4>
+                                <div class="text-xs font-extrabold text-rosa-teal">
+                                    ${(item.price * item.qty).toLocaleString()} EGP
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 text-xs font-black text-slate-700 dark:text-white">-</button>
+                                <span class="w-6 text-center text-xs font-black">${item.qty}</span>
+                                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 text-xs font-black text-slate-700 dark:text-white">+</button>
+                                <button type="button" onclick="removeFromCart(${idx})" aria-label="Remove item" class="w-7 h-7 rounded-lg text-rose-500 hover:bg-rose-500/10 flex items-center justify-center text-xs ms-1">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (checkoutList) {
+                if (cart.length === 0) {
+                    checkoutList.innerHTML = `<p class="text-white/60">${currentLang === 'ar' ? 'لا توجد باقات إضافية في السلة حالياً.' : 'No extra packages in cart currently.'}</p>`;
+                } else {
+                    checkoutList.innerHTML = cart.map(item => `
+                        <div class="flex items-center justify-between">
+                            <span>${currentLang === 'ar' ? item.titleAr : item.titleEn} × ${item.qty}</span>
+                            <span class="font-bold text-rosa-goldLight">${(item.price * item.qty).toLocaleString()} EGP</span>
+                        </div>
+                    `).join('');
+                }
             }
         }
 
@@ -3279,19 +3738,22 @@
                 ? (currentLang === 'ar' ? ` + ${cart.length} باقة من السلة` : ` + ${cart.length} cart package(s)`)
                 : '';
 
-            document.getElementById('bookingModalSummary').textContent = currentLang === 'ar'
-                ? `شكراً لك ${name}، تم تسجيل حجزك (${serviceLabel}${cartSummary}) مع ${doctor} بتاريخ (${date}). وسيلة الدفع: ${methodLabel} — الإجمالي: ${totalText} | المستحق اليوم: ${dueNowText}.`
-                : `Thank you ${name}, your booking (${serviceLabel}${cartSummary}) with ${doctor} on (${date}) is registered. Method: ${methodLabel} — Total: ${totalText} | Due Today: ${dueNowText}.`;
+            if (memberState.loggedIn) {
+                memberState.orders.unshift({
+                    id: 'ROSA-' + Math.floor(1000 + Math.random() * 9000),
+                    title: serviceLabel + cartSummary,
+                    date,
+                    total: totalText,
+                    status: currentLang === 'ar' ? 'مؤكد' : 'Confirmed'
+                });
+                memberState.cashback += 150;
+                saveMemberState();
+                refreshMemberUI();
+            }
 
-            memberOrders.unshift({
-                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                title: serviceLabel + cartSummary,
-                doctor: doctor,
-                date: date,
-                amount: totalText,
-                status: methodLabel
-            });
-            refreshMemberUI();
+            document.getElementById('bookingModalSummary').textContent = currentLang === 'ar'
+                ? `شكراً لك ${name}، تم تسجيل حجزك في مراكز روزا (${serviceLabel}${cartSummary}) مع (${doctor}) بتاريخ (${date}) عبر (${methodLabel}) بإجمالي (${totalText}) والمستحق اليوم (${dueNowText}).`
+                : `Thank you ${name}, your Rosa Centers booking (${serviceLabel}${cartSummary}) with (${doctor}) on (${date}) via (${methodLabel}) — Total: (${totalText}), Due Today: (${dueNowText}) has been recorded.`;
 
             const modal = document.getElementById('bookingModal');
             modal.classList.remove('hidden');
@@ -3304,250 +3766,213 @@
             modal.classList.remove('flex');
         }
 
-        function scrollReviews(direction) {
-            const track = document.getElementById('reviewsTrack');
-            if (!track) return;
-            const scrollAmount = 380 * direction;
-            track.scrollBy({
-                left: currentLang === 'ar' ? -scrollAmount : scrollAmount,
-                behavior: 'smooth'
-            });
-        }
-
-        function animateCounters() {
-            document.querySelectorAll('.counter').forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const duration = 1800;
-                const stepTime = 20;
-                const totalSteps = duration / stepTime;
-                let currentStep = 0;
-
-                const timer = setInterval(() => {
-                    currentStep++;
-                    const progress = currentStep / totalSteps;
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    counter.textContent = Math.round(target * eased).toLocaleString();
-                    if (currentStep >= totalSteps) {
-                        counter.textContent = target.toLocaleString();
-                        clearInterval(timer);
-                    }
-                }, stepTime);
-            });
-        }
-
-        function initScrollEffects() {
-            const progressBar = document.getElementById('scrollProgress');
-            const orb1 = document.getElementById('parallaxOrb1');
-            const orb2 = document.getElementById('parallaxOrb2');
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-
-            window.addEventListener('scroll', () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const scrollPct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                if (progressBar) progressBar.style.width = scrollPct + '%';
-
-                if (orb1) orb1.style.transform = `translateY(${scrollTop * 0.08}px)`;
-                if (orb2) orb2.style.transform = `translateY(${-scrollTop * 0.06}px)`;
-
-                let currentId = 'home';
-                sections.forEach(sec => {
-                    const top = sec.offsetTop - 130;
-                    if (scrollTop >= top) {
-                        currentId = sec.getAttribute('id');
-                    }
-                });
-                navLinks.forEach(link => {
-                    const isMatch = link.getAttribute('data-nav') === currentId;
-                    link.classList.toggle('border-rosa-gold', isMatch);
-                    link.classList.toggle('text-rosa-deep', isMatch);
-                    link.classList.toggle('border-transparent', !isMatch);
-                });
-            }, { passive: true });
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        }
-
+        /* ==================== SPOTLIGHT DOCTORS CAROUSEL & FILTER ==================== */
         const doctorsSpotlightData = [
             {
-                id: 'doc-nour',
+                cat: 'derm',
+                badgeAr: 'جلدية وعناية بالبشرة',
+                badgeEn: 'Dermatology & Skin Care',
                 nameAr: 'د. نور الدين',
                 nameEn: 'Dr. Nour El-Din',
                 roleAr: 'أخصائية الأمراض الجلدية وعلاج البشرة',
                 roleEn: 'Dermatology & Skin Care Specialist',
                 subAr: 'جلدية ونضارة • فرع النخبة (+11 سنة خبرة)',
-                subEn: 'Dermatology & Glow • Elite Branch (11+ Yrs Exp.)',
+                subEn: 'Dermatology & Glow • Elite Branch (+11 Yrs Exp)',
                 bioAr: 'متخصصة في تشخيص وعلاج مشكلات البشرة والتصبغات وآثار الحبوب ببروتوكولات طبية متوازنة.',
-                bioEn: 'Specialized in clinical skin diagnostics, pigmentation care, and blemish recovery protocols.',
-                img: 'https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85',
-                fallback: 'https://placehold.co/700x780/B76E79/FFFFFF?text=Dr.+Nour'
+                bioEn: 'Specializes in treating pigmentation, post-acne marks, and skin balance with clinical protocols.',
+                highlightsAr: ['علاج التصبغات', 'نضارة البشرة', 'بروتوكول طبي آمن'],
+                highlightsEn: ['Pigmentation Care', 'Skin Radiance', 'Safe Clinical Protocol'],
+                selectValue: 'د. نور الدين',
+                img: 'https://images.unsplash.com/photo-1594824476967-48c8b964ac31?auto=format&fit=crop&w=800&q=85'
             },
             {
-                id: 'doc-tarek',
+                cat: 'pt',
+                badgeAr: 'علاج طبيعي وتأهيل',
+                badgeEn: 'Physical Therapy & Rehab',
                 nameAr: 'د. طارق منصور',
                 nameEn: 'Dr. Tarek Mansour',
                 roleAr: 'استشاري العلاج الطبيعي والتأهيل الحركي',
-                roleEn: 'Consultant in Physical Therapy & Rehab',
-                subAr: 'تأهيل الفقرات والمفاصل • الفرع الرئيسي (+14 سنة خبرة)',
-                subEn: 'Spine & Joint Rehab • Main Branch (14+ Yrs Exp.)',
-                bioAr: 'متخصص في برامج العلاج الطبيعي وتأهيل العمود الفقري والمفاصل واستعادة الكفاءة الحركية.',
-                bioEn: 'Specialist in physical therapy programs, spine and joint rehab, and mobility restoration.',
-                img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85',
-                fallback: 'https://placehold.co/700x780/9E4758/FFFFFF?text=Dr.+Tarek'
+                roleEn: 'Consultant Physical Therapist & Rehab Specialist',
+                subAr: 'علاج طبيعي للفقرات والمفاصل • (+14 سنة خبرة)',
+                subEn: 'Spine & Joint Physiotherapy • (+14 Yrs Exp)',
+                bioAr: 'خبير في برامج تأهيل العمود الفقري والركبة والكتف وتخفيف الآلام الحركية بدون جراحة.',
+                bioEn: 'Expert in non-surgical spine, knee, and shoulder rehabilitation and mobility recovery.',
+                highlightsAr: ['تأهيل الفقرات', 'تخفيف الألم', 'استعادة المرونة'],
+                highlightsEn: ['Spine Rehab', 'Pain Relief', 'Mobility Recovery'],
+                selectValue: 'د. طارق منصور',
+                img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85'
             },
             {
-                id: 'doc-karim',
+                cat: 'laser',
+                badgeAr: 'الليزر الطبي والجلدية',
+                badgeEn: 'Medical Laser & Derm',
                 nameAr: 'د. كريم حافظ',
                 nameEn: 'Dr. Karim Hafez',
                 roleAr: 'استشاري الليزر الطبي والجلدية',
-                roleEn: 'Consultant in Medical Laser & Dermatology',
-                subAr: 'ليزر طبي متقدم • الفرع الرئيسي (+13 سنة خبرة)',
-                subEn: 'Medical Laser • Main Branch (13+ Yrs Exp.)',
-                bioAr: 'متخصص في جلسات الليزر الطبي وتجديد البشرة بأجهزة حديثة وأنظمة تبريد دقيقة.',
-                bioEn: 'Specialist in medical laser sessions and skin renewal using modern cooled systems.',
-                img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=85',
-                fallback: 'https://placehold.co/700x780/00A896/FFFFFF?text=Dr.+Karim'
+                roleEn: 'Consultant Medical Laser & Dermatology',
+                subAr: 'ليزر طبي وتجديد البشرة • (+10 سنوات خبرة)',
+                subEn: 'Medical Laser & Skin Renewal • (+10 Yrs Exp)',
+                bioAr: 'متخصص في جلسات الليزر الطبي وأنظمة التبريد الحديثة لتحقيق نتائج دقيقة وآمنة.',
+                bioEn: 'Focuses on precision medical laser sessions and cooling systems for comfortable results.',
+                highlightsAr: ['أجهزة ليزر حديثة', 'تبريد متطور', 'جلسات دقيقة'],
+                highlightsEn: ['Modern Laser Systems', 'Advanced Cooling', 'Precision Sessions'],
+                selectValue: 'د. كريم حافظ',
+                img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=85'
             },
             {
-                id: 'doc-salma',
+                cat: 'pt',
+                badgeAr: 'تأهيل عضلي وحركي',
+                badgeEn: 'Musculoskeletal Rehab',
                 nameAr: 'د. سلمى إبراهيم',
                 nameEn: 'Dr. Salma Ibrahim',
-                roleAr: 'أخصائية العلاج الطبيعي وتأهيل الإصابات',
-                roleEn: 'Physical Therapy & Injury Rehab Specialist',
-                subAr: 'تأهيل عضلي ومفصلي • فرع النخبة (+9 سنوات خبرة)',
-                subEn: 'Muscle & Joint Rehab • Elite Branch (9+ Yrs Exp.)',
-                bioAr: 'متخصصة في التأهيل الحركي بعد الإصابات وتمارين استعادة القوة والمرونة بأمان.',
-                bioEn: 'Focused on post-injury mobility recovery and safe strength & flexibility routines.',
-                img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85',
-                fallback: 'https://placehold.co/700x780/6D2936/FFFFFF?text=Dr.+Salma'
+                roleAr: 'أخصائية العلاج الطبيعي وتأهيل العضلات',
+                roleEn: 'Musculoskeletal & Rehab Physiotherapist',
+                subAr: 'تأهيل عضلي وحركي • (+8 سنوات خبرة)',
+                subEn: 'Musculoskeletal Rehab • (+8 Yrs Exp)',
+                bioAr: 'تركز على استعادة مرونة العضلات وتقوية المفاصل وتحسين القوام اليومي والرياضي.',
+                bioEn: 'Focuses on muscle flexibility, joint strength, and daily/athletic posture restoration.',
+                highlightsAr: ['تقوية العضلات', 'تأهيل المفاصل', 'تحسين القوام'],
+                highlightsEn: ['Muscle Strength', 'Joint Mobility', 'Posture Care'],
+                selectValue: 'د. طارق منصور',
+                img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85'
             },
             {
-                id: 'doc-hoda',
-                nameAr: 'د. هدى الشافعي',
-                nameEn: 'Dr. Hoda El-Shafei',
-                roleAr: 'أخصائية الجلدية والليزر العلاجي',
+                cat: 'laser',
+                badgeAr: 'عناية جلدية وليزر',
+                badgeEn: 'Dermatology & Laser',
+                nameAr: 'د. عمر الشريف',
+                nameEn: 'Dr. Omar El-Sherif',
+                roleAr: 'أخصائي الجلدية والليزر العلاجي',
                 roleEn: 'Dermatology & Therapeutic Laser Specialist',
-                subAr: 'عناية بالبشرة والليزر • فرع الشيخ زايد (+10 سنوات خبرة)',
-                subEn: 'Skin Care & Laser • Sheikh Zayed Branch (10+ Yrs Exp.)',
-                bioAr: 'تقدم خططاً مخصصة للعناية بالبشرة وجلسات الليزر بأعلى درجات الأمان والراحة.',
-                bioEn: 'Delivers individualized skin care plans and laser sessions with safety and comfort.',
-                img: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=800&q=85',
-                fallback: 'https://placehold.co/700x780/B76E79/FFFFFF?text=Dr.+Hoda'
+                subAr: 'عناية جلدية وليزر • (+9 سنوات خبرة)',
+                subEn: 'Skin Care & Laser • (+9 Yrs Exp)',
+                bioAr: 'يقدم خططاً متكاملة للعناية بالبشرة وتوحيد اللون وجلسات الليزر الطبية المخصصة.',
+                bioEn: 'Delivers tailored skin tone care, dermatology plans, and customized medical laser sessions.',
+                highlightsAr: ['توحيد اللون', 'ليزر علاجي', 'متابعة دقيقة'],
+                highlightsEn: ['Tone Balance', 'Therapeutic Laser', 'Tailored Follow-up'],
+                selectValue: 'د. كريم حافظ',
+                img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=85'
             }
         ];
 
-        let activeDoctorIndex = 0;
+        let spotlightIdx = 0;
+        let activeDocFilter = 'all';
+
+        function getFilteredDoctors() {
+            if (activeDocFilter === 'all') return doctorsSpotlightData;
+            return doctorsSpotlightData.filter(d => d.cat === activeDocFilter);
+        }
+
+        function filterSpotlightDoctors(cat) {
+            activeDocFilter = cat;
+            spotlightIdx = 0;
+
+            document.querySelectorAll('.doc-filter-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-doc-filter') === cat;
+                btn.className = isSelected
+                    ? 'doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-rosa-gold to-rosa-primary text-slate-950 dark:text-white shadow-sm'
+                    : 'doc-filter-pill px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-rosa-soft dark:border-white/10 hover:border-rosa-gold';
+            });
+
+            renderDoctorSpotlight();
+        }
 
         function renderDoctorSpotlight() {
-            const doc = doctorsSpotlightData[activeDoctorIndex];
-            if (!doc) return;
+            const list = getFilteredDoctors();
+            if (!list.length) return;
+            if (spotlightIdx >= list.length) spotlightIdx = 0;
 
+            const doc = list[spotlightIdx];
+            document.getElementById('spotlightDocBadge').textContent = currentLang === 'ar' ? doc.badgeAr : doc.badgeEn;
             document.getElementById('spotlightDocName').textContent = currentLang === 'ar' ? doc.nameAr : doc.nameEn;
             document.getElementById('spotlightDocRole').textContent = currentLang === 'ar' ? doc.roleAr : doc.roleEn;
             document.getElementById('spotlightDocSubRole').textContent = currentLang === 'ar' ? doc.subAr : doc.subEn;
             document.getElementById('spotlightDocBio').textContent = currentLang === 'ar' ? doc.bioAr : doc.bioEn;
-            document.getElementById('spotlightCounterLabel').textContent = `${activeDoctorIndex + 1} / ${doctorsSpotlightData.length}`;
+            document.getElementById('spotlightDocImg').src = doc.img;
+            document.getElementById('spotlightCounterLabel').textContent = `${spotlightIdx + 1} / ${list.length}`;
 
-            const imgEl = document.getElementById('spotlightDocImg');
-            imgEl.src = doc.img;
-            imgEl.onerror = function () {
-                this.onerror = null;
-                this.src = doc.fallback;
-            };
+            const highlightsEl = document.getElementById('spotlightDocHighlights');
+            if (highlightsEl) {
+                const chips = currentLang === 'ar' ? doc.highlightsAr : doc.highlightsEn;
+                highlightsEl.innerHTML = chips.map(chip => `
+                    <span class="px-3 py-1 rounded-xl bg-rosa-blush/80 dark:bg-white/5 border border-rosa-gold/25 text-[11px] font-extrabold text-rosa-deep dark:text-rosa-goldLight inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-check text-rosa-teal text-[10px]"></i>
+                        <span>${chip}</span>
+                    </span>
+                `).join('');
+            }
 
             const strip = document.getElementById('doctorThumbsStrip');
-            strip.innerHTML = doctorsSpotlightData.map((item, idx) => {
-                const isActive = idx === activeDoctorIndex;
-                return `
-                    <button type="button" onclick="selectSpotlightDoctor(${idx})" aria-label="${item.nameEn}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shrink-0 transition-all border-2 ${
-                        isActive
-                            ? 'border-rosa-gold scale-105 shadow-md ring-2 ring-rosa-gold/30'
-                            : 'border-transparent opacity-70 hover:opacity-100'
-                    }">
-                        <img src="${item.img}" onerror="this.onerror=null;this.src='${item.fallback}';" alt="${item.nameEn}" class="w-full h-full object-cover object-top">
-                    </button>
-                `;
-            }).join('');
+            if (strip) {
+                strip.innerHTML = list.map((d, idx) => {
+                    const active = idx === spotlightIdx;
+                    return `
+                        <button type="button" onclick="selectSpotlightDoctor(${idx})" class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl overflow-hidden shrink-0 transition-all border-2 ${active ? 'border-rosa-gold scale-105 shadow-md bg-rosa-blush dark:bg-white/15' : 'border-transparent opacity-75 hover:opacity-100 bg-white/70 dark:bg-white/5'}">
+                            <img src="${d.img}" alt="${d.nameEn}" class="w-full h-full object-cover object-top">
+                        </button>
+                    `;
+                }).join('');
+            }
         }
 
-        function selectSpotlightDoctor(index) {
-            activeDoctorIndex = index;
-            renderDoctorSpotlight();
-        }
-
-        function nextSpotlightDoctor() {
-            activeDoctorIndex = (activeDoctorIndex + 1) % doctorsSpotlightData.length;
+        function selectSpotlightDoctor(idx) {
+            spotlightIdx = idx;
             renderDoctorSpotlight();
         }
 
         function prevSpotlightDoctor() {
-            activeDoctorIndex = (activeDoctorIndex - 1 + doctorsSpotlightData.length) % doctorsSpotlightData.length;
+            const list = getFilteredDoctors();
+            if (!list.length) return;
+            spotlightIdx = (spotlightIdx - 1 + list.length) % list.length;
+            renderDoctorSpotlight();
+        }
+
+        function nextSpotlightDoctor() {
+            const list = getFilteredDoctors();
+            if (!list.length) return;
+            spotlightIdx = (spotlightIdx + 1) % list.length;
             renderDoctorSpotlight();
         }
 
         function bookCurrentSpotlightDoctor() {
-            const doc = doctorsSpotlightData[activeDoctorIndex];
-            if (!doc) return;
+            const list = getFilteredDoctors();
+            const doc = list[spotlightIdx];
             const docSelect = document.getElementById('doctorSelect');
-            if (docSelect) {
-                const matched = Array.from(docSelect.options).find(o => o.value.includes(doc.nameAr.replace('د. ', '')));
-                if (matched) {
-                    docSelect.value = matched.value;
-                } else {
-                    const customOpt = new Option(`${doc.nameAr} — ${doc.roleAr}`, doc.nameAr, true, true);
-                    docSelect.add(customOpt);
-                }
+            if (doc && docSelect) {
+                const matched = Array.from(docSelect.options).find(opt => opt.value === doc.selectValue);
+                if (matched) docSelect.value = matched.value;
             }
         }
 
         function addCurrentSpotlightDoctorConsultationToCart() {
-            const doc = doctorsSpotlightData[activeDoctorIndex];
+            const list = getFilteredDoctors();
+            const doc = list[spotlightIdx];
             if (!doc) return;
-            const itemId = 'consult-' + doc.id;
-            const existing = cart.find(i => i.id === itemId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({
-                    id: itemId,
-                    titleAr: `كشف واستشارة ${doc.nameAr}`,
-                    titleEn: `Consultation with ${doc.nameEn}`,
-                    price: 500,
-                    qty: 1
-                });
-            }
-            renderCart();
-            updateCostEstimate();
-            openCartDrawer();
+            addOfferToCart(
+                `consult-${doc.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                `كشف واستشارة ${doc.nameAr}`,
+                `Consultation with ${doc.nameEn}`,
+                500
+            );
         }
 
         function toggleAllDoctorsModal() {
             const modal = document.getElementById('allDoctorsModal');
-            const grid = document.getElementById('allDoctorsGrid');
-            if (!modal || !grid) return;
-
+            if (!modal) return;
             const isHidden = modal.classList.contains('hidden');
             if (isHidden) {
+                const grid = document.getElementById('allDoctorsGrid');
                 grid.innerHTML = doctorsSpotlightData.map((d, idx) => `
                     <div class="p-4 rounded-2xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 flex flex-col justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <img src="${d.img}" onerror="this.onerror=null;this.src='${d.fallback}';" alt="${d.nameEn}" class="w-14 h-14 rounded-xl object-cover object-top shrink-0">
+                            <img src="${d.img}" alt="${d.nameEn}" class="w-14 h-14 rounded-xl object-cover object-top border border-rosa-gold/30 shrink-0">
                             <div>
                                 <div class="font-black text-sm text-slate-900 dark:text-white">${currentLang === 'ar' ? d.nameAr : d.nameEn}</div>
                                 <div class="text-[11px] font-bold text-rosa-deep dark:text-rosa-gold">${currentLang === 'ar' ? d.roleAr : d.roleEn}</div>
                             </div>
                         </div>
-                        <button type="button" onclick="selectSpotlightDoctor(${idx}); toggleAllDoctorsModal();" class="w-full py-2 rounded-xl bg-white dark:bg-white/10 border border-rosa-soft dark:border-white/15 text-xs font-extrabold text-rosa-deep dark:text-rosa-gold hover:bg-rosa-blush">
-                            ${currentLang === 'ar' ? 'عرض في المنصة' : 'View in Spotlight'}
+                        <button type="button" onclick="activeDocFilter='all'; selectSpotlightDoctor(${idx}); toggleAllDoctorsModal(); bookCurrentSpotlightDoctor();" class="w-full py-2 rounded-xl bg-gradient-to-r from-rosa-primary to-rosa-deep text-white text-xs font-extrabold">
+                            ${currentLang === 'ar' ? 'اختيار وحجز مع الطبيب' : 'Select & Book'}
                         </button>
                     </div>
                 `).join('');
@@ -3559,36 +3984,119 @@
             }
         }
 
-        function toggleExtraPagesMenu() {
-            const list = document.getElementById('extraPagesList');
-            const chev = document.getElementById('extraPagesChevron');
-            if (!list) return;
-            list.classList.toggle('hidden');
-            if (chev) chev.classList.toggle('rotate-180');
-        }
-
         function filterAndJumpService(cat) {
             filterServices(cat);
             document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
         }
 
-        let memberSession = null;
-        let memberCashback = 500;
-        let memberOrders = [
+        function revealAndJumpSection(sectionId) {
+            const sec = document.getElementById(sectionId);
+            if (!sec) return;
+            sec.classList.remove('hidden');
+            sec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleAboutMoreDetails() {
+            const box = document.getElementById('aboutExpandedDetails');
+            const label = document.getElementById('aboutReadMoreLabel');
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            if (label) {
+                label.textContent = isHidden ? i18n[currentLang].aboutReadLessBtn : i18n[currentLang].aboutReadMoreBtn;
+            }
+        }
+
+        const showcaseServicesList = [
             {
-                id: 'ORD-2041',
-                title: 'باقة العلاج الطبيعي وتأهيل الفقرات',
-                doctor: 'د. طارق منصور',
-                date: '2026-11-29',
-                amount: '4,200 EGP',
-                status: 'مؤكد'
+                num: '01',
+                titleAr: 'الليزر',
+                titleEn: 'Medical Laser',
+                descAr: 'جلسات الليزر الطبي في مراكز روزا تعتمد على أجهزة متطورة وأنظمة تبريد فعالة لتقديم تجربة مريحة وآمنة ونتائج دقيقة ومتوازنة.',
+                descEn: 'Medical laser sessions at Rosa Centers rely on advanced devices and cooling systems for comfortable, accurate results.',
+                img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                num: '02',
+                titleAr: 'العلاج الطبيعي والتأهيل',
+                titleEn: 'Physical Therapy & Rehab',
+                descAr: 'برامج علاج طبيعي وتأهيل حركي متخصصة للعمود الفقري والمفاصل والعضلات لتخفيف الألم واستعادة الحركة بأمان.',
+                descEn: 'Targeted physiotherapy and mobility rehabilitation for spine, joints, and muscles to restore comfortable movement.',
+                img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                num: '03',
+                titleAr: 'الجلدية وعلاج البشرة',
+                titleEn: 'Dermatology & Skin Care',
+                descAr: 'رعاية جلدية متكاملة لعلاج التصبغات وآثار الحبوب وتجديد نضارة البشرة ببروتوكولات طبية مدروسة.',
+                descEn: 'Comprehensive dermatology care for pigmentation, skin tone balance, and healthy skin radiance.',
+                img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85'
             }
         ];
-        let memberComplaints = [];
-        let otpSentStage = false;
+
+        let activeShowcaseServiceIdx = 0;
+
+        function selectShowcaseService(idx) {
+            activeShowcaseServiceIdx = idx;
+            const item = showcaseServicesList[idx];
+            if (!item) return;
+
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById('showSrvBtn' + i);
+                if (!btn) return;
+                if (i === idx) {
+                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-black bg-rosa-gold text-slate-950 transition-all';
+                } else {
+                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-black bg-white/10 text-rosa-goldLight border border-rosa-gold/25 hover:border-rosa-gold transition-all';
+                }
+            });
+
+            document.getElementById('showcaseServiceImg').src = item.img;
+            document.getElementById('showcaseServiceTitle').textContent = currentLang === 'ar' ? item.titleAr : item.titleEn;
+            document.getElementById('showcaseServiceNum').textContent = item.num;
+            document.getElementById('showcaseServiceDesc').textContent = currentLang === 'ar' ? item.descAr : item.descEn;
+        }
+
+        /* ==================== MEMBER STATE, AUTH & PORTAL ==================== */
+        const defaultMemberState = {
+            loggedIn: false,
+            name: 'عضو مراكز روزا',
+            phone: '01000000000',
+            email: '',
+            branch: 'الفرع الرئيسي — القاهرة الجديدة',
+            cashback: 500,
+            orders: [
+                {
+                    id: 'ROSA-1024',
+                    title: 'استشارة وتقييم شامل — مراكز روزا',
+                    date: '2026-11-28',
+                    total: '500 EGP',
+                    status: 'مؤكد'
+                }
+            ],
+            complaints: []
+        };
+
+        let memberState = loadMemberState();
+
+        function loadMemberState() {
+            try {
+                const raw = localStorage.getItem('rosa_member_v1');
+                if (!raw) return { ...defaultMemberState, orders: [...defaultMemberState.orders], complaints: [] };
+                return { ...defaultMemberState, ...JSON.parse(raw) };
+            } catch (e) {
+                return { ...defaultMemberState, orders: [...defaultMemberState.orders], complaints: [] };
+            }
+        }
+
+        function saveMemberState() {
+            try {
+                localStorage.setItem('rosa_member_v1', JSON.stringify(memberState));
+            } catch (e) {}
+        }
 
         function handleAuthTrigger() {
-            if (memberSession) {
+            if (memberState.loggedIn) {
                 openAccountPortal('account');
             } else {
                 openAuthModal();
@@ -3596,94 +4104,99 @@
         }
 
         function openAuthModal() {
-            otpSentStage = false;
-            document.getElementById('otpCodeBox')?.classList.add('hidden');
-            const modal = document.getElementById('authModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            const m = document.getElementById('authModal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
         }
 
         function closeAuthModal() {
-            const modal = document.getElementById('authModal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const m = document.getElementById('authModal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
         }
 
         function submitLoginForm(e) {
             e.preventDefault();
-            const identifier = document.getElementById('loginPhoneOrEmail').value.trim();
-            if (!identifier) return;
-
-            if (!otpSentStage) {
-                otpSentStage = true;
-                document.getElementById('otpCodeBox')?.classList.remove('hidden');
-                document.getElementById('loginOtpInput')?.focus();
+            const otpBox = document.getElementById('otpCodeBox');
+            const contactVal = (document.getElementById('loginPhoneOrEmail')?.value || '').trim();
+            if (otpBox && otpBox.classList.contains('hidden')) {
+                otpBox.classList.remove('hidden');
+                const otpInput = document.getElementById('loginOtpInput');
+                if (otpInput) otpInput.value = '1234';
                 return;
             }
-
             completeMemberLogin({
-                name: identifier.includes('@') ? identifier.split('@')[0] : (currentLang === 'ar' ? 'عضو مراكز روزا' : 'Rosa Member'),
-                contact: identifier,
-                branch: currentLang === 'ar' ? 'الفرع الرئيسي — القاهرة الجديدة' : 'Main Branch — New Cairo'
+                name: contactVal.includes('@') ? contactVal.split('@')[0] : (currentLang === 'ar' ? 'عضو مراكز روزا' : 'Rosa Member'),
+                phone: contactVal,
+                email: contactVal.includes('@') ? contactVal : ''
             });
         }
 
         function quickDemoLogin(providerName) {
             completeMemberLogin({
-                name: currentLang === 'ar' ? 'عميل مراكز روزا' : 'Rosa Valued Client',
-                contact: providerName,
-                branch: currentLang === 'ar' ? 'فرع النخبة — التجمع الخامس' : 'Elite Branch — Fifth Settlement'
+                name: currentLang === 'ar' ? `عضو روزا (${providerName})` : `Rosa Member (${providerName})`,
+                phone: '01012345678',
+                email: 'member@rosacenters.com'
             });
         }
 
         function submitRegisterForm(e) {
             e.preventDefault();
-            const name = document.getElementById('regName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const branch = document.getElementById('regBranch').value;
+            const name = (document.getElementById('regName')?.value || '').trim() || 'عضو مراكز روزا';
+            const email = (document.getElementById('regEmail')?.value || '').trim();
+            const phone = (document.getElementById('regPhone')?.value || '').trim() || '01000000000';
+            const branch = document.getElementById('regBranch')?.value || 'الفرع الرئيسي — القاهرة الجديدة';
 
             completeMemberLogin({
-                name: name || (currentLang === 'ar' ? 'عضو جديد' : 'New Member'),
-                contact: phone || email || '01000000000',
-                branch: branch
+                name,
+                email,
+                phone,
+                branch,
+                cashback: memberState.cashback > 0 ? memberState.cashback : 500
             });
         }
 
         function completeMemberLogin(profile) {
-            memberSession = profile;
-            closeAuthModal();
+            memberState.loggedIn = true;
+            memberState.name = profile.name || memberState.name;
+            memberState.phone = profile.phone || memberState.phone;
+            memberState.email = profile.email || memberState.email;
+            if (profile.branch) memberState.branch = profile.branch;
+            if (typeof profile.cashback === 'number') memberState.cashback = profile.cashback;
+            saveMemberState();
             refreshMemberUI();
+            closeAuthModal();
             openAccountPortal('account');
         }
 
         function logoutMember() {
-            memberSession = null;
-            closeMemberPortal();
+            memberState.loggedIn = false;
+            saveMemberState();
             refreshMemberUI();
+            closeMemberPortal();
         }
 
         function openAccountPortal(tab = 'account') {
-            if (!memberSession) {
+            if (!memberState.loggedIn) {
                 openAuthModal();
                 return;
             }
-            const modal = document.getElementById('memberPortalModal');
-            if (!modal) return;
             refreshMemberUI();
             switchPortalTab(tab);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const portal = document.getElementById('memberPortalModal');
+            if (portal) {
+                portal.classList.remove('hidden');
+                portal.classList.add('flex');
+            }
         }
 
         function closeMemberPortal() {
-            const modal = document.getElementById('memberPortalModal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const portal = document.getElementById('memberPortalModal');
+            if (!portal) return;
+            portal.classList.add('hidden');
+            portal.classList.remove('flex');
         }
 
         function switchPortalTab(tab) {
@@ -3699,29 +4212,28 @@
         }
 
         function redeemCashbackToCart() {
-            if (memberCashback <= 0) return;
+            if (memberState.cashback <= 0) return;
+            promoActive = true;
             const promoInput = document.getElementById('promoInput');
             if (promoInput) promoInput.value = 'ROSA-VIP25';
-            promoActive = true;
-            memberCashback = 0;
             updateCostEstimate();
-            refreshMemberUI();
             closeMemberPortal();
             document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
         }
 
         function submitComplaintForm(e) {
             e.preventDefault();
-            const subj = document.getElementById('complaintSubject').value.trim();
-            const body = document.getElementById('complaintBody').value.trim();
+            const subj = (document.getElementById('complaintSubject')?.value || '').trim();
+            const body = (document.getElementById('complaintBody')?.value || '').trim();
             if (!subj || !body) return;
 
-            memberComplaints.unshift({
-                id: 'CMP-' + Math.floor(100 + Math.random() * 900),
-                subject: subj,
-                body: body,
-                status: currentLang === 'ar' ? 'قيد المتابعة' : 'Under Review'
+            memberState.complaints.unshift({
+                id: 'TKT-' + Math.floor(100 + Math.random() * 900),
+                subj,
+                body,
+                status: currentLang === 'ar' ? 'قيد المتابعة' : 'In Review'
             });
+            saveMemberState();
             document.getElementById('complaintSubject').value = '';
             document.getElementById('complaintBody').value = '';
             refreshMemberUI();
@@ -3731,84 +4243,173 @@
             const authBadge = document.getElementById('drawerAuthBadge');
             const authBtnLabel = document.getElementById('drawerAuthBtnLabel');
             const userSub = document.getElementById('drawerUserStatusSub');
-            const cbDrawer = document.getElementById('drawerCashbackVal');
-            const ordDrawer = document.getElementById('drawerOrdersCount');
+            const cbVal = document.getElementById('drawerCashbackVal');
+            const ordCount = document.getElementById('drawerOrdersCount');
 
-            if (cbDrawer) cbDrawer.textContent = `${memberCashback.toLocaleString()} EGP`;
-            if (ordDrawer) ordDrawer.textContent = `${memberOrders.length}`;
+            if (cbVal) cbVal.textContent = `${memberState.cashback} EGP`;
+            if (ordCount) ordCount.textContent = `${memberState.orders.length}`;
 
-            if (memberSession) {
-                if (authBadge) authBadge.textContent = currentLang === 'ar' ? 'نشط' : 'Active';
-                if (authBtnLabel) authBtnLabel.textContent = currentLang === 'ar' ? 'فتح حسابي (ملفي / الكاش باك)' : 'Open My Account';
-                if (userSub) userSub.textContent = memberSession.name;
+            if (memberState.loggedIn) {
+                if (authBadge) authBadge.textContent = currentLang === 'ar' ? 'حسابي' : 'Member';
+                if (authBtnLabel) authBtnLabel.textContent = currentLang === 'ar' ? `فتح حسابي (${memberState.name})` : `My Account (${memberState.name})`;
+                if (userSub) userSub.textContent = memberState.name;
             } else {
                 if (authBadge) authBadge.textContent = currentLang === 'ar' ? 'دخول' : 'Login';
                 if (authBtnLabel) authBtnLabel.textContent = i18n[currentLang].loginRegisterBtn;
                 if (userSub) userSub.textContent = i18n[currentLang].drawerMenuSub;
             }
 
-            if (memberSession) {
-                document.getElementById('portalUserName').textContent = memberSession.name;
-                document.getElementById('portalUserInitial').textContent = (memberSession.name || 'R').charAt(0).toUpperCase();
-                document.getElementById('portalUserMeta').textContent = `${memberSession.contact} • ${memberSession.branch}`;
-                document.getElementById('portalCashbackStat').textContent = `${memberCashback.toLocaleString()} EGP`;
-                document.getElementById('cashbackWalletBig').textContent = `${memberCashback.toLocaleString()} EGP`;
-                document.getElementById('portalOrdersStat').textContent = `${memberOrders.length}`;
+            const portalName = document.getElementById('portalUserName');
+            const portalInitial = document.getElementById('portalUserInitial');
+            const portalMeta = document.getElementById('portalUserMeta');
+            const portalCashbackStat = document.getElementById('portalCashbackStat');
+            const cashbackWalletBig = document.getElementById('cashbackWalletBig');
+            const portalOrdersStat = document.getElementById('portalOrdersStat');
 
-                const ordersList = document.getElementById('portalOrdersList');
-                if (ordersList) {
-                    ordersList.innerHTML = memberOrders.map(o => `
-                        <div class="p-3.5 rounded-xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <div class="font-black text-slate-900 dark:text-white">${o.id} — ${o.title}</div>
-                                <div class="text-slate-500 dark:text-slate-400">${o.doctor} • ${o.date}</div>
+            if (portalName) portalName.textContent = memberState.name;
+            if (portalInitial) portalInitial.textContent = memberState.name.trim().charAt(0) || 'R';
+            if (portalMeta) portalMeta.textContent = `${memberState.phone} • ${memberState.branch}`;
+            if (portalCashbackStat) portalCashbackStat.textContent = `${memberState.cashback} EGP`;
+            if (cashbackWalletBig) cashbackWalletBig.textContent = `${memberState.cashback} EGP`;
+            if (portalOrdersStat) portalOrdersStat.textContent = `${memberState.orders.length}`;
+
+            const ordersList = document.getElementById('portalOrdersList');
+            if (ordersList) {
+                ordersList.innerHTML = memberState.orders.map(o => `
+                    <div class="p-3.5 rounded-xl bg-rosa-blush/50 dark:bg-white/5 border border-rosa-soft dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono font-black text-rosa-deep dark:text-rosa-gold">#${o.id}</span>
+                            <span class="font-bold text-slate-900 dark:text-white ms-2">${o.title}</span>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${o.date}</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="font-black text-rosa-teal">${o.total}</div>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rosa-teal/15 text-rosa-teal font-extrabold">${o.status}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const complaintsList = document.getElementById('complaintsLogList');
+            if (complaintsList) {
+                if (memberState.complaints.length === 0) {
+                    complaintsList.innerHTML = `<p class="text-slate-400 text-xs">${currentLang === 'ar' ? 'لا توجد شكاوى مسجلة حالياً.' : 'No support tickets submitted yet.'}</p>`;
+                } else {
+                    complaintsList.innerHTML = memberState.complaints.map(c => `
+                        <div class="p-3.5 rounded-xl bg-rosa-blush/50 dark:bg-white/5 border border-rosa-soft dark:border-white/10 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-slate-900 dark:text-white">[${c.id}] ${c.subj}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-700 dark:text-rosa-gold font-extrabold">${c.status}</span>
                             </div>
-                            <div class="text-end">
-                                <div class="font-black text-rosa-deep dark:text-rosa-gold">${o.amount}</div>
-                                <div class="text-[11px] font-bold text-rosa-teal">${o.status}</div>
-                            </div>
+                            <p class="text-slate-600 dark:text-slate-300">${c.body}</p>
                         </div>
                     `).join('');
-                }
-
-                const compList = document.getElementById('complaintsLogList');
-                if (compList) {
-                    compList.innerHTML = memberComplaints.length === 0
-                        ? `<p class="text-slate-400">${currentLang === 'ar' ? 'لا توجد شكاوى مسجلة حالياً.' : 'No complaints submitted yet.'}</p>`
-                        : memberComplaints.map(c => `
-                            <div class="p-3.5 rounded-xl bg-rosa-blush/60 dark:bg-white/5 border border-rosa-soft dark:border-white/10 space-y-1">
-                                <div class="flex justify-between font-black text-slate-900 dark:text-white">
-                                    <span>${c.id}: ${c.subject}</span>
-                                    <span class="text-rosa-teal">${c.status}</span>
-                                </div>
-                                <p class="text-slate-600 dark:text-slate-300">${c.body}</p>
-                            </div>
-                        `).join('');
                 }
             }
         }
 
+        function scrollReviews(direction) {
+            const track = document.getElementById('reviewsTrack');
+            if (!track) return;
+            const step = 380;
+            track.scrollBy({
+                left: direction * step * (currentLang === 'ar' ? -1 : 1),
+                behavior: 'smooth'
+            });
+        }
+
+        function initScrollFeatures() {
+            const progressBar = document.getElementById('scrollProgress');
+            const orb1 = document.getElementById('parallaxOrb1');
+            const orb2 = document.getElementById('parallaxOrb2');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                if (progressBar) progressBar.style.width = pct + '%';
+
+                if (orb1) orb1.style.transform = `translateY(${scrollTop * 0.08}px)`;
+                if (orb2) orb2.style.transform = `translateY(${-scrollTop * 0.06}px)`;
+
+                let currentId = 'home';
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 140;
+                    if (scrollTop >= top) {
+                        currentId = sec.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    const target = link.getAttribute('data-nav');
+                    if (target === currentId) {
+                        link.classList.add('text-rosa-deep', 'dark:text-rosa-gold', 'border-rosa-gold');
+                        link.classList.remove('border-transparent');
+                    } else {
+                        link.classList.remove('text-rosa-deep', 'dark:text-rosa-gold', 'border-rosa-gold');
+                        link.classList.add('border-transparent');
+                    }
+                });
+            }, { passive: true });
+        }
+
+        function initCountersAndReveal() {
+            const counters = document.querySelectorAll('.counter');
+            const reveals = document.querySelectorAll('.reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+
+                        if (entry.target.querySelectorAll) {
+                            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+                        }
+                        if (entry.target.classList.contains('counter')) {
+                            animateCounter(entry.target);
+                        }
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+            counters.forEach(c => observer.observe(c));
+        }
+
+        function animateCounter(el) {
+            if (el.dataset.animated === 'true') return;
+            el.dataset.animated = 'true';
+            const target = Number(el.getAttribute('data-target') || 0);
+            const duration = 1600;
+            const start = performance.now();
+
+            const step = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(eased * target).toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = target.toLocaleString();
+            };
+            requestAnimationFrame(step);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            mountAllRosaLogos();
             initTheme();
+            mountAllRosaLogos();
+            initRosaStarlightCanvases();
             initSplashScreen();
-            initRosaStarlightCanvas();
+            selectShowcaseService(0);
             renderServices();
             renderDoctorSpotlight();
             renderCart();
+            selectCase(0);
             initBeforeAfterSlider();
             updateCostEstimate();
-            initScrollEffects();
-            animateCounters();
             refreshMemberUI();
-
-            const dateInput = document.getElementById('bookingDate');
-            if (dateInput) {
-                const tomorrow = new Date();
-                tomorrow.setDate(tomorrow.getDate() + 1);
-                dateInput.min = new Date().toISOString().split('T')[0];
-                dateInput.value = tomorrow.toISOString().split('T')[0];
-            }
+            initScrollFeatures();
+            initCountersAndReveal();
         });
     </script>
 </body>
